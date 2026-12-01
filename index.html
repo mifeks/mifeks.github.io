@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mifeksPROlauncher 1.7 — лаунчер Minecraft и Прикс</title>
-<meta name="description" content="mifeksPROlauncher — лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, поиск модов на Modrinth и оффлайн-ник. Плюс Прикс — мессенджер с веб-версией и входом через Яндекс.">
+<title>mifeksPROlauncher 1.8 — лаунчер Minecraft для Windows</title>
+<meta name="description" content="mifeksPROlauncher — лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, поиск модов на Modrinth и оффлайн-ник.">
 <meta name="theme-color" content="#0a0c11">
 <meta property="og:type" content="website">
-<meta property="og:title" content="mifeksPROlauncher 1.7 — лаунчер Minecraft и Прикс">
-<meta property="og:description" content="Лаунчер без установки и мессенджер Прикс: веб-версия в браузере, вход через Яндекс, каналы и друзья.">
+<meta property="og:title" content="mifeksPROlauncher 1.8 — лаунчер Minecraft для Windows">
+<meta property="og:description" content="Лаунчер без установки: 103 версии игры, мод-загрузчики, Modrinth, популярные серверы.">
 <meta property="og:image" content="https://mifeks.github.io/img/screen-main.webp">
 <link rel="canonical" href="https://mifeks.github.io/">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mifeksPROlauncher","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.7-beta","fileSize":"2.6MB","downloadUrl":"https://mifeks.github.io/mifekspro.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"description":"Лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, все версии игры, поиск модов на Modrinth, оффлайн-ник."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mifeksPROlauncher","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8-beta","fileSize":"2.6MB","downloadUrl":"https://mifeks.github.io/mifekspro.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"description":"Лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, все версии игры, поиск модов на Modrinth, оффлайн-ник."}
 </script>
 <style>
 :root{
@@ -113,7 +113,7 @@ nav.main a:hover{background:var(--panel);color:var(--text)}
   transition:background .2s,color .2s,border-color .2s;
 }
 .iconbtn:hover{color:var(--text);border-color:var(--line-2)}
-svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   font:inherit;font-weight:600;font-size:.94rem;padding:12px 20px;border-radius:12px;
@@ -128,15 +128,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .btn.ghost{background:var(--panel);border-color:var(--line);color:var(--text)}
 .btn.ghost:hover{background:var(--panel-2);border-color:var(--line-2)}
 .btn.sm{padding:9px 15px;font-size:.87rem}
-.ya-mark{
-  display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;
-  background:#fc3f1d;color:#fff;font-weight:800;font-size:.72rem;flex:0 0 auto;
-}
-.ya-login{gap:8px;white-space:nowrap;flex:0 0 auto}
-.ya-mark{
-  display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;
-  background:#fc3f1d;color:#fff;font-weight:800;font-size:.74rem;flex:0 0 auto;
-}
+
+
+
 
 .hero{padding:78px 0 54px}
 .hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
@@ -219,24 +213,14 @@ section{padding:64px 0}
 .shot img{display:block;width:100%;height:auto}
 .shot figcaption{padding:11px 14px;font-size:.84rem;color:var(--muted);border-top:1px solid var(--line)}
 
-.priks-box{
-  display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;
-  background:linear-gradient(180deg,rgba(201,160,92,.12),var(--panel) 60%);
-  border:1px solid rgba(201,160,92,.34);border-radius:var(--r-lg);padding:30px;
-}
-.priks-box h2{font-size:clamp(1.5rem,2.6vw,2rem)}
-.priks-box p{color:var(--muted);margin-top:14px;font-size:.96rem;max-width:44ch}
-.priks-list{display:grid;gap:10px}
-.priks-item{
-  display:flex;gap:11px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:13px 15px;
-}
-.priks-item .dotmark{
-  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
-  background:rgba(201,160,92,.16);border:1px solid rgba(201,160,92,.3);color:var(--accent);font-size:.8rem;font-weight:700;
-}
-.priks-item b{display:block;font-size:.92rem}
-.priks-item span{font-size:.82rem;color:var(--muted)}
+
+
+
+
+
+
+
+
 
 .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
 .dl-card{
@@ -308,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:980px){
-  .hero .inner,.priks-box{grid-template-columns:1fr;gap:32px}
+
   .mock{transform:none}
   .cards,.dl,.steps,.srv-grid{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr}
@@ -317,12 +301,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 }
 @media (max-width:700px){
   nav.main{display:none}
-  .ya-login .lbl{display:none}
+
   .hero{padding:44px 0 30px}
   .cards,.dl,.steps,.srv-grid,.shots{grid-template-columns:1fr}
   section{padding:44px 0}
   .hrow{height:62px}
-  .priks-box{padding:22px}
+
   .meta-row{gap:10px;font-size:.77rem}
   .fgrid{grid-template-columns:1fr}
 }
@@ -347,17 +331,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <nav class="main">
       <a href="#features">Возможности</a>
       <a href="#screens">Скриншоты</a>
-      <a href="#priks">Прикс</a>
       <a href="#versions">Версии</a>
       <a href="#install">Установка</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hact">
       <button class="iconbtn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.8 1.7M6.6 17.4l-1.8 1.8"/></svg>
       </button>
-      <a class="btn ghost sm ya-login" href="https://mifeks.github.io/priks/go.html?to=yan"><span class="ya-mark">Я</span><span class="lbl">Войти через Яндекс</span></a>
-      <a class="btn primary sm" href="https://mifeks.github.io/priks/go.html?to=reg">Регистрация</a>
       <a class="btn ghost sm" href="#download">Скачать</a>
     </div>
   </div>
@@ -368,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 <section class="hero">
   <div class="wrap inner">
     <div>
-      <span class="eyebrow"><span class="pulse"></span>Версия 1.7 · бета · Windows</span>
+      <span class="eyebrow"><span class="pulse"></span>Версия 1.8 · бета · Windows</span>
       <h1>Лаунчер Minecraft<br><span class="grad">без лишних шагов</span></h1>
       <p class="lead">Forge, Fabric, NeoForge, OptiFine, все релизы и снапшоты, поиск модов на Modrinth и оффлайн-ник — в одном окне. Установка не нужна: скачали файл и играете.</p>
       <div class="actions">
@@ -376,11 +357,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
           Скачать для Windows · 2,6 МБ
         </a>
-        <a class="btn ghost" href="#priks">
-          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
-          Веб-версия Прикса
-        </a>
-      </div>
+        </div>
       <div class="meta-row">
         <span><b>2 718 720 байт</b></span>
         <span class="dot-sep">·</span>
@@ -393,7 +370,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="mock" aria-hidden="true">
       <div class="mock-head">
         <span class="tile" style="width:30px;height:30px;border-radius:9px;font-size:.9rem">M</span>
-        <span class="nm">mifeksPROlauncher 1.7</span>
+        <span class="nm">mifeksPROlauncher 1.8</span>
         <span class="chip">бета</span>
       </div>
       <div class="mock-body">
@@ -424,7 +401,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="sec-head reveal">
       <div class="kicker">Возможности</div>
       <h2>Что внутри лаунчера</h2>
-      <p>mifeksPROlauncher 1.7 — авторский лаунчер для Windows. Всё, что нужно для запуска игры, уже в одном окне.</p>
+      <p>mifeksPROlauncher 1.8 — авторский лаунчер для Windows. Всё, что нужно для запуска игры, уже в одном окне.</p>
     </div>
     <div class="cards reveal">
       <div class="card">
@@ -489,51 +466,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   </div>
 </section>
 
-<section id="priks">
-  <div class="wrap">
-    <div class="priks-box reveal">
-      <div>
-        <div class="kicker" style="font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">Прикс</div>
-        <h2>Мессенджер, который открывается в браузере</h2>
-        <p>Ник и пароль — или вход через Яндекс. Общий чат, личные сообщения, друзья и каналы. Отдельное приложение для Windows и веб-версия по кнопке.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://mifeks.github.io/priks/go.html?to=reg">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-            Зарегистрироваться на сайте
-          </a>
-          <a class="btn ghost" href="https://mifeks.github.io/priks/go.html">
-            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
-            Открыть веб-версию
-          </a>
-          <a class="btn ghost" href="https://mifeks.github.io/priks/go.html?to=yan">
-            <span class="ya-mark">Я</span>
-            Войти через Яндекс
-          </a>
-          <a class="btn ghost" href="https://mifeks.github.io/priks/priks.exe" download>
-            <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-            priks.exe
-          </a>
-        </div>
-        <p style="font-size:.84rem;margin-top:16px">Регистрация идёт прямо на сайте Прикса: ник, телефон и пароль — или Яндекс ID. Отдельный файл priks.exe нужен, только если хочется своё приложение для Windows.</p>
-      </div>
-      <div class="priks-list">
-        <div class="priks-item">
-          <span class="dotmark">1</span>
-          <div><b>Веб-версия по кнопке</b><span>Открывается в браузере без установки: общий чат, личные сообщения, друзья и каналы.</span></div>
-        </div>
-        <div class="priks-item">
-          <span class="dotmark">2</span>
-          <div><b>Вход через Яндекс</b><span>Кнопка «Войти через Яндекс» на сайте и в клиенте: аккаунт находится по Яндекс ID, ник — из логина.</span></div>
-        </div>
-        <div class="priks-item">
-          <span class="dotmark">3</span>
-          <div><b>Каналы и поиск по номеру</b><span>Кнопка «+» ищет человека по нику или телефону, а канал создаётся в два клика.</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="versions">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -566,57 +498,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <p>Установщика нет: лаунчер — один файл. Пять шагов от скачивания до игры.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><div class="num">1</div><b>Скачайте mifekspro.exe</b><p>Кнопка выше или зеркало в блоке загрузки.</p></div>
-      <div class="step"><div class="num">2</div><b>Проверьте файл</b><p>Сверьте SHA256 с указанным на странице или откройте файл на VirusTotal.</p></div>
-      <div class="step"><div class="num">3</div><b>Запустите</b><p>Если Windows покажет SmartScreen — «Подробнее» → «Выполнить в любом случае».</p></div>
-      <div class="step"><div class="num">4</div><b>Выберите версию и загрузчик</b><p>Версия и ОЗУ выставляются в лаунчере, библиотеки скачиваются автоматически.</p></div>
-      <div class="step"><div class="num">5</div><b>Введите ник и нажмите «Играть»</b><p>Оффлайн-ник сохраняется в списке — в следующий раз просто выбираете его.</p></div>
-      <div class="step"><div class="num">П</div><b>Попробуйте Прикс</b><p>Мессенджер открывается в браузере по кнопке — регистрация занимает минуту.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="changelog">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">Что нового</div>
-      <h2>Версия 1.7</h2>
-      <p>Главное — «Битва построек»: пять режимов, комнаты в пустоте и подключение по короткому коду. Плюс переход на Minecraft 1.21.1 и таймер с темами.</p>
-    </div>
-    <div class="cards reveal">
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></div>
-        <h3>«Битва построек»</h3>
-        <p>Новая вкладка: пять режимов, размер команды от 1 до 4, сложность и комнаты по коду.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
-        <h3>Сервер 1.20.1</h3>
-        <p>Fabric-сервер со своей Java 17 и модом запускается одним bat-файлом: мир-пустота, порт 25565.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5v8l-7 5-7-5z"/></svg></div>
-        <h3>Чат и аккаунт</h3>
-        <p>Вкладки чата и аккаунта в лаунчере: переписка без браузера, оффлайн-ники под рукой.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="honest">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">Честно о файле</div>
-      <h2>Безопасность и требования</h2>
-      <p>Всё, что можно проверить самостоятельно, — ниже. Хеш файла указан рядом с кнопкой скачивания.</p>
-    </div>
-    <div class="checks reveal">
-      <div class="check ok"><span class="sign">✓</span><div><b>Пароль от Microsoft/Mojang не запрашивается</b><p>Вход только по оффлайн-нику, пароль никуда не передаётся.</p></div></div>
+      
       <div class="check ok"><span class="sign">✓</span><div><b>Данные остаются на вашем компьютере</b><p>Ники, настройки и миры хранятся локально.</p></div></div>
       <div class="check ok"><span class="sign">✓</span><div><b>Нет майнеров и рекламных модулей</b><p>Сборка без сторонних сервисов и «партнёрских» установщиков.</p></div></div>
       <div class="check warn"><span class="sign">!</span><div><b>Файл не подписан сертификатом</b><p>Проект инди, поэтому Windows может показывать предупреждение. Подлинность проверяйте по SHA256.</p></div></div>
       <div class="check warn"><span class="sign">!</span><div><b>Скачивайте только с этой страницы</b><p>Файлы из сторонних «сборников лаунчеров» могли быть изменены.</p></div></div>
-      <div class="check ok"><span class="sign">✓</span><div><b>Прикс работает без вашего пароля от Яндекса</b><p>Вход через OAuth: пароль вводится на стороне Яндекса, сервис получает только профиль.</p></div></div>
+      
     </div>
 
     <div class="table-wrap reveal" style="margin-top:16px">
@@ -646,7 +533,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <div class="dl-card main">
         <span class="tag">Полная сборка</span>
         <h3>mifeks portable</h3>
-        <span class="sub">214 МБ · лаунчер 1.7 + Java 25 + Minecraft 26.3 + мод 1.20.1</span>
+        <span class="sub">214 МБ · лаунчер 1.8 + Java 25 + Minecraft 26.3 + мод 1.20.1</span>
         <p class="desc">Все вкладки лаунчера: версии, аккаунт, моды, чат и «Битва построек». Своя Java внутри, системная не нужна.</p>
         <a class="btn primary" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.0/mifekspro-portable.zip">Скачать ZIP</a>
       </div>
@@ -684,7 +571,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
           <tr><td>Реклама в окне</td><td class="yes">нет</td><td class="no">есть</td><td class="no">есть</td></tr>
           <tr><td>Установка</td><td class="yes">не нужна</td><td class="no">нужна</td><td class="no">нужна</td></tr>
           <tr><td>Поиск модов Modrinth</td><td class="yes">есть</td><td class="no">нет</td><td class="no">нет</td></tr>
-          <tr><td>Мессенджер в комплекте</td><td class="yes">Прикс</td><td class="no">нет</td><td class="no">нет</td></tr>
+          
           <tr><td>Своя «Битва построек»</td><td class="yes">есть</td><td class="no">нет</td><td class="no">нет</td></tr>
         </tbody>
       </table>
@@ -704,10 +591,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <details><summary>Это безопасно?</summary><div class="body">Пароль от аккаунта лаунчер не запрашивает, данные хранятся локально. Файл можно проверить по SHA256 из блока загрузки или открыть на VirusTotal.</div></details>
       <details><summary>Почему антивирус ругается?</summary><div class="body">Файл не подписан цифровым сертификатом, а SmartScreen не любит новые .exe без подписи — отсюда «Не удалось проверить издателя». Сверьте SHA256 с хешем на странице: если совпадает, файл тот же, что загрузил автор.</div></details>
       <details><summary>Где хранятся миры и настройки?</summary><div class="body">На вашем компьютере, в папке лаунчера рядом с игровыми файлами. Перед обновлением и экспериментами с модами делайте копию папки мира.</div></details>
-<details><summary>Как открыть Прикс в браузере?</summary><div class="body">Нажмите «Открыть веб-версию» в разделе «Прикс» — клиент откроется сразу, без установки. Дальше войдите по нику и паролю или через Яндекс.</div></details>
-<details><summary>Можно ли поставить Прикс приложением?</summary><div class="body">Да: скачайте priks.exe кнопкой в разделе «Прикс» или добавьте веб-версию на рабочий стол средствами браузера — «Установить приложение» в меню страницы.</div></details>
-      <details><summary>Есть версия для Linux, macOS или Android?</summary><div class="body">Для Linux и macOS лаунчера нет — только Windows 10/11. Веб-версия Прикса работает в браузере на любой системе.</div></details>
-      <details><summary>Какая сейчас версия и что в ней нового?</summary><div class="body">Актуальная версия — 1.7, статус бета, выход из беты планируется в 2027 году. Список изменений — в разделе «Что нового», хеш файла — рядом с кнопкой скачивания.</div></details>
+<details><summary>Какая сейчас версия и что в ней нового?</summary><div class="body">Актуальная версия — 1.8, статус бета, выход из беты планируется в 2027 году. Список изменений — в разделе «Что нового», хеш файла — рядом с кнопкой скачивания.</div></details>
       <details><summary>Скачивание не началось — что делать?</summary><div class="body">Обновите страницу и нажмите кнопку ещё раз. Если браузер блокирует загрузку .exe, разрешите её вручную. Резервная ссылка — в блоке загрузки.</div></details>
     </div>
   </div>
@@ -717,13 +601,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Загрузка</div>
-      <h2>Скачать mifeksPROlauncher 1.7 для Windows</h2>
+      <h2>Скачать mifeksPROlauncher 1.8 для Windows</h2>
       <p>Один файл, без установщика и регистрации. Хеш и ссылка для проверки — сразу под кнопкой.</p>
     </div>
     <div class="dl reveal">
       <div class="dl-card main">
         <span class="tag">Актуальная версия</span>
-        <h3>mifeksPROlauncher 1.7 · бета</h3>
+        <h3>mifeksPROlauncher 1.8 · бета</h3>
         <span class="sub">mifekspro.exe · 2 718 720 байт · Windows 10/11</span>
         <p class="desc">Forge, Fabric, NeoForge, OptiFine, 103 версии игры, Modrinth, 12 серверов и вкладка «Битва построек».</p>
         <a class="btn primary" href="mifekspro.exe" download>
@@ -741,17 +625,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <a class="btn ghost" href="archive/mifekspro-1.5-beta-0311.exe" download>1.5 · бета · 2 614 784 байта</a>
         <a class="btn ghost" style="margin-top:8px" href="archive/mifekspro-1.4.exe" download>1.4 · бета · 2 609 152 байта</a>
       </div>
-      <div class="dl-card">
-        <span class="tag">Прикс</span>
-        <h3>Мессенджер</h3>
-        <span class="sub">веб-версия и Windows</span>
-        <p class="desc">Открывается в браузере или отдельным файлом. Регистрация на сайте: ник, телефон и пароль — или Яндекс.</p>
-        <a class="btn primary" href="https://mifeks.github.io/priks/go.html?to=reg">Регистрация на сайте</a>
-        <a class="btn ghost" style="margin-top:8px" href="https://mifeks.github.io/priks/go.html">Открыть веб-версию</a>
-        <a class="btn ghost" style="margin-top:8px" href="https://mifeks.github.io/priks/priks.exe" download>priks.exe · 63 КБ</a>
-      </div>
     </div>
-    <p class="muted" style="font-size:.84rem;margin-top:16px">Версия 1.7 — бета. Возможны ошибки и вылеты: проект выйдет из беты в 2027 году. Перед запуском сделайте резервную копию мира.</p>
+    <p class="muted" style="font-size:.84rem;margin-top:16px">Версия 1.8 — бета. Возможны ошибки и вылеты: проект выйдет из беты в 2027 году. Перед запуском сделайте резервную копию мира.</p>
   </div>
 </section>
 
@@ -762,8 +637,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="fgrid">
       <div>
         <a class="brand" href="#top"><span class="tile">M</span>mifeksPROlauncher</a>
-        <p class="muted" style="font-size:.88rem;margin-top:12px;max-width:36ch">Авторский лаунчер Minecraft для Windows и мессенджер Прикс. Каждый релиз — доработки, фиксы и обратная связь игроков. Без рекламы и слежки.</p>
-      </div>
+        </div>
       <div>
         <h4>Лаунчер</h4>
         <a href="#features">Возможности</a>
@@ -774,15 +648,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       </div>
       <div>
         <h4>Ещё</h4>
-        <a href="#priks">Прикс — веб-версия</a>
-        <a href="https://mifeks.github.io/priks/">Сайт Прикса</a>
         <a href="privacy.html">Политика конфиденциальности</a>
         <a href="https://github.com/mifeks/mifeks.github.io/issues/new" rel="noopener" target="_blank">Сообщить об ошибке</a>
         <a href="mailto:miferpro@vk.com">miferpro@vk.com</a>
       </div>
     </div>
     <div class="frow">
-      <span>© 2026 mifeksPROlauncher · 1.7 бета · выход из беты в 2027 · файл не подписан сертификатом</span>
+      <span>© 2026 mifeksPROlauncher · 1.8 бета · выход из беты в 2027 · файл не подписан сертификатом</span>
       <span>Minecraft — товарный знак Mojang AB. Проект не связан с Mojang и Microsoft.</span>
     </div>
   </div>
