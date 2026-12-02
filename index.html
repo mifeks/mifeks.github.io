@@ -314,9 +314,87 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+/* ── заставка при входе ── */
+.sp-lock{overflow:hidden!important}
+.splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;color:#eef1f6;
+  background:radial-gradient(120% 120% at 18% -10%,#16202b 0%,#0b0f14 55%,#06080b 100%)}
+.splash.is-out{animation:spOut .55s cubic-bezier(.4,0,.2,1) both}
+.sp-bg{position:absolute;inset:0;overflow:hidden}
+.sp-bg .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45}
+.sp-bg .g1{width:52vmin;height:52vmin;left:-8vmin;top:-14vmin;background:#c9a05c}
+.sp-bg .g2{width:44vmin;height:44vmin;right:-10vmin;top:22vmin;background:#2f6f8f;animation:spShift 14s ease-in-out infinite}
+.sp-bg .g3{width:38vmin;height:38vmin;left:24vmin;bottom:-16vmin;background:#3f8f6a;animation:spShift 17s ease-in-out infinite reverse}
+.sp-bg .mesh{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(70% 62% at 50% 46%,#000 18%,transparent 100%);
+  mask-image:radial-gradient(70% 62% at 50% 46%,#000 18%,transparent 100%)}
+.sp-cube{position:absolute;width:var(--s,26px);height:var(--s,26px);border-radius:7px;
+  background:linear-gradient(155deg,#edd3a3,#c9a05c 58%,#a1793a);opacity:.55;
+  transform:rotate(var(--r,0deg));animation:cubeFloat var(--t,11s) ease-in-out infinite;animation-delay:var(--d,0s);
+  box-shadow:0 14px 30px -12px rgba(201,160,92,.55)}
+.sp-in{position:relative;text-align:center;padding:26px;max-width:780px}
+.sp-tile{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 20px;border-radius:20px;font-weight:800;font-size:27px;
+  color:#1a1408;background:linear-gradient(160deg,#e6c894,#c9a05c);
+  box-shadow:0 20px 44px -16px rgba(201,160,92,.85),inset 0 1px 0 rgba(255,255,255,.5);
+  animation:spPop .7s cubic-bezier(.2,.9,.25,1) both}
+.sp-kicker{margin:0 0 16px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(238,241,246,.5);
+  animation:spUp .7s .1s both}
+.sp-title{margin:0 0 16px;font-size:clamp(25px,4.4vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:800;color:#f4f7fb}
+.sp-title span{display:inline-block;animation:spWord .75s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.28s + var(--i,0) * .085s)}
+.sp-title em{font-style:normal;background:linear-gradient(115deg,#f4d9a4,#c9a05c 58%,#f0c986);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-sub{margin:0 auto 26px;max-width:470px;font-size:clamp(12.5px,1.6vw,14.5px);line-height:1.55;color:rgba(238,241,246,.6);
+  animation:spUp .8s .95s both}
+.sp-btn{display:inline-flex;align-items:center;gap:9px;padding:14px 34px;border:0;border-radius:14px;cursor:pointer;
+  font:600 15px/1 var(--font);color:#1a1408;background:linear-gradient(160deg,#e6c894,#c9a05c);
+  box-shadow:0 18px 38px -16px rgba(201,160,92,.9);animation:spUp .7s 1.1s both;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s var(--ease)}
+.sp-btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 24px 46px -18px rgba(201,160,92,1)}
+.sp-btn:active{transform:translateY(0)}
+.sp-btn:focus-visible{outline:2px solid #e6c894;outline-offset:3px}
+.sp-hint{margin:16px 0 0;font-size:11px;letter-spacing:.06em;color:rgba(238,241,246,.35);animation:spUp .7s 1.3s both}
+@keyframes spWord{from{opacity:0;transform:translateY(20px) rotate(1.5deg)}to{opacity:1;transform:none}}
+@keyframes spUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spPop{from{opacity:0;transform:scale(.72) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes cubeFloat{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) + 8deg)) translateY(-16px)}}
+@keyframes spShift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-3vmin,4vmin,0)}}
+@keyframes spOut{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){
+  .splash,.sp-cube,.sp-bg .glow,.sp-tile,.sp-kicker,.sp-title span,.sp-sub,.sp-btn,.sp-hint{animation:none!important}
+}
 </style>
 </head>
 <body>
+
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="Заставка mifeksPROlauncher">
+  <div class="sp-bg" aria-hidden="true">
+    <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+    <span class="mesh"></span>
+    <span class="sp-cube" style="left:8%;top:19%;--s:30px;--r:12deg;--d:-1s;--t:12s"></span>
+    <span class="sp-cube" style="left:23%;top:70%;--s:18px;--r:-9deg;--d:-4s;--t:10s"></span>
+    <span class="sp-cube" style="right:13%;top:21%;--s:24px;--r:17deg;--d:-2.5s;--t:13s"></span>
+    <span class="sp-cube" style="right:21%;bottom:17%;--s:32px;--r:-14deg;--d:-6s;--t:15s"></span>
+    <span class="sp-cube" style="left:45%;top:11%;--s:14px;--r:6deg;--d:-3s;--t:9s"></span>
+    <span class="sp-cube" style="right:37%;bottom:9%;--s:20px;--r:10deg;--d:-5s;--t:11s"></span>
+    <span class="sp-cube" style="left:6%;bottom:28%;--s:22px;--r:-6deg;--d:-7s;--t:14s"></span>
+    <span class="sp-cube" style="right:7%;top:56%;--s:16px;--r:8deg;--d:-1.5s;--t:10.5s"></span>
+  </div>
+  <div class="sp-in">
+    <div class="sp-tile" aria-hidden="true">M</div>
+    <p class="sp-kicker">mifeksPROlauncher · 1.8</p>
+    <h2 class="sp-title">
+      <span style="--i:0">Лаунчер</span> <span style="--i:1">для</span> <span style="--i:2"><em>Minecraft</em>,</span><br>
+      <span style="--i:3">который</span> <span style="--i:4">точно</span> <span style="--i:5">вас</span> <span style="--i:6">удивит</span>
+    </h2>
+    <p class="sp-sub">103 версии игры, Forge, Fabric и NeoForge, моды с Modrinth — в одном окне. Без установки.</p>
+    <button class="sp-btn" id="splashGo" type="button">
+      Продолжить
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="sp-hint">нажми, чтобы открыть сайт</p>
+  </div>
+</div>
 
 <div class="bg" aria-hidden="true">
   <span class="orb a"></span>
@@ -688,6 +766,31 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     var all = document.querySelectorAll(".reveal");
     for (var k = 0; k < all.length; k++) all[k].classList.add("in");
   }
+})();
+</script>
+<script>
+(function(){
+  var splash = document.getElementById("splash");
+  var go = document.getElementById("splashGo");
+  if (!splash || !go) return;
+  document.body.classList.add("sp-lock");
+  function closeSplash(){
+    if (splash.classList.contains("is-out")) return;
+    splash.classList.add("is-out");
+    document.body.classList.remove("sp-lock");
+    setTimeout(function(){
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+    }, 650);
+  }
+  go.addEventListener("click", closeSplash);
+  document.addEventListener("keydown", function(e){
+    if (!splash.parentNode) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+      e.preventDefault();
+      closeSplash();
+    }
+  });
+  try { go.focus({ preventScroll: true }); } catch(e) { go.focus(); }
 })();
 </script>
 </body>
