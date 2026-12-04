@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mifeksPROlauncher 1.8 — лаунчер Minecraft для Windows</title>
+<title>mifeksPROlauncher 1.9 — лаунчер Minecraft для Windows</title>
 <meta name="description" content="mifeksPROlauncher — лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, поиск модов на Modrinth и оффлайн-ник.">
 <meta name="theme-color" content="#0a0c11">
 <meta property="og:type" content="website">
-<meta property="og:title" content="mifeksPROlauncher 1.8 — лаунчер Minecraft для Windows">
+<meta property="og:title" content="mifeksPROlauncher 1.9 — лаунчер Minecraft для Windows">
 <meta property="og:description" content="Лаунчер без установки: 103 версии игры, мод-загрузчики, Modrinth, популярные серверы.">
 <meta property="og:image" content="https://mifeks.github.io/img/screen-main.webp">
 <link rel="canonical" href="https://mifeks.github.io/">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mifeksPROlauncher","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.8-beta","fileSize":"2.6MB","downloadUrl":"https://mifeks.github.io/mifekspro.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"description":"Лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, все версии игры, поиск модов на Modrinth, оффлайн-ник."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"mifeksPROlauncher","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.9-beta","fileSize":"2.6MB","downloadUrl":"https://mifeks.github.io/mifekspro.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"description":"Лаунчер Minecraft для Windows: Forge, Fabric, NeoForge, OptiFine, все версии игры, поиск модов на Modrinth, оффлайн-ник."}
 </script>
 <style>
 :root{
@@ -542,6 +542,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   .splash *{animation:none!important}
   .is-typing::after{display:none}
 }
+#v9band{padding:22px 0 0}
+.v9{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(120deg,rgba(72,199,116,.16),rgba(24,27,32,.72))}
+.v9-tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8ce3ab;font-weight:700;margin-bottom:6px}
+.v9-left b{display:block;font-size:1.12rem;color:#fff}
+.v9-sub{display:block;font-size:.9rem;color:rgba(255,255,255,.66);margin-top:4px}
+.v9-clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:2rem;color:#fff;line-height:1;white-space:nowrap}
+.v9-clock i{opacity:.4;font-style:normal;margin:0 2px}
+.v9-cap{font-size:.78rem;color:rgba(255,255,255,.55);text-align:right;margin-top:6px}
+.v9.done .v9-clock{font-size:1.1rem;font-weight:700;color:#8ce3ab}
+.locked{opacity:.55;pointer-events:none;filter:grayscale(.35)}
 </style>
 </head>
 <body>
@@ -645,7 +655,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   <div class="sp-bars" aria-hidden="true"></div>
   <div class="sp-in">
     <div class="sp-tile" aria-hidden="true">M</div>
-    <p class="sp-kicker" id="spKicker">mifeksPROlauncher · 1.8</p>
+    <p class="sp-kicker" id="spKicker">mifeksPROlauncher · 1.9</p>
     <h2 class="sp-title" id="spTitle">
       <span>Лаунчер</span> <span>для</span> <span><em>Minecraft</em>,</span><br>
       <span>который</span> <span>точно</span> <span>вас</span> <span>удивит</span>
@@ -691,7 +701,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 <section class="hero">
   <div class="wrap inner">
     <div>
-      <span class="eyebrow"><span class="pulse"></span>Версия 1.8 · бета · Windows</span>
+      <span class="eyebrow"><span class="pulse"></span>Версия 1.9 · бета · Windows</span>
       <h1>Лаунчер Minecraft<br><span class="grad">без лишних шагов</span></h1>
       <p class="lead">Forge, Fabric, NeoForge, OptiFine, все релизы и снапшоты, поиск модов на Modrinth и оффлайн-ник — в одном окне. Установка не нужна: скачали файл и играете.</p>
       <div class="actions">
@@ -712,7 +722,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="mock" aria-hidden="true">
       <div class="mock-head">
         <span class="tile" style="width:30px;height:30px;border-radius:9px;font-size:.9rem">M</span>
-        <span class="nm">mifeksPROlauncher 1.8</span>
+        <span class="nm">mifeksPROlauncher 1.9</span>
         <span class="chip">бета</span>
       </div>
       <div class="mock-body">
@@ -738,12 +748,28 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   </div>
 </section>
 
+<section id="v9band">
+  <div class="wrap">
+    <div class="v9" id="v9">
+      <div class="v9-left">
+        <span class="v9-tag">Обновление 1.9</span>
+        <b>Выходит 5 декабря в 13:13 по Москве</b>
+        <span class="v9-sub">Новый экран аккаунтов с аватарками и скин без модов</span>
+      </div>
+      <div class="v9-right">
+        <div class="v9-clock" id="v9clock"><span>--</span><i>:</i><span>--</span><i>:</i><span>--</span></div>
+        <div class="v9-cap" id="v9cap">до старта</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Возможности</div>
       <h2>Что внутри лаунчера</h2>
-      <p>mifeksPROlauncher 1.8 — авторский лаунчер для Windows. Всё, что нужно для запуска игры, уже в одном окне.</p>
+      <p>mifeksPROlauncher 1.9 — авторский лаунчер для Windows. Всё, что нужно для запуска игры, уже в одном окне.</p>
     </div>
     <div class="cards reveal">
       <div class="card">
@@ -791,6 +817,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <figure class="shot">
         <img src="img/screen-main.webp" alt="Главный экран лаунчера mifeksPROlauncher" loading="lazy" width="960" height="540">
         <figcaption>Главный экран — версия, память и серверы</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/screen-accounts.png" alt="Экран аккаунтов с аватарками и превью скина" loading="lazy" width="960" height="540">
+        <figcaption>Аккаунты — аватарки, активный ник и скин без модов</figcaption>
       </figure>
       <figure class="shot">
         <img src="img/screen-settings.webp" alt="Настройки лаунчера" loading="lazy" width="960" height="540">
@@ -874,10 +904,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="dl reveal">
       <div class="dl-card main">
         <span class="tag">Портативная версия</span>
-        <h3>mifeks portable 1.8</h3>
-        <span class="sub">2,4 МБ · лаунчер 1.8 + инструкция</span>
-        <p class="desc">Распаковал и запустил — установка не нужна. Java лаунчер скачает сам при первом старте. Все вкладки: версии, аккаунт, моды и чат.</p>
-        <a class="btn primary" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.8/mifekspro-portable-1.8.zip">Скачать ZIP · 2,4 МБ</a>
+        <h3>mifeks portable 1.9</h3>
+        <span class="sub">2,5 МБ · лаунчер 1.9 + инструкция</span>
+        <p class="desc">Новый экран аккаунтов с аватарками и скин без модов: PNG 64×64 ставится прямо в лаунчере. Установка не нужна — Java скачается сама.</p>
+        <a class="btn primary locked" id="dl19" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.9/mifekspro-portable-1.9.zip">ZIP 1.9 откроется в 13:13 МСК</a>
+        <a class="btn ghost" style="margin-top:8px" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.8/mifekspro-portable-1.8.zip">Версия 1.8 · 2,4 МБ</a>
         <a class="btn ghost" style="margin-top:8px" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.0/mifekspro-portable.zip">Старая полная сборка 214 МБ</a>
       </div>
       <div class="dl-card">
@@ -928,6 +959,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <p class="desc">Пришлите версию игры, сборку (Forge или Fabric) и текст ошибки — так разберёмся быстрее. Скриншоты тоже можно.</p>
         <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/issues/new" target="_blank" rel="noopener">Issues на GitHub</a>
       </div>
+      <div class="dl-card">
+        <span class="tag">Канал</span>
+        <h3>Мы в MAX</h3>
+        <span class="sub">анонсы версий и таймеры обнов</span>
+        <p class="desc">Короткие посты о выходящих версиях, скриншоты сборок и разбор частых ошибок. Подпишитесь, чтобы не искать новую версию вручную.</p>
+        <a class="btn ghost" href="https://max.ru/join/LudLiFzWFL-AWMH0f5TxNblQGwYt0PkdOrT62w4Xmeg" target="_blank" rel="noopener">Подписаться в MAX</a>
+      </div>
     </div>
   </div>
 </section>
@@ -967,7 +1005,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <details><summary>Это безопасно?</summary><div class="body">Пароль от аккаунта лаунчер не запрашивает, данные хранятся локально. Файл можно проверить по SHA256 из блока загрузки или открыть на VirusTotal.</div></details>
       <details><summary>Почему антивирус ругается?</summary><div class="body">Файл не подписан цифровым сертификатом, а SmartScreen не любит новые .exe без подписи — отсюда «Не удалось проверить издателя». Сверьте SHA256 с хешем на странице: если совпадает, файл тот же, что загрузил автор.</div></details>
       <details><summary>Где хранятся миры и настройки?</summary><div class="body">На вашем компьютере, в папке лаунчера рядом с игровыми файлами. Перед обновлением и экспериментами с модами делайте копию папки мира.</div></details>
-<details><summary>Какая сейчас версия и что в ней нового?</summary><div class="body">Актуальная версия — 1.8, статус бета, выход из беты планируется в 2027 году. Список изменений — в разделе «Что нового», хеш файла — рядом с кнопкой скачивания.</div></details>
+<details><summary>Какая сейчас версия и что в ней нового?</summary><div class="body">Актуальная версия — 1.9, статус бета, выход из беты планируется в 2027 году. Список изменений — в разделе «Что нового», хеш файла — рядом с кнопкой скачивания.</div></details>
       <details><summary>Скачивание не началось — что делать?</summary><div class="body">Обновите страницу и нажмите кнопку ещё раз. Если браузер блокирует загрузку .exe, разрешите её вручную. Резервная ссылка — в блоке загрузки.</div></details>
     </div>
   </div>
@@ -977,13 +1015,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Загрузка</div>
-      <h2>Скачать mifeksPROlauncher 1.8 для Windows</h2>
+      <h2>Скачать mifeksPROlauncher 1.9 для Windows</h2>
       <p>Один файл, без установщика и регистрации. Хеш и ссылка для проверки — сразу под кнопкой.</p>
     </div>
     <div class="dl reveal">
       <div class="dl-card main">
         <span class="tag">Актуальная версия</span>
-        <h3>mifeksPROlauncher 1.8 · бета</h3>
+        <h3>mifeksPROlauncher 1.9 · бета</h3>
         <span class="sub">mifekspro.exe · 2 718 720 байт · Windows 10/11</span>
         <p class="desc">Forge, Fabric, NeoForge, OptiFine, 103 версии игры, Modrinth, 12 серверов и вкладка «Битва построек».</p>
         <a class="btn primary" href="mifekspro.exe" download>
@@ -1002,7 +1040,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <a class="btn ghost" style="margin-top:8px" href="archive/mifekspro-1.4.exe" download>1.4 · бета · 2 609 152 байта</a>
       </div>
     </div>
-    <p class="muted" style="font-size:.84rem;margin-top:16px">Версия 1.8 — бета. Возможны ошибки и вылеты: проект выйдет из беты в 2027 году. Перед запуском сделайте резервную копию мира.</p>
+    <p class="muted" style="font-size:.84rem;margin-top:16px">Версия 1.9 — бета. Возможны ошибки и вылеты: проект выйдет из беты в 2027 году. Перед запуском сделайте резервную копию мира.</p>
   </div>
 </section>
 
@@ -1025,13 +1063,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <div>
         <h4>Ещё</h4>
         <a href="https://evibe-c978d.web.app" target="_blank" rel="noopener">Мессенджер evibe</a>
+        <a href="https://max.ru/join/LudLiFzWFL-AWMH0f5TxNblQGwYt0PkdOrT62w4Xmeg" target="_blank" rel="noopener">Канал в MAX</a>
         <a href="privacy.html">Политика конфиденциальности</a>
         <a href="https://github.com/mifeks/mifeks.github.io/issues/new" rel="noopener" target="_blank">Сообщить об ошибке</a>
         <a href="mailto:miferpro@vk.com">miferpro@vk.com</a>
       </div>
     </div>
     <div class="frow">
-      <span>© 2026 mifeksPROlauncher · 1.8 бета · выход из беты в 2027 · файл не подписан сертификатом</span>
+      <span>© 2026 mifeksPROlauncher · 1.9 бета · выход из беты в 2027 · файл не подписан сертификатом</span>
       <span>Minecraft — товарный знак Mojang AB. Проект не связан с Mojang и Microsoft.</span>
     </div>
   </div>
@@ -1086,7 +1125,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   var titleEl= document.getElementById("spTitle");
   var words  = titleEl ? titleEl.querySelectorAll("span") : [];
 
-  var KICKER = "mifeksPROlauncher · 1.8";
+  var KICKER = "mifeksPROlauncher · 1.9";
   var SUB    = "103 версии игры, Forge, Fabric и NeoForge, моды с Modrinth — в одном окне. Без установки.";
   var HINT   = "нажми, чтобы открыть сайт";
 
@@ -1290,6 +1329,41 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     }
   });
   try { go.focus({ preventScroll: true }); } catch(e) { go.focus(); }
+})();
+</script>
+<script>
+(function(){
+  var at = Date.UTC(2026, 11, 5, 10, 13, 0);
+  var clock = document.getElementById("v9clock");
+  var cap = document.getElementById("v9cap");
+  var band = document.getElementById("v9");
+  var dl = document.getElementById("dl19");
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function unlock() {
+    if (band) band.className = "v9 done";
+    if (clock) clock.innerHTML = "<span>1.9 уже вышла</span>";
+    if (cap) cap.textContent = "забирайте новую сборку";
+    if (dl && !dl.getAttribute("href")) {
+      dl.className = "btn primary";
+      dl.setAttribute("href", dl.getAttribute("data-href"));
+      dl.textContent = "Скачать ZIP · 2,5 МБ";
+    }
+  }
+  function tick() {
+    var left = at - Date.now();
+    if (left <= 0) { unlock(); return; }
+    var s = Math.floor(left / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), q = s % 60;
+    if (clock) clock.innerHTML = "<span>" + pad(h) + "</span><i>:</i><span>" + pad(m) + "</span><i>:</i><span>" + pad(q) + "</span>";
+    if (cap) cap.textContent = "до старта 1.9 · 5 декабря, 13:13 МСК";
+    if (dl) {
+      dl.className = "btn primary locked";
+      dl.removeAttribute("href");
+      dl.textContent = "ZIP 1.9 откроется в 13:13 МСК";
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body>
