@@ -705,13 +705,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <h1>Лаунчер Minecraft<br><span class="grad">без лишних шагов</span></h1>
       <p class="lead">Forge, Fabric, NeoForge, OptiFine, все релизы и снапшоты, поиск модов на Modrinth и оффлайн-ник — в одном окне. Установка не нужна: скачали файл и играете.</p>
       <div class="actions">
-        <a class="btn primary" href="mifekspro.exe" download>
+        <a class="btn primary locked" id="dl1" data-href="mifekspro.exe" data-lock="1.9 откроется в 13:13 МСК" data-open="Скачать для Windows · 2,6 МБ" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-          Скачать для Windows · 2,6 МБ
+          <span class="lbl">Скачать для Windows · 2,6 МБ</span>
         </a>
         </div>
       <div class="meta-row">
-        <span><b>2 718 720 байт</b></span>
+        <span>2 736 128 байт</span>
         <span class="dot-sep">·</span>
         <span>обновлено 4 декабря 2026</span>
         <span class="dot-sep">·</span>
@@ -907,7 +907,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <h3>mifeks portable 1.9</h3>
         <span class="sub">2,5 МБ · лаунчер 1.9 + инструкция</span>
         <p class="desc">Новый экран аккаунтов с аватарками и скин без модов: PNG 64×64 ставится прямо в лаунчере. Установка не нужна — Java скачается сама.</p>
-        <a class="btn primary locked" id="dl19" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.9/mifekspro-portable-1.9.zip">ZIP 1.9 откроется в 13:13 МСК</a>
+        <a class="btn primary locked" id="dl19" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.9/mifekspro-portable-1.9.zip" data-lock="ZIP 1.9 откроется в 13:13 МСК" data-open="Скачать ZIP · 2,5 МБ"><span class="lbl">ZIP 1.9 откроется в 13:13 МСК</span></a>
         <a class="btn ghost" style="margin-top:8px" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.8/mifekspro-portable-1.8.zip">Версия 1.8 · 2,4 МБ</a>
         <a class="btn ghost" style="margin-top:8px" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.0/mifekspro-portable.zip">Старая полная сборка 214 МБ</a>
       </div>
@@ -964,7 +964,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <h3>Мы в MAX</h3>
         <span class="sub">анонсы версий и таймеры обнов</span>
         <p class="desc">Короткие посты о выходящих версиях, скриншоты сборок и разбор частых ошибок. Подпишитесь, чтобы не искать новую версию вручную.</p>
-        <a class="btn ghost" href="https://max.ru/join/LudLiFzWFL-AWMH0f5TxNblQGwYt0PkdOrT62w4Xmeg" target="_blank" rel="noopener">Подписаться в MAX</a>
+        <a class="btn primary" href="https://max.ru/join/LudLiFzWFL-AWMH0f5TxNblQGwYt0PkdOrT62w4Xmeg" target="_blank" rel="noopener">Подписаться в MAX</a>
       </div>
     </div>
   </div>
@@ -1024,9 +1024,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <h3>mifeksPROlauncher 1.9 · бета</h3>
         <span class="sub">mifekspro.exe · 2 736 128 байт · Windows 10/11</span>
         <p class="desc">Forge, Fabric, NeoForge, OptiFine, 103 версии игры, Modrinth, 12 серверов и вкладка «Битва построек».</p>
-        <a class="btn primary" href="mifekspro.exe" download>
+        <a class="btn primary locked" id="dl2" data-href="mifekspro.exe" data-lock="Скачать 1.9 · в 13:13 МСК" data-open="Скачать · 2,6 МБ" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-          Скачать · 2,6 МБ
+          <span class="lbl">Скачать · 2,6 МБ</span>
         </a>
         <div class="sha">SHA256: ac62a4353ed8212a80538de6cf065e8453b19a7328ae97fc580bf38d1b14f933<br>обновлено 4 декабря 2026</div>
         <a class="btn ghost sm" style="margin-top:10px" href="https://www.virustotal.com/gui/file/ac62a4353ed8212a80538de6cf065e8453b19a7328ae97fc580bf38d1b14f933" rel="noopener" target="_blank">Проверить на VirusTotal</a>
@@ -1337,17 +1337,25 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   var clock = document.getElementById("v9clock");
   var cap = document.getElementById("v9cap");
   var band = document.getElementById("v9");
-  var dl = document.getElementById("dl19");
+  var locks = document.querySelectorAll("[data-href]");
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function setLocked(el, on) {
+    var lbl = el.querySelector(".lbl");
+    if (on) {
+      el.className = "btn primary locked";
+      el.removeAttribute("href");
+      if (lbl) lbl.textContent = el.getAttribute("data-lock") || "скоро";
+    } else {
+      el.className = "btn primary";
+      el.setAttribute("href", el.getAttribute("data-href"));
+      if (lbl) lbl.textContent = el.getAttribute("data-open") || "Скачать";
+    }
+  }
   function unlock() {
     if (band) band.className = "v9 done";
     if (clock) clock.innerHTML = "<span>1.9 уже вышла</span>";
     if (cap) cap.textContent = "забирайте новую сборку";
-    if (dl && !dl.getAttribute("href")) {
-      dl.className = "btn primary";
-      dl.setAttribute("href", dl.getAttribute("data-href"));
-      dl.textContent = "Скачать ZIP · 2,5 МБ";
-    }
+    for (var i = 0; i < locks.length; i++) setLocked(locks[i], false);
   }
   function tick() {
     var left = at - Date.now();
@@ -1356,11 +1364,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), q = s % 60;
     if (clock) clock.innerHTML = "<span>" + pad(h) + "</span><i>:</i><span>" + pad(m) + "</span><i>:</i><span>" + pad(q) + "</span>";
     if (cap) cap.textContent = "до старта 1.9 · 5 декабря, 13:13 МСК";
-    if (dl) {
-      dl.className = "btn primary locked";
-      dl.removeAttribute("href");
-      dl.textContent = "ZIP 1.9 откроется в 13:13 МСК";
-    }
+    for (var i = 0; i < locks.length; i++) setLocked(locks[i], true);
   }
   tick();
   setInterval(tick, 1000);
