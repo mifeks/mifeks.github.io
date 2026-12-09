@@ -701,28 +701,28 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 <section class="hero">
   <div class="wrap inner">
     <div>
-      <span class="eyebrow"><span class="pulse"></span>Версия 1.9 · бета · Windows</span>
+      <span class="eyebrow"><span class="pulse"></span>Версия 1.9.2 · бета · Windows</span>
       <h1>Лаунчер Minecraft<br><span class="grad">без лишних шагов</span></h1>
       <p class="lead">Forge, Fabric, NeoForge, OptiFine, все релизы и снапшоты, поиск модов на Modrinth и оффлайн-ник — в одном окне. Установка не нужна: скачали файл и играете.</p>
       <div class="actions">
-        <a class="btn primary locked" id="dl1" data-href="mifekspro.exe" data-lock="1.9 откроется в 13:13 МСК" data-open="Скачать для Windows · 2,6 МБ" download>
+        <a class="btn primary locked" id="dl1" data-href="mifekspro.exe" data-lock="1.9.2 откроется в 21:25 МСК" data-open="Скачать для Windows · 4,7 МБ" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-          <span class="lbl">Скачать для Windows · 2,6 МБ</span>
+          <span class="lbl">Скачать для Windows · 4,7 МБ</span>
         </a>
         </div>
       <div class="meta-row">
-        <span>2 736 128 байт</span>
+        <span>4 937 216 байт</span>
         <span class="dot-sep">·</span>
-        <span>обновлено 4 декабря 2026</span>
+        <span>обновлено 9 декабря 2026</span>
         <span class="dot-sep">·</span>
-        <span>SHA256: <b>3a21ba9c…17d28b</b></span>
+        <span>SHA256: <b>7fa986aa…66ee29</b></span>
       </div>
     </div>
 
     <div class="mock" aria-hidden="true">
       <div class="mock-head">
         <span class="tile" style="width:30px;height:30px;border-radius:9px;font-size:.9rem">M</span>
-        <span class="nm">mifeksPROlauncher 1.9</span>
+        <span class="nm">mifeksPROlauncher 1.9.2</span>
         <span class="chip">бета</span>
       </div>
       <div class="mock-body">
@@ -742,23 +742,43 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="stats reveal">
       <div class="stat"><b>4</b><span>загрузчика: Forge, Fabric, NeoForge, OptiFine</span></div>
       <div class="stat"><b>103</b><span>версии игры из официального списка</span></div>
-      <div class="stat"><b>12</b><span>популярных серверов с адресами</span></div>
-      <div class="stat"><b>2,6 МБ</b><span>размер файла, установка не нужна</span></div>
+      <div class="stat"><b>6</b><span>серверов с адресами и онлайном</span></div>
+      <div class="stat"><b>4,7 МБ</b><span>размер файла, установка не нужна</span></div>
     </div>
   </div>
 </section>
 
+<style>
+#news .news-feed{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:860px}
+#news .news-item{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-left:2px solid rgba(232,146,58,.8);border-radius:12px;padding:14px 18px 14px 20px;transition:background .18s ease,border-color .18s ease}
+#news .news-item:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);border-left-color:rgba(232,146,58,1)}
+#news .news-date{display:block;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mist-500);margin-bottom:5px}
+#news .news-item b{display:block;font-size:.98rem;color:var(--mist-100);margin-bottom:5px}
+#news .news-item p{margin:0;font-size:.88rem;line-height:1.55;color:var(--mist-400)}
+#news .news-note{margin-top:14px;font-size:.8rem;color:var(--mist-500)}
+#news .news-feed .news-item b:only-child{color:var(--mist-400);font-weight:500}
+</style>
+<section id="news">
+  <div class="wrap">
+    <h2 class="reveal">Новости лаунчера</h2>
+    <p class="sub reveal d1">Та же лента, что в лаунчере под списком серверов. Источник — файл launcher.json на этом сайте: обновили его, обновились и новости.</p>
+    <div id="newsFeed" class="news-feed">
+      <div class="news-item"><b>загружаю новости…</b></div>
+    </div>
+    <p class="news-note" id="newsMeta"></p>
+  </div>
+</section>
 <section id="v9band">
   <div class="wrap">
     <div class="v9" id="v9">
       <div class="v9-left">
-        <span class="v9-tag">Обновление 1.9</span>
-        <b>Выходит 5 декабря в 13:13 по Москве</b>
-        <span class="v9-sub">Новый экран аккаунтов с аватарками и скин без модов</span>
+        <span class="v9-tag">Обновление 1.9.2</span>
+        <b>Выходит сегодня в 21:25 по Москве</b>
+        <span class="v9-sub">Новости прямо в лаунчере, автообновление и аккуратная лента на сайте</span>
       </div>
       <div class="v9-right">
         <div class="v9-clock" id="v9clock"><span>--</span><i>:</i><span>--</span><i>:</i><span>--</span></div>
-        <div class="v9-cap" id="v9cap">до старта</div>
+        <div class="v9-cap" id="v9cap">до старта 1.9.2</div>
       </div>
     </div>
   </div>
@@ -1024,7 +1044,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <h3>mifeksPROlauncher 1.9 · бета</h3>
         <span class="sub">mifekspro.exe · 2 736 128 байт · Windows 10/11</span>
         <p class="desc">Forge, Fabric, NeoForge, OptiFine, 103 версии игры, Modrinth, 12 серверов и вкладка «Битва построек».</p>
-        <a class="btn primary locked" id="dl2" data-href="mifekspro.exe" data-lock="Скачать 1.9 · в 13:13 МСК" data-open="Скачать · 2,6 МБ" download>
+        <a class="btn primary locked" id="dl2" data-href="mifekspro.exe" data-lock="Скачать 1.9.2 · в 21:25 МСК" data-open="Скачать · 4,7 МБ" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
           <span class="lbl">Скачать · 2,6 МБ</span>
         </a>
@@ -1333,11 +1353,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 </script>
 <script>
 (function(){
-  var at = Date.UTC(2026, 11, 5, 10, 13, 0);
   var clock = document.getElementById("v9clock");
   var cap = document.getElementById("v9cap");
   var band = document.getElementById("v9");
   var locks = document.querySelectorAll("[data-href]");
+  var start = 0, timer = null;
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function setLocked(el, on) {
     var lbl = el.querySelector(".lbl");
@@ -1352,22 +1372,53 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     }
   }
   function unlock() {
+    if (timer) { clearInterval(timer); timer = null; }
     if (band) band.className = "v9 done";
-    if (clock) clock.innerHTML = "<span>1.9 уже вышла</span>";
+    if (clock) clock.innerHTML = "<span>1.9.2 уже вышла</span>";
     if (cap) cap.textContent = "забирайте новую сборку";
     for (var i = 0; i < locks.length; i++) setLocked(locks[i], false);
   }
   function tick() {
-    var left = at - Date.now();
+    var left = start - Date.now();
     if (left <= 0) { unlock(); return; }
     var s = Math.floor(left / 1000);
     var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), q = s % 60;
     if (clock) clock.innerHTML = "<span>" + pad(h) + "</span><i>:</i><span>" + pad(m) + "</span><i>:</i><span>" + pad(q) + "</span>";
-    if (cap) cap.textContent = "до старта 1.9 · 5 декабря, 13:13 МСК";
+    if (cap) cap.textContent = "до старта 1.9.2 · сегодня в 21:25 МСК";
     for (var i = 0; i < locks.length; i++) setLocked(locks[i], true);
   }
-  tick();
-  setInterval(tick, 1000);
+  for (var i = 0; i < locks.length; i++) setLocked(locks[i], true);
+  fetch("launcher.json", { cache: "no-store" })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      var t = d && d.release_at ? Date.parse(d.release_at) : 0;
+      if (t && !isNaN(t) && t - Date.now() > 0) {
+        start = t;
+        tick();
+        timer = setInterval(tick, 1000);
+      } else {
+        unlock();
+      }
+    })
+    .catch(unlock);
+})();
+</script>
+<script>
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  var feed=document.getElementById("newsFeed"),meta=document.getElementById("newsMeta");
+  if(!feed)return;
+  fetch("launcher.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.news||!d.news.length)return;
+    feed.innerHTML=d.news.map(function(n){
+      return '<article class="news-item">'+
+        (n.date?'<span class="news-date">'+esc(n.date)+'</span>':'')+
+        (n.title?'<b>'+esc(n.title)+'</b>':'')+
+        (n.text?'<p>'+esc(n.text)+'</p>':'')+
+      '</article>';
+    }).join('');
+    if(meta) meta.textContent = 'Версия на сайте: '+(d.version||'—')+(d.released?' · '+d.released:'');
+  }).catch(function(){});
 })();
 </script>
 </body>
