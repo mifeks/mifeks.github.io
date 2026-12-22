@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конвертер — Mix Browser</title>
+<link rel="stylesheet" href="_app.css">
+<script src="_theme.js"></script>
+<style>
+    .cv-wrap { max-width: 600px; margin: 0 auto; }
+    .cv-grid { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 10px; align-items: end; }
+    .cv-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .cv-field span { font-size: 12.5px; color: var(--muted); }
+    .cv-swap { display: flex; justify-content: center; padding-bottom: 3px; }
+    .cv-swap .icon-btn { width: 40px; height: 40px; font-size: 18px; }
+    .cv-cat { margin-bottom: 14px; }
+    .cv-result {
+        margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+        border: 1px solid var(--border); background: var(--field);
+        font-size: 26px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums;
+        word-break: break-all; min-height: 62px;
+    }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+    <header class="app-head">
+        <span class="app-badge" style="background:linear-gradient(135deg,#14b8a6,#0ea5e9)">Е</span>
+        <div>
+            <h1 class="app-title">Конвертер величин</h1>
+            <p class="app-sub">Длина, масса, температура и объём данных — быстро и без интернета.</p>
+        </div>
+    </header>
+    <div class="cv-wrap card">
+        <div class="cv-field cv-cat">
+            <span>Категория</span>
+            <select id="cat">
+                <option value="length">Длина</option>
+                <option value="mass">Масса</option>
+                <option value="temp">Температура</option>
+                <option value="data">Объём данных</option>
+            </select>
+        </div>
+        <div class="cv-grid">
+            <div class="cv-field">
+                <span>Из</span>
+                <select id="from"></select>
+                <input id="value" type="number" value="1" step="any">
+            </div>
+            <div class="cv-swap">
+                <button id="swap" class="icon-btn" type="button" title="Поменять местами">&#8646;</button>
+            </div>
+            <div class="cv-field">
+                <span>В</span>
+                <select id="to"></select>
+            </div>
+        </div>
+        <div id="result" class="cv-result">—</div>
+    </div>
+</div>
+<script>
+(function () {
+    'use strict';
+    var UNITS = {
+        length: {
+            base: 1,
+            list: [
+                ['mm', 'Миллиметры', 0.001], ['cm', 'Сантиметры', 0.01], ['m', 'Метры', 1], ['km', 'Километры', 1000],
+                ['in', 'Дюймы', 0.0254], ['ft', 'Футы', 0.3048], ['mi', 'Мили', 1609.344]
+            ]
+        },
+        mass: {
+            base: 1,
+            list: [
+                ['mg', 'Миллиграммы', 1e-6], ['g', 'Граммы', 0.001], ['kg', 'Килограммы', 1], ['t', 'Тонны', 1000],
+                ['lb', 'Фунты', 0.45359237], ['oz', 'Унции', 0.028349523125]
+            ]
+        },
+        temp: {
+            base: null,
+            list: [['c', 'Градусы Цельсия', 0], ['f', 'Градусы Фаренгейта', 0], ['k', 'Кельвины', 0]]
+        },
+        data: {
+            base: 1,
+            list: [
+                ['b', 'Биты', 0.125], ['B', 'Байты', 1], ['KB', 'Килобайты', 1024], ['MB', 'Мегабайты', 1048576],
+                ['GB', 'Гигабайты', 1073741824], ['TB', 'Терабайты', 1099511627776]
+            ]
+        }
+    };
+    var catEl = document.getElementById('cat');
+    var fromEl = document.getElementById('from');
+    var toEl = document.getElementById('to');
+    var valEl = document.getElementById('value');
+    var resEl = document.getElementById('result');
+
+    function unitList(cat) { return UNITS[cat].list; }
+    function unitById(cat, id) {
+        var l = unitList(cat);
+        for (var i = 0; i < l.length; i++) if (l[i][0] === id) return l[i];
+        return l[0];
+    }
+    function tempToC(v, id) {
+        if (id === 'f') return (v - 32) * 5 / 9;
+        if (id === 'k') return v - 273.15;
+        return v;
+    }
+    function tempFromC(c, id) {
+        if (id === 'f') return c * 9 / 5 + 32;
+        if (id === 'k') return c + 273.15;
+        return c;
+    }
+    function convert(cat, v, fromId, toId) {
+        if (cat === 'temp') return tempFromC(tempToC(v, fromId), toId);
+        var f = unitById(cat, fromId)[2];
+        var t = unitById(cat, toId)[2];
+        return v * f / t;
+    }
+    function fmt(v) {
+        if (!isFinite(v)) return '—';
+        var a = Math.abs(v);
+        if (a !== 0 && (a >= 1e12 || a < 1e-6)) return v.toExponential(4).replace('.', ',');
+        try {
+            return v.toLocaleString('ru-RU', { maximumFractionDigits: 8 });
+        } catch (e) {
+            return String(v);
+        }
+    }
+    function fillSelects() {
+        var cat = catEl.value;
+        var l = unitList(cat);
+        fromEl.textContent = '';
+        toEl.textContent = '';
+        l.forEach(function (u) {
+            var o1 = document.createElement('option');
+            o1.value = u[0]; o1.textContent = u[1];
+            fromEl.appendChild(o1);
+            var o2 = document.createElement('option');
+            o2.value = u[0]; o2.textContent = u[1];
+            toEl.appendChild(o2);
+        });
+        if (cat === 'length') { fromEl.value = 'm'; toEl.value = 'km'; }
+        else if (cat === 'mass') { fromEl.value = 'kg'; toEl.value = 'g'; }
+        else if (cat === 'temp') { fromEl.value = 'c'; toEl.value = 'f'; }
+        else { fromEl.value = 'MB'; toEl.value = 'GB'; }
+        update();
+    }
+    function update() {
+        var cat = catEl.value;
+        var v = parseFloat(valEl.value.replace(',', '.'));
+        if (isNaN(v)) { resEl.textContent = '—'; return; }
+        var r = convert(cat, v, fromEl.value, toEl.value);
+        resEl.textContent = fmt(r) + ' ' + unitById(cat, toEl.value)[0];
+    }
+
+    catEl.addEventListener('change', fillSelects);
+    fromEl.addEventListener('change', update);
+    toEl.addEventListener('change', update);
+    valEl.addEventListener('input', update);
+    document.getElementById('swap').addEventListener('click', function () {
+        var f = fromEl.value;
+        fromEl.value = toEl.value;
+        toEl.value = f;
+        update();
+    });
+
+    fillSelects();
+})();
+</script>
+</body>
+</html>
