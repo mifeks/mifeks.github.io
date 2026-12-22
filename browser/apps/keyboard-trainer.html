@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр клавиатуры - Mix Browser</title>
+<link rel="stylesheet" href="_app.css">
+<style>
+.controls .row { flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.stat { background: var(--field); border: 1px solid var(--field-border); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.stat b { display: block; font-size: 22px; letter-spacing: .01em; }
+.stat span { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; }
+.typebox { margin-top: 14px; cursor: text; outline: none; }
+.typebox:focus { border-color: var(--accent); }
+.text { font-family: "Consolas", "Courier New", monospace; font-size: 19px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; max-height: 190px; overflow-y: auto; }
+.ch { border-radius: 4px; }
+.ch.ok { color: #4ade80; }
+.ch.bad { color: #f87171; background: rgba(248, 113, 113, .16); text-decoration: underline wavy #f87171; text-underline-offset: 3px; }
+.ch.cur { background: var(--accent); color: #fff; border-radius: 4px; box-shadow: 0 0 0 2px var(--accent); animation: caret 1s steps(2) infinite; }
+@keyframes caret { 50% { opacity: .6; } }
+.hint { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+.actions { margin-top: 12px; flex-wrap: wrap; }
+.result { margin-top: 14px; }
+.result h2 { margin: 0 0 6px; font-size: 18px; }
+.result p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.tasks-card { margin-top: 14px; }
+.tasks-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.tasks-head h2 { margin: 0; font-size: 17px; }
+.task { display: flex; gap: 10px; align-items: center; padding: 9px 11px; border: 1px solid var(--border); border-radius: 12px; background: var(--field); font-size: 13.5px; }
+.task .mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; flex: none; border: 1px solid var(--border); color: var(--muted); }
+.task.done .mark { background: #22c55e; border-color: #22c55e; color: #08101c; }
+.task.done { color: var(--muted); }
+@media (max-width: 520px) { .stat b { font-size: 18px; } .text { font-size: 17px; } }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+  <header class="app-head">
+    <span class="app-badge" style="background:linear-gradient(135deg,#eab308,#f97316)">К</span>
+    <div>
+      <h1 class="app-title">Тренажёр клавиатуры</h1>
+      <p class="app-sub">Печатай быстрее: задания, скорость, точность и рекорды - всё хранится локально на этом компьютере.</p>
+    </div>
+  </header>
+
+  <div class="card controls">
+    <div class="row">
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn active" data-mode="words" type="button">Слова</button>
+        <button class="seg-btn" data-mode="sentences" type="button">Предложения</button>
+        <button class="seg-btn" data-mode="letters" type="button">Буквы</button>
+      </div>
+      <div class="seg" id="durSeg">
+        <button class="seg-btn" data-dur="30" type="button">30 с</button>
+        <button class="seg-btn active" data-dur="60" type="button">60 с</button>
+        <button class="seg-btn" data-dur="120" type="button">120 с</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stWpm">0</b><span>слов/мин</span></div>
+      <div class="stat"><b id="stAcc">100%</b><span>точность</span></div>
+      <div class="stat"><b id="stTime">60 с</b><span>осталось</span></div>
+      <div class="stat"><b id="stErr">0</b><span>ошибок</span></div>
+    </div>
+  </div>
+
+  <div class="card typebox" id="typebox" tabindex="0" aria-label="Поле для печати">
+    <div id="text" class="text"></div>
+    <div id="hint" class="hint">Начни печатать - таймер запустится автоматически.</div>
+  </div>
+
+  <div class="row actions">
+    <button class="btn primary" id="newBtn" type="button">Новый текст</button>
+    <button class="btn" id="resetBtn" type="button">Сбросить прогресс</button>
+    <span class="muted" id="best"></span>
+  </div>
+
+  <div class="card result hidden" id="result"></div>
+
+  <section class="card tasks-card">
+    <div class="tasks-head"><h2>Задания</h2><span class="muted" id="taskCount"></span></div>
+    <div id="tasks" class="list"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var STORE = 'mix.keyboard.v1';
+    var WORDS = ('дом кот лес сад река море город школа книга стол стул окно дверь лампа ручка тетрадь доска парта класс урок звонок перемена ' +
+        'задача пример ответ вопрос письмо рассказ стихи песня музыка картина краски кисть альбом линейка ластик рюкзак форма обувь куртка шапка ' +
+        'шарф перчатка солнце небо облако ветер дождь снег зима весна лето осень утро вечер ночь день неделя месяц год час минута секунда время ' +
+        'работа отдых игра спорт бег прыжок плавание футбол хоккей шахматы велосипед самокат машина автобус поезд трамвай метро дорога улица ' +
+        'площадь мост берег поле гора холм озеро пруд ручей трава цветок дерево куст лист корень ветка ягода гриб птица рыба зверь кошка собака ' +
+        'корова лошадь овца коза курица петух мышка заяц волк лиса медведь еж белка тигр слон').split(' ');
+    var SENTENCES = [
+        'Утром солнце поднимается над лесом и освещает дорогу.',
+        'Школьники спешат на урок и несут тетради в рюкзаках.',
+        'На столе лежит раскрытая книга и цветной карандаш.',
+        'Мы любим читать рассказы о путешествиях и открытиях.',
+        'Ветер гонит облака по синему небу.',
+        'Летом друзья играют в футбол на зеленом поле.',
+        'Осенью листья кружатся и падают на мокрую землю.',
+        'Зимой снег укрывает город мягким белым одеялом.',
+        'Весной в парке распускаются первые цветы.',
+        'Река блестит на солнце и тихо течет к морю.',
+        'Библиотека открыта до вечера каждый день кроме воскресенья.',
+        'Поезд прибывает на станцию ровно в восемь часов.',
+        'Учись печатать быстро и не смотри на клавиатуру.',
+        'Каждый день понемногу тренировки дает большой результат.',
+        'Ошибки не страшны если их заметить и исправить.',
+        'Терпение и внимание помогают в любом деле.'
+    ];
+    var LETTERS = [
+        'фыва олдж', 'фыва олдж', 'ао лд ыв фд', 'фа вы ол дж', 'уке нгш щзх',
+        'йцукен гшщзх', 'ячсми тьбю', 'фыва олдж я ч', 'ми ть ся бю', 'про ввод'
+    ];
+
+    var TASKS = [
+        { id: 'first', text: 'Завершить первый раунд', check: function (s) { return s.rounds >= 1; } },
+        { id: 'w20', text: 'Скорость 20 слов в минуту', check: function (s) { return s.bestWpm >= 20; } },
+        { id: 'w40', text: 'Скорость 40 слов в минуту', check: function (s) { return s.bestWpm >= 40; } },
+        { id: 'w60', text: 'Скорость 60 слов в минуту', check: function (s) { return s.bestWpm >= 60; } },
+        { id: 'acc95', text: 'Точность 95% за раунд', check: function (s) { return s.bestAcc >= 95; } },
+        { id: 'perfect', text: 'Раунд без единой ошибки', check: function (s) { return (s.perfect || 0) >= 1; } },
+        { id: 'chars', text: '1000 символов за всё время', check: function (s) { return s.totalChars >= 1000; } }
+    ];
+
+    var state = { bestWpm: 0, bestAcc: 0, rounds: 0, totalChars: 0, perfect: 0 };
+    try {
+        var saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+        if (saved && typeof saved === 'object') {
+            state.bestWpm = Number(saved.bestWpm) || 0;
+            state.bestAcc = Number(saved.bestAcc) || 0;
+            state.rounds = Number(saved.rounds) || 0;
+            state.totalChars = Number(saved.totalChars) || 0;
+            state.perfect = Number(saved.perfect) || 0;
+        }
+    } catch (e) {}
+
+    function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+    function el(id) { return document.getElementById(id); }
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+    var textEl = el('text'), hintEl = el('hint'), boxEl = el('typebox'), resultEl = el('result');
+    var mode = 'words', dur = 60;
+    var target = '', pos = 0, okArr = [], typed = 0, errors = 0, started = false, finished = false, t0 = 0, timer = null;
+
+    function buildTarget() {
+        var i, out = [];
+        if (mode === 'sentences') {
+            var arr = shuffle(SENTENCES.slice());
+            return arr.slice(0, 10).join(' ');
+        }
+        if (mode === 'letters') {
+            for (i = 0; i < 12; i++) out.push(LETTERS[Math.floor(Math.random() * LETTERS.length)]);
+            return out.join(' ');
+        }
+        for (i = 0; i < 45; i++) out.push(WORDS[Math.floor(Math.random() * WORDS.length)]);
+        return out.join(' ');
+    }
+
+    function renderText() {
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < target.length; i++) {
+            var s = document.createElement('span');
+            s.className = 'ch';
+            if (i < pos) { s.className += okArr[i] ? ' ok' : ' bad'; }
+            else if (i === pos) { s.className += ' cur'; }
+            s.textContent = target[i];
+            frag.appendChild(s);
+        }
+        textEl.innerHTML = '';
+        textEl.appendChild(frag);
+        var cur = textEl.querySelector('.cur');
+        if (cur) {
+            var top = cur.offsetTop;
+            if (top < textEl.scrollTop || top > textEl.scrollTop + textEl.clientHeight - 40) {
+                textEl.scrollTop = Math.max(0, top - 60);
+            }
+        }
+    }
+
+    function liveStats(elapsed) {
+        if (elapsed === undefined) elapsed = started ? (Date.now() - t0) / 1000 : 0;
+        var acc = typed ? Math.round(((typed - errors) / typed) * 100) : 100;
+        var wpm = elapsed > 0 ? Math.round((typed / 5) / (elapsed / 60)) : 0;
+        el('stWpm').textContent = wpm;
+        el('stAcc').textContent = acc + '%';
+        el('stErr').textContent = errors;
+        el('stTime').textContent = started && !finished ? Math.max(0, Math.ceil(dur - elapsed)) + ' с' : (finished ? '0 с' : dur + ' с');
+    }
+
+    function renderTasks() {
+        var done = 0, html = '';
+        for (var i = 0; i < TASKS.length; i++) {
+            var d = TASKS[i].check(state);
+            if (d) done++;
+            html += '<div class="task' + (d ? ' done' : '') + '"><span class="mark">' + (d ? '✓' : '·') + '</span><span>' + TASKS[i].text + '</span></div>';
+        }
+        el('tasks').innerHTML = html;
+        el('taskCount').textContent = done + ' из ' + TASKS.length;
+    }
+
+    function renderBest() {
+        el('best').textContent = state.rounds ? ('Рекорд: ' + state.bestWpm + ' сл/мин · точность ' + state.bestAcc + '% · раундов ' + state.rounds) : 'Рекордов пока нет';
+    }
+
+    function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+    function newRound() {
+        stopTimer();
+        target = buildTarget();
+        pos = 0; okArr = []; typed = 0; errors = 0; started = false; finished = false; t0 = 0;
+        resultEl.classList.add('hidden');
+        resultEl.innerHTML = '';
+        hintEl.classList.remove('hidden');
+        hintEl.textContent = 'Начни печатать - таймер запустится автоматически.';
+        renderText();
+        liveStats(0);
+        boxEl.focus();
+    }
+
+    function tick() {
+        var elapsed = (Date.now() - t0) / 1000;
+        liveStats(elapsed);
+        if (elapsed >= dur) finishRound();
+    }
+
+    function finishRound() {
+        if (finished) return;
+        finished = true;
+        stopTimer();
+        var elapsed = Math.max(1, (Date.now() - t0) / 1000);
+        var wpm = Math.round((typed / 5) / (elapsed / 60));
+        var acc = typed ? Math.round(((typed - errors) / typed) * 100) : 0;
+        var prevBest = state.bestWpm;
+        state.bestWpm = Math.max(state.bestWpm, wpm);
+        state.bestAcc = Math.max(state.bestAcc, acc);
+        state.rounds += 1;
+        state.totalChars += typed;
+        if (errors === 0 && typed >= 40) state.perfect = (state.perfect || 0) + 1;
+        save();
+        liveStats(elapsed);
+        el('stTime').textContent = '0 с';
+        hintEl.classList.add('hidden');
+        resultEl.innerHTML = '<h2>Раунд завершён</h2><p>Скорость: <b>' + wpm + ' сл/мин</b> · Точность: <b>' + acc + '%</b> · Ошибок: <b>' + errors +
+            '</b> · Символов: <b>' + typed + '</b>' + (wpm > prevBest ? ' · <b style="color:#4ade80">Новый рекорд!</b>' : '') +
+            '<br>Нажми «Новый текст», чтобы продолжить.</p>';
+        resultEl.classList.remove('hidden');
+        renderTasks();
+        renderBest();
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (finished) return;
+        if (e.key === 'Backspace') {
+            e.preventDefault();
+            if (pos > 0) { pos -= 1; okArr.pop(); renderText(); }
+            return;
+        }
+        if (e.key.length !== 1) return;
+        e.preventDefault();
+        if (!started) { started = true; t0 = Date.now(); hintEl.classList.add('hidden'); timer = setInterval(tick, 100); }
+        var ch = e.key.toLowerCase();
+        var want = (target[pos] || '').toLowerCase();
+        typed += 1;
+        if (ch === want) { okArr.push(true); } else { errors += 1; okArr.push(false); }
+        pos += 1;
+        renderText();
+        liveStats((Date.now() - t0) / 1000);
+        if (pos >= target.length) finishRound();
+    });
+
+    el('modeSeg').addEventListener('click', function (e) {
+        var b = e.target.closest('.seg-btn');
+        if (!b) return;
+        [].forEach.call(this.querySelectorAll('.seg-btn'), function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        mode = b.getAttribute('data-mode');
+        b.blur();
+        newRound();
+    });
+    el('durSeg').addEventListener('click', function (e) {
+        var b = e.target.closest('.seg-btn');
+        if (!b) return;
+        [].forEach.call(this.querySelectorAll('.seg-btn'), function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        dur = Number(b.getAttribute('data-dur')) || 60;
+        b.blur();
+        newRound();
+    });
+    el('newBtn').addEventListener('click', function () { this.blur(); newRound(); });
+    el('resetBtn').addEventListener('click', function () {
+        this.blur();
+        if (!window.confirm('Сбросить рекорды и выполненные задания?')) return;
+        state = { bestWpm: 0, bestAcc: 0, rounds: 0, totalChars: 0, perfect: 0 };
+        save();
+        renderTasks();
+        renderBest();
+        newRound();
+    });
+    boxEl.addEventListener('click', function () { boxEl.focus(); });
+
+    renderTasks();
+    renderBest();
+    newRound();
+})();
+</script>
+</body>
+</html>
