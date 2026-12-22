@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таймер — Mix Browser</title>
+<link rel="stylesheet" href="_app.css">
+<script src="_theme.js"></script>
+<style>
+    .timer-wrap { max-width: 520px; margin: 0 auto; }
+    .timer-display {
+        font-size: 72px; font-weight: 800; text-align: center; letter-spacing: 1px;
+        font-variant-numeric: tabular-nums; line-height: 1.1; margin: 8px 0 6px;
+    }
+    .timer-display.done { color: var(--accent); animation: blink .5s steps(2, start) infinite; }
+    @keyframes blink { to { opacity: .35; } }
+    .timer-note { text-align: center; color: var(--muted); font-size: 13.5px; min-height: 20px; margin-bottom: 12px; }
+    .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .controls .btn { min-width: 110px; height: 42px; font-size: 14.5px; }
+    .set-row { display: flex; gap: 10px; justify-content: center; align-items: flex-end; margin-bottom: 6px; }
+    .set-row label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); text-align: center; }
+    .set-row input { width: 96px; text-align: center; font-size: 18px; font-weight: 700; }
+    .laps { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .lap { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: var(--field); border: 1px solid var(--border); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    .lap span:first-child { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+    <header class="app-head">
+        <span class="app-badge" style="background:linear-gradient(135deg,#ef4444,#f97316)">Т</span>
+        <div>
+            <h1 class="app-title">Таймер</h1>
+            <p class="app-sub">Обратный отсчёт со звуком и секундомер с кругами.</p>
+        </div>
+    </header>
+
+    <div class="timer-wrap card">
+        <div style="display:flex; justify-content:center; margin-bottom:14px">
+            <div class="seg" id="modeSeg">
+                <button class="seg-btn active" type="button" data-mode="timer">Таймер</button>
+                <button class="seg-btn" type="button" data-mode="stopwatch">Секундомер</button>
+            </div>
+        </div>
+
+        <div id="paneTimer">
+            <div id="timerDisplay" class="timer-display">05:00</div>
+            <div id="timerNote" class="timer-note">Выбери время и нажми «Старт»</div>
+            <div class="set-row">
+                <label>Минуты<input id="inMin" type="number" min="0" max="999" value="5"></label>
+                <label>Секунды<input id="inSec" type="number" min="0" max="59" value="0"></label>
+            </div>
+            <div class="controls" style="margin-top:14px">
+                <button id="timerStart" class="btn primary" type="button">Старт</button>
+                <button id="timerReset" class="btn" type="button">Сброс</button>
+            </div>
+        </div>
+
+        <div id="paneStopwatch" class="hidden">
+            <div id="swDisplay" class="timer-display">00:00.0</div>
+            <div class="timer-note">Секундомер</div>
+            <div class="controls">
+                <button id="swStart" class="btn primary" type="button">Старт</button>
+                <button id="swLap" class="btn" type="button">Круг</button>
+                <button id="swReset" class="btn" type="button">Сброс</button>
+            </div>
+            <div id="laps" class="laps"></div>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    'use strict';
+    var mode = 'timer';
+
+    /* ---------- Таймер ---------- */
+    var tTotal = 5 * 60 * 1000;
+    var tRemain = tTotal;
+    var tEndAt = 0;
+    var tRunning = false;
+    var tTick = null;
+    var timerDisplay = document.getElementById('timerDisplay');
+    var timerNote = document.getElementById('timerNote');
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function fmtTimer(ms) {
+        ms = Math.max(0, ms);
+        var total = Math.ceil(ms / 1000);
+        var m = Math.floor(total / 60);
+        var s = total % 60;
+        return pad(m) + ':' + pad(s);
+    }
+    function readInputs() {
+        var m = parseInt(document.getElementById('inMin').value, 10);
+        var s = parseInt(document.getElementById('inSec').value, 10);
+        if (isNaN(m) || m < 0) m = 0;
+        if (isNaN(s) || s < 0) s = 0;
+        if (s > 59) s = 59;
+        return (m * 60 + s) * 1000;
+    }
+    function beep() {
+        try {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            var ctx = new Ctx();
+            var times = [0, 0.45, 0.9];
+            times.forEach(function (t) {
+                var o = ctx.createOscillator();
+                var g = ctx.createGain();
+                o.type = 'sine';
+                o.frequency.value = 880;
+                g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+                g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.3);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(ctx.currentTime + t);
+                o.stop(ctx.currentTime + t + 0.32);
+            });
+            setTimeout(function () { try { ctx.close(); } catch (e) {} }, 1600);
+        } catch (e) { /* без звука */ }
+    }
+    function renderTimer() {
+        timerDisplay.textContent = fmtTimer(tRemain);
+        var btn = document.getElementById('timerStart');
+        btn.textContent = tRunning ? 'Пауза' : (tRemain < tTotal && tRemain > 0 ? 'Продолжить' : 'Старт');
+    }
+    function tickTimer() {
+        if (!tRunning) return;
+        var left = tEndAt - Date.now();
+        if (left <= 0) {
+            tRemain = 0;
+            tRunning = false;
+            clearInterval(tTick);
+            tTick = null;
+            timerDisplay.textContent = '00:00';
+            timerDisplay.classList.add('done');
+            timerNote.textContent = 'Время вышло!';
+            beep();
+            renderTimer();
+            return;
+        }
+        tRemain = left;
+        timerDisplay.textContent = fmtTimer(tRemain);
+    }
+    function startTimer() {
+        if (tRunning) {
+            tRunning = false;
+            clearInterval(tTick);
+            tTick = null;
+            tRemain = Math.max(0, tEndAt - Date.now());
+            timerNote.textContent = 'Пауза';
+            renderTimer();
+            return;
+        }
+        if (tRemain <= 0) tRemain = readInputs();
+        if (tRemain <= 0) {
+            timerNote.textContent = 'Укажи время больше нуля';
+            return;
+        }
+        tEndAt = Date.now() + tRemain;
+        tRunning = true;
+        timerDisplay.classList.remove('done');
+        timerNote.textContent = 'Идёт отсчёт…';
+        if (tTick) clearInterval(tTick);
+        tTick = setInterval(tickTimer, 100);
+        renderTimer();
+    }
+    function resetTimer() {
+        tRunning = false;
+        if (tTick) { clearInterval(tTick); tTick = null; }
+        tRemain = readInputs();
+        tTotal = tRemain;
+        timerDisplay.classList.remove('done');
+        timerNote.textContent = 'Выбери время и нажми «Старт»';
+        renderTimer();
+    }
+    document.getElementById('timerStart').addEventListener('click', startTimer);
+    document.getElementById('timerReset').addEventListener('click', resetTimer);
+    ['inMin', 'inSec'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+            if (!tRunning) {
+                tTotal = readInputs();
+                tRemain = tTotal;
+                renderTimer();
+            }
+        });
+    });
+
+    /* ---------- Секундомер ---------- */
+    var swElapsed = 0;
+    var swStartAt = 0;
+    var swRunning = false;
+    var swTick = null;
+    var swDisplay = document.getElementById('swDisplay');
+    var lapsEl = document.getElementById('laps');
+    var swLapTimes = [];
+
+    function fmtSW(ms) {
+        ms = Math.max(0, ms);
+        var t = Math.floor(ms / 100);
+        var tenths = t % 10;
+        var totalSec = Math.floor(t / 10);
+        var s = totalSec % 60;
+        var m = Math.floor(totalSec / 60) % 60;
+        var h = Math.floor(totalSec / 3600);
+        return (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(s) + '.' + tenths;
+    }
+    function renderStopwatch() {
+        swDisplay.textContent = fmtSW(swElapsed);
+        document.getElementById('swStart').textContent = swRunning ? 'Пауза' : 'Старт';
+    }
+    function tickSW() {
+        if (!swRunning) return;
+        swElapsed = Date.now() - swStartAt;
+        swDisplay.textContent = fmtSW(swElapsed);
+    }
+    function toggleSW() {
+        if (swRunning) {
+            swRunning = false;
+            clearInterval(swTick);
+            swTick = null;
+            swElapsed += 0;
+        } else {
+            swRunning = true;
+            swStartAt = Date.now() - swElapsed;
+            swTick = setInterval(tickSW, 50);
+        }
+        renderStopwatch();
+    }
+    function lapSW() {
+        if (!swRunning) return;
+        swLapTimes.unshift(swElapsed);
+        renderLaps();
+    }
+    function renderLaps() {
+        lapsEl.textContent = '';
+        swLapTimes.forEach(function (ms, i) {
+            var row = document.createElement('div');
+            row.className = 'lap';
+            var a = document.createElement('span');
+            a.textContent = 'Круг ' + (swLapTimes.length - i);
+            var b = document.createElement('span');
+            b.textContent = fmtSW(ms);
+            row.appendChild(a);
+            row.appendChild(b);
+            lapsEl.appendChild(row);
+        });
+    }
+    function resetSW() {
+        swRunning = false;
+        if (swTick) { clearInterval(swTick); swTick = null; }
+        swElapsed = 0;
+        swLapTimes = [];
+        renderLaps();
+        renderStopwatch();
+    }
+    document.getElementById('swStart').addEventListener('click', toggleSW);
+    document.getElementById('swLap').addEventListener('click', lapSW);
+    document.getElementById('swReset').addEventListener('click', resetSW);
+
+    /* ---------- Переключение режимов ---------- */
+    var segBtns = document.querySelectorAll('#modeSeg .seg-btn');
+    for (var i = 0; i < segBtns.length; i++) {
+        (function (b) {
+            b.addEventListener('click', function () {
+                mode = b.getAttribute('data-mode');
+                for (var j = 0; j < segBtns.length; j++) segBtns[j].classList.toggle('active', segBtns[j] === b);
+                document.getElementById('paneTimer').classList.toggle('hidden', mode !== 'timer');
+                document.getElementById('paneStopwatch').classList.toggle('hidden', mode !== 'stopwatch');
+            });
+        })(segBtns[i]);
+    }
+
+    renderTimer();
+    renderStopwatch();
+})();
+</script>
+</body>
+</html>
