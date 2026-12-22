@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заметки — Mix Browser</title>
+<link rel="stylesheet" href="_app.css">
+<script src="_theme.js"></script>
+<style>
+    .note { border: 1px solid var(--border); border-radius: 14px; background: var(--field); padding: 10px 12px; }
+    .note-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+    .note-date { font-size: 12px; color: var(--muted); }
+    .note textarea { min-height: 96px; resize: vertical; border-radius: 10px; }
+    #list { display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+    <header class="app-head">
+        <span class="app-badge" style="background:linear-gradient(135deg,#f59e0b,#f97316)">З</span>
+        <div>
+            <h1 class="app-title">Заметки</h1>
+            <p class="app-sub">Создавай заметки и ищи по тексту — всё хранится локально на этом компьютере.</p>
+        </div>
+    </header>
+    <div class="row" style="margin-bottom:14px">
+        <input id="search" type="text" placeholder="Поиск по заметкам" autocomplete="off">
+        <button id="add" class="btn primary" type="button">+ Новая</button>
+    </div>
+    <div id="list"></div>
+    <div id="empty" class="empty hidden">Заметок пока нет. Нажми «+ Новая».</div>
+</div>
+<script>
+(function () {
+    'use strict';
+    var KEY = 'mix.notes';
+    var notes = [];
+    var saveTimer = null;
+
+    function load() {
+        try {
+            var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+            if (Array.isArray(a)) notes = a.filter(function (n) { return n && typeof n.text === 'string'; });
+        } catch (e) { notes = []; }
+    }
+    function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) { /* игнорируем */ }
+    }
+    function saveSoon() {
+        if (saveTimer) clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 250);
+    }
+    function fmt(ts) {
+        try {
+            return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        } catch (e) { return ''; }
+    }
+    function render() {
+        var q = document.getElementById('search').value.trim().toLowerCase();
+        var list = document.getElementById('list');
+        var empty = document.getElementById('empty');
+        list.textContent = '';
+        var shown = notes.filter(function (n) { return !q || n.text.toLowerCase().indexOf(q) >= 0; });
+        if (!notes.length) {
+            empty.textContent = 'Заметок пока нет. Нажми «+ Новая».';
+            empty.classList.remove('hidden');
+        } else if (!shown.length) {
+            empty.textContent = 'Ничего не найдено по запросу «' + q + '».';
+            empty.classList.remove('hidden');
+        } else {
+            empty.classList.add('hidden');
+        }
+        shown.forEach(function (n) {
+            var card = document.createElement('div');
+            card.className = 'note';
+            var head = document.createElement('div');
+            head.className = 'note-head';
+            var date = document.createElement('span');
+            date.className = 'note-date';
+            date.textContent = fmt(n.t);
+            var del = document.createElement('button');
+            del.className = 'icon-btn';
+            del.type = 'button';
+            del.title = 'Удалить заметку';
+            del.textContent = '\u00d7';
+            del.addEventListener('click', function () {
+                notes = notes.filter(function (x) { return x !== n; });
+                save();
+                render();
+            });
+            head.appendChild(date);
+            head.appendChild(del);
+            var ta = document.createElement('textarea');
+            ta.value = n.text;
+            ta.placeholder = 'Текст заметки…';
+            ta.spellcheck = false;
+            ta.addEventListener('input', function () {
+                n.text = ta.value;
+                n.t = Date.now();
+                saveSoon();
+            });
+            card.appendChild(head);
+            card.appendChild(ta);
+            list.appendChild(card);
+        });
+    }
+
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('add').addEventListener('click', function () {
+        notes.unshift({ text: '', t: Date.now() });
+        save();
+        if (document.getElementById('search').value) {
+            document.getElementById('search').value = '';
+        }
+        render();
+        var areas = document.querySelectorAll('#list textarea');
+        if (areas.length) areas[0].focus();
+    });
+
+    load();
+    render();
+})();
+</script>
+</body>
+</html>
