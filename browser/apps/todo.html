@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Список дел — Mix Browser</title>
+<link rel="stylesheet" href="_app.css">
+<script src="_theme.js"></script>
+<style>
+    .task-text { flex: 1; min-width: 0; font-size: 14.5px; word-break: break-word; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-item input[type="checkbox"] { width: 18px; height: 18px; }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .count { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+    <header class="app-head">
+        <span class="app-badge" style="background:linear-gradient(135deg,#22c55e,#10b981)">Д</span>
+        <div>
+            <h1 class="app-title">Список дел</h1>
+            <p class="app-sub">Задачи с галочками и фильтрами. Отмечай выполненные и очищай список.</p>
+        </div>
+    </header>
+    <form id="form" class="row" style="margin-bottom:12px" autocomplete="off">
+        <input id="input" type="text" placeholder="Что нужно сделать?" maxlength="200">
+        <button class="btn primary" type="submit">Добавить</button>
+    </form>
+    <div class="row" style="margin-bottom:12px; justify-content:space-between; flex-wrap:wrap">
+        <div class="seg" id="filters">
+            <button class="seg-btn active" type="button" data-filter="all">Все</button>
+            <button class="seg-btn" type="button" data-filter="active">Активные</button>
+            <button class="seg-btn" type="button" data-filter="done">Выполненные</button>
+        </div>
+        <button id="clearDone" class="btn danger" type="button">Очистить выполненные</button>
+    </div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty">Список пуст — добавь первую задачу.</div>
+    <div class="foot">
+        <span id="count" class="count"></span>
+    </div>
+</div>
+<script>
+(function () {
+    'use strict';
+    var KEY = 'mix.todo';
+    var tasks = [];
+    var filter = 'all';
+
+    function load() {
+        try {
+            var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+            if (Array.isArray(a)) tasks = a.filter(function (t) { return t && typeof t.text === 'string'; });
+        } catch (e) { tasks = []; }
+    }
+    function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) { /* игнорируем */ }
+    }
+    function render() {
+        var list = document.getElementById('list');
+        list.textContent = '';
+        var shown = tasks.filter(function (t) {
+            return filter === 'all' || (filter === 'active' && !t.done) || (filter === 'done' && t.done);
+        });
+        var empty = document.getElementById('empty');
+        if (!shown.length) {
+            empty.textContent = tasks.length ? 'В этом фильтре задач нет.' : 'Список пуст — добавь первую задачу.';
+            empty.classList.remove('hidden');
+        } else {
+            empty.classList.add('hidden');
+        }
+        shown.forEach(function (t) {
+            var item = document.createElement('div');
+            item.className = 'list-item task-item' + (t.done ? ' done' : '');
+            var cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = !!t.done;
+            cb.title = 'Выполнено';
+            cb.addEventListener('change', function () {
+                t.done = cb.checked;
+                save();
+                render();
+            });
+            var text = document.createElement('span');
+            text.className = 'task-text';
+            text.textContent = t.text;
+            var del = document.createElement('button');
+            del.className = 'icon-btn';
+            del.type = 'button';
+            del.title = 'Удалить задачу';
+            del.textContent = '\u00d7';
+            del.addEventListener('click', function () {
+                tasks = tasks.filter(function (x) { return x !== t; });
+                save();
+                render();
+            });
+            item.appendChild(cb);
+            item.appendChild(text);
+            item.appendChild(del);
+            list.appendChild(item);
+        });
+        var left = tasks.filter(function (t) { return !t.done; }).length;
+        document.getElementById('count').textContent = 'Осталось: ' + left + ' из ' + tasks.length;
+    }
+
+    document.getElementById('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('input');
+        var v = input.value.trim();
+        if (!v) return;
+        tasks.unshift({ text: v, done: false, t: Date.now() });
+        input.value = '';
+        save();
+        render();
+        input.focus();
+    });
+
+    var btns = document.querySelectorAll('#filters .seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+        (function (b) {
+            b.addEventListener('click', function () {
+                filter = b.getAttribute('data-filter');
+                for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('active', btns[j] === b);
+                render();
+            });
+        })(btns[i]);
+    }
+
+    document.getElementById('clearDone').addEventListener('click', function () {
+        tasks = tasks.filter(function (t) { return !t.done; });
+        save();
+        render();
+    });
+
+    load();
+    render();
+    document.getElementById('input').focus();
+})();
+</script>
+</body>
+</html>
