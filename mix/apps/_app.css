@@ -1,0 +1,89 @@
+:root {
+    --bg: #0b1020;
+    --panel: #151d36;
+    --panel2: #1a2340;
+    --border: #2a3760;
+    --text: #e8edff;
+    --muted: #8f9cc4;
+    --accent: #5b8cff;
+    --accent2: #8b5cf6;
+    --on-accent: #ffffff;
+    --field: rgba(0, 0, 0, .28);
+    --field-border: #2a3760;
+    --shadow: rgba(0, 0, 0, .5);
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:
+        radial-gradient(820px 440px at 10% -12%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 60%),
+        radial-gradient(820px 440px at 92% -8%, color-mix(in srgb, var(--accent2) 20%, transparent), transparent 58%),
+        linear-gradient(180deg, var(--panel) 0%, var(--bg) 55%);
+    background-attachment: fixed;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+.app-wrap { max-width: 780px; margin: 0 auto; padding: 26px 20px 44px; }
+.app-head { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+.app-badge {
+    width: 44px; height: 44px; border-radius: 13px; flex: none;
+    display: grid; place-items: center; color: #ffffff; font-weight: 800; font-size: 20px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 8px 20px -8px var(--accent);
+}
+.app-title { margin: 0; font-size: 23px; letter-spacing: .2px; }
+.app-sub { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; }
+.card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px 18px; box-shadow: 0 18px 40px -28px var(--shadow);
+}
+.row { display: flex; gap: 8px; align-items: center; }
+.row > input[type="text"] { flex: 1; min-width: 0; }
+input[type="text"], input[type="number"], textarea, select {
+    width: 100%; border-radius: 12px; border: 1px solid var(--field-border);
+    background: var(--field); color: var(--text); padding: 10px 12px;
+    font: inherit; font-size: 14px; outline: none;
+}
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus { border-color: var(--accent); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; }
+button { font-family: inherit; }
+.btn {
+    height: 38px; padding: 0 16px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    font-weight: 600; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.btn.primary:hover { color: var(--on-accent); filter: brightness(1.08); }
+.btn.danger:hover { border-color: #e5484d; color: #e5484d; }
+.btn:disabled { opacity: .45; cursor: default; }
+.icon-btn {
+    width: 32px; height: 32px; border-radius: 9px; flex: none;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    cursor: pointer; display: grid; place-items: center; font-size: 16px; padding: 0;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); font-size: 13.5px; padding: 14px 4px; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.list-item {
+    display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+    border: 1px solid var(--border); border-radius: 13px; background: var(--field);
+}
+.list-item:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.seg {
+    display: inline-flex; gap: 4px; padding: 4px;
+    background: var(--field); border: 1px solid var(--field-border); border-radius: 12px;
+}
+.seg-btn {
+    height: 30px; padding: 0 13px; border: none; border-radius: 9px;
+    background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active { background: var(--accent); color: var(--on-accent); }
+.hidden { display: none !important; }
