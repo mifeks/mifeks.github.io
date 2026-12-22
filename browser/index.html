@@ -112,6 +112,15 @@
     .switch input:checked + span::after { transform: translateX(18px); background: var(--accent); }
     .hidden { display: none !important; }
     @media (max-width: 720px) { .bs { display: none; } .hero h1 { font-size: 25px; } }
+    #wProjects .prlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    #wProjects a.pritem { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--panel); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+    #wProjects a.pritem:hover { border-color: var(--accent, #8b7bff); transform: translateY(-1px); }
+    #wProjects .prico { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #0b0d13; }
+    #wProjects .pritem b { display: block; font-size: 13.5px; line-height: 1.2; }
+    #wProjects .pritem span.pdesc { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
+    #wProjects .prnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    #wProjects .prnav a { color: var(--accent, #8b7bff); font-size: 12px; text-decoration: none; padding: 4px 9px; border-radius: 9px; background: var(--panel); border: 1px solid var(--border); }
+    #wProjects .prnav a:hover { border-color: var(--accent, #8b7bff); }
 </style>
 </head>
 <body>
@@ -165,6 +174,32 @@
         <div id="wTop" class="card">
             <div class="ct"><span>Топ сайтов</span></div>
             <div id="top" class="stack"></div>
+        </div>
+    </section>
+
+    <section id="wProjects" class="card">
+        <div class="sec-head" style="margin-top:0">
+            <h2>Наши проекты</h2>
+            <span class="muted">ссылки открываются в новой вкладке</span>
+        </div>
+        <div class="prlist">
+            <a class="pritem" href="https://mifeks.github.io/" target="_blank" rel="noopener"><span class="prico" style="background:#54d18a">ML</span><span><b>mifeksPROlauncher</b><span class="pdesc">Лаунчер Minecraft: 103 версии, моды, сборки, 4 стиля</span></span></a>
+            <a class="pritem" href="https://mifeksgame.github.io/" target="_blank" rel="noopener"><span class="prico" style="background:#c9f95a">MG</span><span><b>mifeKSgame</b><span class="pdesc">Игры и приложения: Хребет 3D, Турбо Дрифт, Мифа, Мифеграм</span></span></a>
+            <a class="pritem" href="https://mifeks.github.io/kibershield.html" target="_blank" rel="noopener"><span class="prico" style="background:#63d3ff">КЩ</span><span><b>КиберЩит</b><span class="pdesc">Мини-курс по безопасности в интернете с заданиями</span></span></a>
+            <a class="pritem" href="https://evibe-c978d.web.app/" target="_blank" rel="noopener"><span class="prico" style="background:#7c8cff">ev</span><span><b>evibe</b><span class="pdesc">Мессенджер команды MifEv connect</span></span></a>
+            <a class="pritem" href="http://51.250.92.168:8777/" target="_blank" rel="noopener"><span class="prico" style="background:#ffb457">P</span><span><b>Priks</b><span class="pdesc">Мессенджер с приватностью: папки, чёрный список</span></span></a>
+            <a class="pritem" href="https://github.com/mifeks/city18/releases/download/v0.1/City18-android-v0.1.apk" target="_blank" rel="noopener"><span class="prico" style="background:#ff6b4a">18</span><span><b>18: Свободный Город</b><span class="pdesc">Криминальный срез на самописном движке · APK</span></span></a>
+            <a class="pritem" href="https://mifeksgame.github.io/snow-run.apk" target="_blank" rel="noopener"><span class="prico" style="background:#bfe3ff">❄</span><span><b>Снежный забег</b><span class="pdesc">Зимний раннер · APK для Android</span></span></a>
+            <a class="pritem" href="https://github.com/mifeks/city18" target="_blank" rel="noopener"><span class="prico" style="background:#d7dbe6">GH</span><span><b>GitHub mifeks</b><span class="pdesc">Исходники и релизы: city18, сайт, лаунчер</span></span></a>
+        </div>
+        <div class="prnav">
+            <a href="https://mifeks.github.io/" target="_blank" rel="noopener">mifeks.github.io</a>
+            <a href="https://mifeksgame.github.io/" target="_blank" rel="noopener">mifeksgame.github.io</a>
+            <a href="https://github.com/mifeks" target="_blank" rel="noopener">github.com/mifeks</a>
+            <a href="https://github.com/mifeKSgame" target="_blank" rel="noopener">github.com/mifeKSgame</a>
+            <a href="https://evibe-c978d.web.app/" target="_blank" rel="noopener">evibe</a>
+            <a href="http://51.250.92.168:8777/" target="_blank" rel="noopener">Priks</a>
+            <a href="https://mifeks.github.io/privacy.html" target="_blank" rel="noopener">политика конфиденциальности</a>
         </div>
     </section>
 
