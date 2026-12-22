@@ -1498,14 +1498,12 @@ html.lite .grid { display: none !important; }
 </script>
 <style>
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;display:block}
-html.lite #snow{display:none!important}
 </style>
 <canvas id="snow" aria-hidden="true"></canvas>
 <script>
 (function(){
   var c = document.getElementById("snow");
   if (!c || !c.getContext) return;
-  if (document.documentElement.classList.contains("lite")) return;
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e) {}
   if (reduce) return;
@@ -1519,7 +1517,8 @@ html.lite #snow{display:none!important}
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function make(){
-    var count = Math.max(24, Math.min(90, Math.floor(W / 22)));
+    var lite = document.documentElement.classList.contains("lite");
+    var count = Math.max(18, Math.min(lite ? 45 : 90, Math.floor(W / 22)));
     flakes = [];
     for (var i = 0; i < count; i++) {
       flakes.push({
