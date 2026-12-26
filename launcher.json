@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "released": "9 декабря 2026",
-  "release_at": "2027-01-01T00:00:00+03:00",
-  "release_note": "1 января 2027, 00:00 МСК",
+  "release_at": "2026-12-26T00:00:00+03:00",
+  "release_note": "вышла чуть раньше — с Новым годом!",
   "size": 65145192,
   "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe",
   "page": "https://mifeks.github.io/",
   "sha256": "cb913886dc42db3dd1307d8abce4422a5f4bc87c5f375301447beaf006959865",
-  "news": [
+  "news": [{"date":"26 декабря 2026","title":"С Новым годом!","text":"Подарок для вас: версия 2.0 вышла чуть раньше. Скачивайте и играйте!","url":""},
     {
       "date": "9 декабря 2026",
       "title": "Версия 2.0 · релиз",
