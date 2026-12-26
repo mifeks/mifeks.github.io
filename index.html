@@ -552,6 +552,38 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 .v9-cap{font-size:.78rem;color:rgba(255,255,255,.55);text-align:right;margin-top:6px}
 .v9.done .v9-clock{font-size:1.1rem;font-weight:700;color:#8ce3ab}
 .locked{opacity:.55;pointer-events:none;filter:grayscale(.35)}
+
+/* --- Новогодние украшения --- */
+.ny-banner {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  width: min(1140px, calc(100% - 48px)); margin: 18px auto 0; padding: 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 16px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent), rgba(120, 190, 255, 0.12));
+  color: var(--text); font-size: 14px; text-align: center; line-height: 1.45;
+  box-shadow: 0 16px 36px -24px var(--accent);
+}
+.ny-banner b { color: var(--accent-2); }
+.ny-banner strong { font-family: var(--display); letter-spacing: .03em; }
+.ny-spark { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(201, 160, 92, .18); flex: none; }
+.hero { position: relative; padding-bottom: 116px; }
+.winter-scene { position: absolute; left: 0; right: 0; bottom: -1px; height: 96px; pointer-events: none; z-index: 2; overflow: hidden; }
+.winter-scene .drifts { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 66px; display: block; }
+.snowman { position: absolute; display: block; }
+.winter-scene .snowman.s1 { right: clamp(10px, 5vw, 90px); bottom: 10px; width: clamp(54px, 6vw, 80px); height: auto; }
+.winter-scene .snowman.s2 { right: clamp(74px, 13vw, 190px); bottom: 22px; width: clamp(38px, 4.2vw, 56px); height: auto; opacity: .96; }
+.winter-strip { position: relative; height: 96px; margin-top: 12px; overflow: hidden; pointer-events: none; }
+.winter-strip .drifts { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 74px; display: block; }
+.winter-strip .snowman.s3 { right: clamp(16px, 8vw, 130px); bottom: 36px; width: clamp(56px, 6vw, 86px); height: auto; }
+@media (max-width: 720px) {
+  .hero { padding-bottom: 92px; }
+  .winter-scene { height: 72px; }
+  .winter-scene .drifts { height: 50px; }
+  .winter-scene .snowman.s1 { width: 46px; bottom: 6px; }
+  .winter-scene .snowman.s2 { width: 32px; bottom: 14px; right: 58px; }
+  .winter-strip { height: 72px; }
+  .winter-strip .drifts { height: 52px; }
+  .winter-strip .snowman.s3 { width: 50px; bottom: 22px; }
+}
 </style>
 </head>
 <body>
@@ -698,10 +730,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 
 <main id="top">
 
+  <div class="ny-banner" role="note"><span class="ny-spark" aria-hidden="true"></span><span><b>Подарок для вас:</b> версия 2.0 вышла чуть раньше. <strong>С Новым годом!</strong></span></div>
 <section class="hero">
   <div class="wrap inner">
     <div>
-      <span class="eyebrow"><span class="pulse"></span>Версия 1.9.2 · Windows · 2.0 выйдет 1 января 2027</span>
+      <span class="eyebrow"><span class="pulse"></span>Версия 2.0 · Windows · вышла чуть раньше!</span>
       <h1>Лаунчер Minecraft<br><span class="grad">без лишних шагов</span></h1>
       <p class="lead">Forge, Fabric, NeoForge, OptiFine, все релизы и снапшоты, поиск модов на Modrinth и оффлайн-ник — в одном окне. Установка не нужна: скачали файл и играете.</p>
       <div class="actions">
@@ -709,9 +742,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
           <span class="lbl">Скачать 1.9.2 · 4,7 МБ</span>
         </a>
-        <a class="btn ghost locked" id="dl192" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe" data-lock="2.0 выйдет 1 января в 00:00 МСК" data-open="Скачать 2.0 · 62,1 МБ">
+        <a class="btn ghost locked" id="dl192" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe" data-lock="2.0 · скоро" data-open="Скачать 2.0 · 62,1 МБ">
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-          <span class="lbl">2.0 выйдет 1 января в 00:00 МСК</span>
+          <span class="lbl">Скачать 2.0 · 62,1 МБ</span>
         </a>
         </div>
       <div class="meta-row">
@@ -721,7 +754,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <span class="dot-sep">·</span>
         <span>SHA256: <b>7fa986aa…66ee29</b></span>
         <span class="dot-sep">·</span>
-        <span>2.0 — 62,1 МБ с 1 января</span>
+        <span>2.0 - 62,1 МБ уже доступна</span>
       </div>
     </div>
 
@@ -752,7 +785,49 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <div class="stat"><b>62 МБ</b><span>размер файла, установка не нужна</span></div>
     </div>
   </div>
-</section>
+
+    <div class="winter-scene" aria-hidden="true">
+<svg class="drifts" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 78 C 180 44 320 92 470 74 C 620 56 740 96 900 76 C 1060 56 1230 84 1440 62 L1440 120 L0 120 Z" fill="rgba(226,240,255,.85)"/>
+  <path d="M0 98 C 210 76 380 110 560 94 C 740 78 900 108 1100 94 C 1260 84 1370 96 1440 88 L1440 120 L0 120 Z" fill="#f5faff"/>
+</svg><svg class="snowman s2" viewBox="0 0 120 156" aria-hidden="true">
+  <ellipse cx="60" cy="148" rx="44" ry="7" fill="rgba(0,0,0,.22)"/>
+  <circle cx="60" cy="112" r="40" fill="#f4f9ff"/>
+  <circle cx="60" cy="70" r="29" fill="#fbfdff"/>
+  <circle cx="60" cy="38" r="22" fill="#ffffff"/>
+  <path d="M38 57 Q60 70 82 57 L80 65 Q60 78 40 65 Z" fill="#7fd6ff"/>
+  <rect x="73" y="64" width="10" height="22" rx="4" fill="#7fd6ff"/>
+  <circle cx="52" cy="35" r="3" fill="#15202b"/>
+  <circle cx="68" cy="35" r="3" fill="#15202b"/>
+  <path d="M60 40 L75 46 L60 48 Z" fill="#ff8a3d"/>
+  <path d="M52 50 Q60 56 68 50" stroke="#b8c7d9" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="80" r="2.8" fill="#15202b"/>
+  <circle cx="60" cy="96" r="2.8" fill="#15202b"/>
+  <circle cx="60" cy="112" r="2.8" fill="#15202b"/>
+  <path d="M42 20 Q60 6 78 20 L78 24 L42 24 Z" fill="#24304d"/>
+  <rect x="36" y="24" width="48" height="6" rx="3" fill="#334266"/>
+  <path d="M23 84 L7 72 M20 84 L10 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M97 84 L113 72 M100 84 L110 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
+</svg><svg class="snowman s1" viewBox="0 0 120 156" aria-hidden="true">
+  <ellipse cx="60" cy="148" rx="44" ry="7" fill="rgba(0,0,0,.22)"/>
+  <circle cx="60" cy="112" r="40" fill="#f4f9ff"/>
+  <circle cx="60" cy="70" r="29" fill="#fbfdff"/>
+  <circle cx="60" cy="38" r="22" fill="#ffffff"/>
+  <path d="M38 57 Q60 70 82 57 L80 65 Q60 78 40 65 Z" fill="#c9a05c"/>
+  <rect x="73" y="64" width="10" height="22" rx="4" fill="#c9a05c"/>
+  <circle cx="52" cy="35" r="3" fill="#15202b"/>
+  <circle cx="68" cy="35" r="3" fill="#15202b"/>
+  <path d="M60 40 L75 46 L60 48 Z" fill="#ff8a3d"/>
+  <path d="M52 50 Q60 56 68 50" stroke="#b8c7d9" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="80" r="2.8" fill="#15202b"/>
+  <circle cx="60" cy="96" r="2.8" fill="#15202b"/>
+  <circle cx="60" cy="112" r="2.8" fill="#15202b"/>
+  <path d="M42 20 Q60 6 78 20 L78 24 L42 24 Z" fill="#1f2a44"/>
+  <rect x="36" y="24" width="48" height="6" rx="3" fill="#2c3a5c"/>
+  <path d="M23 84 L7 72 M20 84 L10 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M97 84 L113 72 M100 84 L110 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
+</svg>    </div>
+  </section>
 
 <style>
 #news .news-feed{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:860px}
@@ -779,7 +854,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="v9" id="v9">
       <div class="v9-left">
         <span class="v9-tag">Обновление 2.0</span>
-        <b>Выходит 1 января 2027 года в 00:00 по Москве</b>
+        <b>Уже вышла — чуть раньше! С Новым годом!</b>
         <span class="v9-sub">Четыре стиля главного экрана, восемь фонов, 3D-скин с вращением мышью и сворачивание вместо закрытия при запуске игры</span>
       </div>
       <div class="v9-right">
@@ -794,8 +869,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker">Версия 2.0</div>
-      <h2>Что будет в 2.0 — выход 1 января 2027</h2>
-      <p>Сборка уже собрана и подписана, кнопки скачивания откроются в 00:00 по Москве. Вот что в ней поменялось по сравнению с 1.9.2.</p>
+      <h2>Что нового в 2.0 — уже доступно</h2>
+      <p>Сборка уже собрана и подписана, а вышла чуть раньше — к Новому году. Вот что в ней поменялось по сравнению с 1.9.2.</p>
     </div>
     <div class="dl">
       <div class="dl-card main">
@@ -972,7 +1047,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <span class="sub">4,5 МБ · лаунчер 1.9.2 + portable.txt + инструкция</span>
         <p class="desc">Собрать и носить на флешке: пока рядом с exe лежит portable.txt, настройки, логи и версии игры живут в папке data. Распаковал — запустил — играешь.</p>
         <a class="btn primary" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.9.2/mifekspro-portable-1.9.2.zip"><span class="lbl">Скачать ZIP 1.9.2 · 4,5 МБ</span></a>
-        <a class="btn primary locked" style="margin-top:8px" id="dl19" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro-portable-2.0.zip" data-lock="ZIP 2.0 откроется 1 января в 00:00 МСК" data-open="Скачать ZIP 2.0 · 61,9 МБ"><span class="lbl">ZIP 2.0 откроется 1 января в 00:00 МСК</span></a>
+        <a class="btn primary locked" style="margin-top:8px" id="dl19" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro-portable-2.0.zip" data-lock="2.0 · скоро" data-open="Скачать ZIP 2.0 · 61,9 МБ"><span class="lbl">Скачать ZIP 2.0 · 61,9 МБ</span></a>
         <a class="btn ghost" style="margin-top:8px" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.8/mifekspro-portable-1.8.zip">Версия 1.8 · 2,4 МБ</a>
         <a class="btn ghost" style="margin-top:8px" href="https://github.com/mifeks/mifeks.github.io/releases/download/v1.0/mifekspro-portable.zip">Старая полная сборка 214 МБ</a>
       </div>
@@ -1077,7 +1152,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <details><summary>Это безопасно?</summary><div class="body">Пароль от аккаунта лаунчер не запрашивает, данные хранятся локально. Файл можно проверить по SHA256 из блока загрузки или открыть на VirusTotal.</div></details>
       <details><summary>Почему антивирус ругается?</summary><div class="body">Файл не подписан цифровым сертификатом, а SmartScreen не любит новые .exe без подписи — отсюда «Не удалось проверить издателя». Сверьте SHA256 с хешем на странице: если совпадает, файл тот же, что загрузил автор.</div></details>
       <details><summary>Где хранятся миры и настройки?</summary><div class="body">На вашем компьютере, в папке лаунчера рядом с игровыми файлами. Перед обновлением и экспериментами с модами делайте копию папки мира.</div></details>
-<details><summary>Какая сейчас версия и что в ней нового?</summary><div class="body">Актуальная версия — 1.9.2, её и качайте. Версия 2.0 выйдет 1 января 2027 года в 00:00 по Москве: четыре стиля главного экрана, восемь фонов, 3D-скин, сворачивание вместо закрытия. В нём четыре стиля главного экрана, восемь встроенных фонов, 3D-скин с вращением мышью и сворачивание лаунчера при запуске игры. Список изменений — в разделе «Что нового», хеш файла — рядом с кнопкой скачивания.</div></details>
+<details><summary>Какая сейчас версия и что в ней нового?</summary><div class="body">Актуальная версия - 2.0, она вышла чуть раньше: четыре стиля главного экрана, восемь фонов, 3D-скин, сворачивание вместо закрытия. В нём четыре стиля главного экрана, восемь встроенных фонов, 3D-скин с вращением мышью и сворачивание лаунчера при запуске игры. Список изменений — в разделе «Что нового», хеш файла — рядом с кнопкой скачивания.</div></details>
       <details><summary>Скачивание не началось — что делать?</summary><div class="body">Обновите страницу и нажмите кнопку ещё раз. Если браузер блокирует загрузку .exe, разрешите её вручную. Резервная ссылка — в блоке загрузки.</div></details>
     </div>
   </div>
@@ -1095,14 +1170,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <span class="tag">Актуальная версия</span>
         <h3>mifeksPROlauncher 1.9.2 · вышла</h3>
         <span class="sub">mifekspro.exe · 4 937 216 байт · Windows 10/11</span>
-        <p class="desc">Forge, Fabric, NeoForge, OptiFine, 103 версии игры, Modrinth и 12 серверов. Версия 2.0 с четырьмя стилями и 3D-скином выйдет 1 января 2027 года.</p>
+        <p class="desc">Forge, Fabric, NeoForge, OptiFine, 103 версии игры, Modrinth и 12 серверов. Версия 2.0 с четырьмя стилями и 3D-скином уже вышла — чуть раньше, к Новому году.</p>
         <a class="btn primary" id="dl2" href="mifekspro.exe" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
           <span class="lbl">Скачать 1.9.2 · 4,7 МБ</span>
         </a>
-        <a class="btn ghost locked" style="margin-top:8px" id="dl192b" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe" data-lock="2.0 выйдет 1 января в 00:00 МСК" data-open="Скачать 2.0 · 62,1 МБ" download>
+        <a class="btn ghost locked" style="margin-top:8px" id="dl192b" data-href="https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe" data-lock="2.0 · скоро" data-open="Скачать 2.0 · 62,1 МБ" download>
           <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
-          <span class="lbl">2.0 выйдет 1 января в 00:00 МСК</span>
+          <span class="lbl">Скачать 2.0 · 62,1 МБ</span>
         </a>
         <div class="sha">SHA256: 7fa986aab04f269f562b8c0f80d1cac500e11c9ed0224c36f936c09cd766ee29<br>обновлено 9 декабря 2026</div>
         <a class="btn ghost sm" style="margin-top:10px" href="https://www.virustotal.com/gui/file/7fa986aab04f269f562b8c0f80d1cac500e11c9ed0224c36f936c09cd766ee29" rel="noopener" target="_blank">Проверить на VirusTotal</a>
@@ -1116,13 +1191,37 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <a class="btn ghost" style="margin-top:8px" href="archive/mifekspro-1.4.exe" download>1.4 · бета · 2 609 152 байта</a>
       </div>
     </div>
-    <p class="muted" style="font-size:.84rem;margin-top:16px">Сейчас актуальна версия 1.9.2. Версия 2.0 откроется 1 января 2027 года в 00:00 по Москве. Перед запуском всё равно сделайте резервную копию мира.</p>
+    <p class="muted" style="font-size:.84rem;margin-top:16px">Сейчас актуальна версия 2.0 — она вышла чуть раньше. Перед запуском всё равно сделайте резервную копию мира.</p>
   </div>
 </section>
 
 </main>
 
-<footer>
+  <div class="winter-strip" aria-hidden="true">
+<svg class="drifts" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 78 C 180 44 320 92 470 74 C 620 56 740 96 900 76 C 1060 56 1230 84 1440 62 L1440 120 L0 120 Z" fill="rgba(226,240,255,.85)"/>
+  <path d="M0 98 C 210 76 380 110 560 94 C 740 78 900 108 1100 94 C 1260 84 1370 96 1440 88 L1440 120 L0 120 Z" fill="#f5faff"/>
+</svg><svg class="snowman s3" viewBox="0 0 120 156" aria-hidden="true">
+  <ellipse cx="60" cy="148" rx="44" ry="7" fill="rgba(0,0,0,.22)"/>
+  <circle cx="60" cy="112" r="40" fill="#f4f9ff"/>
+  <circle cx="60" cy="70" r="29" fill="#fbfdff"/>
+  <circle cx="60" cy="38" r="22" fill="#ffffff"/>
+  <path d="M38 57 Q60 70 82 57 L80 65 Q60 78 40 65 Z" fill="#c9a05c"/>
+  <rect x="73" y="64" width="10" height="22" rx="4" fill="#c9a05c"/>
+  <circle cx="52" cy="35" r="3" fill="#15202b"/>
+  <circle cx="68" cy="35" r="3" fill="#15202b"/>
+  <path d="M60 40 L75 46 L60 48 Z" fill="#ff8a3d"/>
+  <path d="M52 50 Q60 56 68 50" stroke="#b8c7d9" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="80" r="2.8" fill="#15202b"/>
+  <circle cx="60" cy="96" r="2.8" fill="#15202b"/>
+  <circle cx="60" cy="112" r="2.8" fill="#15202b"/>
+  <path d="M42 20 Q60 6 78 20 L78 24 L42 24 Z" fill="#1f2a44"/>
+  <rect x="36" y="24" width="48" height="6" rx="3" fill="#2c3a5c"/>
+  <path d="M23 84 L7 72 M20 84 L10 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M97 84 L113 72 M100 84 L110 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
+</svg>  </div>
+
+  <footer>
   <div class="wrap">
     <div class="fgrid">
       <div>
@@ -1146,7 +1245,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       </div>
     </div>
     <div class="frow">
-      <span>© 2026 mifeksPROlauncher · 1.9.2 сейчас · 2.0 выйдет 1 января 2027 · 2.0 подписан самоподписанным сертификатом, 1.9.2 без подписи</span>
+      <span>© 2026 mifeksPROlauncher · 2.0 вышла чуть раньше · 2.0 подписан самоподписанным сертификатом, 1.9.2 без подписи</span>
       <span>Сделано Бояринцевым М. 6 «Д» класс · Minecraft — товарный знак Mojang AB. Проект не связан с Mojang и Microsoft.</span>
     </div>
   </div>
@@ -1443,7 +1542,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       clock.innerHTML = (d > 0 ? "<span>" + d + "</span><i>д</i>" : "") +
         "<span>" + pad(h) + "</span><i>:</i><span>" + pad(m) + "</span><i>:</i><span>" + pad(q) + "</span>";
     }
-    if (cap) cap.textContent = "до старта 2.0 · 1 января 2027, 00:00 МСК";
+    if (cap) cap.textContent = "2.0 · скоро";
     for (var i = 0; i < locks.length; i++) setLocked(locks[i], true);
   }
   for (var i = 0; i < locks.length; i++) setLocked(locks[i], true);
