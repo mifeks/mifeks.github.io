@@ -3,10 +3,10 @@
   "released": "31 декабря 2026",
   "release_at": "2026-12-31T00:00:00+05:00",
   "release_note": "ровно в 00:00 31 декабря — с Новым годом!",
-  "size": 65178112,
+  "size": 65180160,
   "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.1/mifekspro.exe",
   "page": "https://mifeks.github.io/",
-  "sha256": "1d4d05918a674d91c7d52087d0de9e688dfd267bfb21e94558ec5ac8cd25207e",
+  "sha256": "a60c10e584e6422d12f7817292c8cb8fc9fd7234c22a8ea755ccc51f5e971124",
   "next_version": "2.2",
   "next_release_at": "2027-01-01T00:00:00+05:00",
   "news": [
