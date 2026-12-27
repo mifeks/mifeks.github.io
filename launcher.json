@@ -1,38 +1,36 @@
 {
-  "version": "2.1",
-  "released": "31 декабря 2026",
-  "release_at": "2026-12-31T00:00:00+05:00",
-  "release_note": "ровно в 00:00 31 декабря — с Новым годом!",
-  "size": 66222592,
-  "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.1/mifekspro.exe",
-  "installer": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.1/MifeLauncher-Setup-2.1.exe",
+  "version": "2.0",
+  "released": "27 декабря 2026",
+  "release_at": "2026-12-27T08:55:00+05:00",
+  "release_note": "",
+  "size": 66226688,
+  "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe",
+  "installer": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/MifeLauncher-Setup-2.0.exe",
   "page": "https://mifeks.github.io/",
-  "sha256": "8740c103b9c0b0aa55b999c91731951e5d266deb8b45b99a086ed63de0f8f356",
-  "next_version": "2.2",
-  "next_release_at": "2027-01-01T00:00:00+05:00",
+  "sha256": "f23a87cd6ee18120f9535dfd888ab4eb6f74e8ab3bf6bf18a468e83ceaf3bdc2",
   "news": [
     {
-      "date": "31 декабря 2026",
-      "title": "Версия 2.1 · с Новым годом!",
-      "text": "Новогодняя заставка, вкладка «Сборки и моды» с популярными сборками и моей сборкой Mife Craft, вкладка «Ошибки и помощник» с разбором логов (локально и через GigaChat).",
+      "date": "27 декабря 2026",
+      "title": "Версия 2.0 уже вышла",
+      "text": "Четыре стиля главного экрана, восемь фонов, 3D-скин, установка сборок .mrpack и ИИ-помощник GigaChat в отдельном окне.",
       "url": ""
     },
     {
-      "date": "31 декабря 2026",
-      "title": "Сборка Mife Craft",
-      "text": "Моя сборка 1.21.1 Fabric теперь в лаунчере: вкладка «Сборки и моды» → Mife Craft → Установить.",
-      "url": ""
+      "date": "27 декабря 2026",
+      "title": "Мы во ВКонтакте",
+      "text": "Подписывайтесь на наше сообщество ВКонтакте — анонсы, скриншоты и обсуждения.",
+      "url": "https://vk.ru/club241881775"
     },
     {
-      "date": "31 декабря 2026",
-      "title": "С Новым годом!",
-      "text": "1 января лаунчер сам покажет версию 2.2 и поздравление с наступившим Новым годом.",
-      "url": ""
+      "date": "27 декабря 2026",
+      "title": "Мини-игра «Лёд» на сайте",
+      "text": "На главной странице появилась новогодняя мини-игра: дети катаются на льду и играют в снежки.",
+      "url": "https://mifeks.github.io/#ice"
     },
     {
-      "date": "26 декабря 2026",
-      "title": "Версия 2.0",
-      "text": "Четыре стиля, восемь фонов, 3D-скин и установка сборок .mrpack.",
+      "date": "27 декабря 2026",
+      "title": "Установщик 2.0",
+      "text": "В установщике появились кнопки «Канал в MAX» и «ВКонтакте», а ответы ИИ теперь открываются в отдельном красивом окне.",
       "url": ""
     }
   ]
