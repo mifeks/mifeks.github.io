@@ -1,18 +1,18 @@
 {
   "version": "2.0",
   "released": "27 декабря 2026",
-  "release_at": "2026-12-27T08:55:00+05:00",
+  "release_at": "2026-12-27T09:00:00+05:00",
   "release_note": "",
-  "size": 66226688,
+  "size": 66228224,
   "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe",
   "installer": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/MifeLauncher-Setup-2.0.exe",
   "page": "https://mifeks.github.io/",
-  "sha256": "f23a87cd6ee18120f9535dfd888ab4eb6f74e8ab3bf6bf18a468e83ceaf3bdc2",
+  "sha256": "c2414ce2754822c96d114fd5e900b466bf5fc3f963b73713178a16121bc105cd",
   "news": [
     {
       "date": "27 декабря 2026",
-      "title": "Версия 2.0 уже вышла",
-      "text": "Четыре стиля главного экрана, восемь фонов, 3D-скин, установка сборок .mrpack и ИИ-помощник GigaChat в отдельном окне.",
+      "title": "С Новым годом! Версия 2.0 вышла чуть раньше",
+      "text": "Четыре стиля главного экрана, восемь фонов, 3D-скин, установка сборок .mrpack и ИИ-помощник GigaChat в отдельном окне. На заставке приветствия теперь машет ваш установленный скин.",
       "url": ""
     },
     {
