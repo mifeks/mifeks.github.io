@@ -72,7 +72,7 @@ section{padding:44px 0}
 .steps{display:grid;gap:10px;counter-reset:s}
 .step{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .step b{color:var(--accent)}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.84rem;margin-top:30px}
 .frow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .note{font-size:.84rem;color:var(--muted);margin-top:14px}
@@ -101,15 +101,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <h1>Minecraft на Rust<br><span class="grad">mifeksPRO Rust</span></h1>
     <p class="lead">Horizon — это Minecraft Java Edition 26.3, переписанный на Rust. Наш лаунчер запускает его одним нажатием: оффлайн, без лицензии, по-русски и в фирменном стиле mifeksPRO.</p>
     <div class="actions" id="download">
-      <a class="btn primary" id="dl" href="https://github.com/mifeks/mifeks.github.io/releases/download/rust-1.0/mifekspro-rust.exe">⬇ Скачать mifeksPRO Rust</a>
-      <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/releases/tag/rust-1.0">Релиз на GitHub</a>
+      <a class="btn primary" id="dl" href="https://github.com/mifeks/mifeks.github.io/releases/download/rust-1.1/mifekspro-rust.exe">⬇ Скачать mifeksPRO Rust</a>
+      <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/releases/tag/rust-1.1">Релиз на GitHub</a>
       <a class="btn ghost" href="https://vk.ru/club241881775">ВКонтакте</a>
     </div>
     <div class="meta">
       <span>Windows 10/11 x64</span><span>·</span>
-      <span>Нужен установленный Horizon Offline Launcher</span><span>·</span>
+      <span>Horizon скачивается сам с GitHub</span><span>·</span>
       <span>Minecraft 26.3 на Rust</span><span>·</span>
-      <span>Версия лаунчера 1.0</span>
+      <span>Версия лаунчера 1.1</span>
     </div>
   </div>
 </section>
@@ -122,9 +122,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <p>Лаунчер не ломает Horizon: он находит установленную игру, сам подставляет ресурсы, папку игры и ник.</p>
     </div>
     <div class="steps">
-      <div class="step"><span>1</span><div><b>Установите Horizon Offline Launcher</b><p class="muted">Один раз запустите его и нажмите Play, чтобы он подготовил ресурсы Minecraft 26.3 (playhorizon.dev).</p></div></div>
-      <div class="step"><span>2</span><div><b>Скачайте и запустите mifeksPRO Rust</b><p class="muted">Файл не требует установки. Впишите свой ник — он сохранится и подставится в игру.</p></div></div>
-      <div class="step"><span>3</span><div><b>Нажмите «Играть»</b><p class="muted">Можно выбрать свой мир в списке или оставить экран меню. Игра запустится оффлайн, без лицензии.</p></div></div>
+      <div class="step"><span>1</span><div><b>Скачайте mifeksPRO Rust</b><p class="muted">Файл не требует установки. Лаунчер сам скачает Horizon с GitHub: клиент Minecraft 26.3 на Rust и подготовленные ресурсы (~0,6 ГБ).</p></div></div>
+      <div class="step"><span>2</span><div><b>Впишите ник</b><p class="muted">Офлайн-имя сохранится и подставится в игру. Если Horizon уже установлен, лаунчер подхватит его и ваши миры.</p></div></div>
+      <div class="step"><span>3</span><div><b>Нажмите «Играть»</b><p class="muted">Во вкладке «Миры» — все ваши миры, можно зайти в любой. Игра запустится оффлайн, без лицензии.</p></div></div>
     </div>
   </div>
 </section>
@@ -136,7 +136,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <h2>Как выглядит лаунчер и игра</h2>
     </div>
     <div class="shots">
-      <figure class="shot"><img src="assets/launcher.png" alt="Окно лаунчера mifeksPRO Rust" loading="lazy"><figcaption>mifeksPRO Rust — выбор ника и мира, версия Horizon, кнопки игры и папки</figcaption></figure>
+      <figure class="shot"><img src="assets/launcher.png" alt="Окно лаунчера mifeksPRO Rust" loading="lazy"><figcaption>mifeksPRO Rust — главная: ник, версия Horizon, быстрый выбор мира и цвет акцента</figcaption></figure>
+      <figure class="shot"><img src="assets/settings.png" alt="Настройки mifeksPRO Rust" loading="lazy"><figcaption>Настройки — тема, цвет акцента, стекло, свечение фона, загрузка Horizon</figcaption></figure>
       <figure class="shot"><img src="assets/game.png" alt="Minecraft 26.3 на Rust (Horizon) — игровой процесс" loading="lazy"><figcaption>Minecraft Java Edition 26.3 на Rust — тот же мир, но быстрее</figcaption></figure>
     </div>
   </div>
@@ -150,8 +151,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     </div>
     <div class="grid">
       <div class="card"><h3>Оффлайн-запуск</h3><p>Играется без лицензии и интернета: достаточно ника. Minecraft 26.3 на Rust запускается сразу.</p></div>
-      <div class="card"><h3>По-русски и в своём стиле</h3><p>Тёмная тема с золотом, простые русские надписи, никакого английского интерфейса.</p></div>
-      <div class="card"><h3>Ничего не ломает</h3><p>Лаунчер использует уже установленный Horizon и подготовленные им ресурсы, ваши миры остаются на месте.</p></div>
+      <div class="card"><h3>Настройки как в Horizon</h3><p>Тёмная и светлая тема, цвет акцента, стекло, свечение фона, полный экран, дальность прорисовки и креативный режим.</p></div>
+      <div class="card"><h3>Ничего не ломает</h3><p>Если Horizon уже установлен — лаунчер использует его и ваши миры. Если нет — сам скачает сборку с GitHub.</p></div>
       <div class="card"><h3>Выбор мира</h3><p>Все ваши миры из .minecraft\26.3\saves под рукой — можно сразу зайти в нужный.</p></div>
       <div class="card"><h3>Новогодний подарок</h3><p>Сделано для друзей и подписчиков к Новому году. Скачал — и играешь.</p></div>
       <div class="card"><h3>На плечах Horizon</h3><p>Движок Horizon — открытый (MIT), © 2026 Ludovic Marie и участники Horizon. Мы лишь сделали к нему свой лаунчер.</p></div>
@@ -167,7 +168,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     </div>
     <div class="steps">
       <div class="step"><div><b>Нужна ли лицензия Minecraft?</b><p class="muted">Нет. Лаунчер запускает игру оффлайн по нику. Horizon при этом готовит ресурсы из вашей копии Minecraft 26.3 (её можно получить в официальном лаунчере).</p></div></div>
-      <div class="step"><div><b>А если Horizon не установлен?</b><p class="muted">Лаунчер покажет подсказку. Установите Horizon Offline Launcher, один раз нажмите в нём Play — и возвращайтесь.</p></div></div>
+      <div class="step"><div><b>А если Horizon не установлен?</b><p class="muted">Нажмите «Скачать Horizon с GitHub» — лаунчер сам скачает клиент и ресурсы с GitHub-релиза и всё подготовит. Установленный Horizon Offline Launcher не обязателен.</p></div></div>
       <div class="step"><div><b>Где мои миры?</b><p class="muted">В <b>%APPDATA%\.minecraft\26.3\saves</b> — там же, где их видит Horizon. Лаунчер их не трогает.</p></div></div>
       <div class="step"><div><b>Кто автор?</b><p class="muted">Лаунчер — mifeksPRO. Игровой движок — Horizon (MIT), © 2026 Ludovic Marie и участники Horizon.</p></div></div>
     </div>
