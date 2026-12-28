@@ -4,91 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MifeksPRO Visuals — визуальный лаунчер для Minecraft 1.21.11 Fabric</title>
-<meta name="description" content="MifeksPRO Visuals — бесплатный визуальный лаунчер для Minecraft 1.21.11 Fabric: куча визуалов, максимальная оптимизация и удобные настройки.">
-<meta name="theme-color" content="#05040a">
+<meta name="description" content="MifeksPRO Visuals 1.1 — визуальный лаунчер для Minecraft 1.21.11 Fabric: красивый интерфейс, быстрый запуск, оптимизация и удобные настройки. Новогоднее настроение!">
+<meta name="theme-color" content="#0b0817">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#05040a;--txt:#f1f5f9;--muted:#94a3b8;--a1:#8b5cf6;--a2:#22d3ee;--a3:#3b82f6;--border:rgba(255,255,255,.09)}
+:root{--bg:#07050f;--txt:#f8fafc;--muted:#a5b4cf;--a1:#8b5cf6;--a2:#22d3ee;--a3:#3b82f6;--ny1:#ef4444;--ny2:#f59e0b;--border:rgba(255,255,255,.10);--glass:rgba(255,255,255,.055)}
 html{scroll-behavior:smooth}
 body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--txt);background:var(--bg);line-height:1.55;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 85% 0%,rgba(139,92,246,.30),transparent 60%),radial-gradient(800px 600px at 10% 100%,rgba(14,165,233,.22),transparent 60%),linear-gradient(160deg,#05040a,#0f0c1e)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.25),transparent),radial-gradient(1.4px 1.4px at 45% 80%,rgba(255,255,255,.25),transparent);background-size:340px 340px,260px 260px,420px 420px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:10;background:rgba(5,4,10,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-.02em}
-.logo i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:900;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
-.logo small{display:block;font-size:11px;color:var(--a2);font-weight:700;letter-spacing:.02em}
-.nav a.nv{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
-.nav a.nv:hover{color:#fff}
-.hero{padding:74px 0 34px;text-align:left}
-.badges span{display:inline-block;border:1px solid rgba(139,92,246,.45);background:rgba(139,92,246,.14);color:#e2e8f0;font-size:12px;font-weight:700;border-radius:999px;padding:5px 13px;margin:0 8px 8px 0}
-h1{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 14px;font-weight:900}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(900px 600px at 85% 0%,rgba(139,92,246,.32),transparent 62%),radial-gradient(800px 560px at 8% 100%,rgba(14,165,233,.24),transparent 60%),radial-gradient(700px 500px at 50% 45%,rgba(239,68,68,.10),transparent 60%),linear-gradient(160deg,#07050f,#120d24)}
+.garland{position:fixed;top:0;left:0;right:0;height:6px;z-index:20;background:repeating-linear-gradient(90deg,var(--ny1) 0 18px,var(--ny2) 18px 36px,#22c55e 36px 54px,#22d3ee 54px 72px,#8b5cf6 72px 90px);box-shadow:0 0 18px rgba(239,68,68,.5)}
+.snow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.65;animation:fall linear infinite;filter:blur(.3px)}
+.snow i:nth-child(1){left:5%;animation-duration:11s;animation-delay:0s}.snow i:nth-child(2){left:14%;animation-duration:15s;animation-delay:-3s;width:5px;height:5px}.snow i:nth-child(3){left:24%;animation-duration:12s;animation-delay:-6s}.snow i:nth-child(4){left:33%;animation-duration:17s;animation-delay:-1s;width:4px;height:4px}.snow i:nth-child(5){left:43%;animation-duration:13s;animation-delay:-8s}.snow i:nth-child(6){left:52%;animation-duration:16s;animation-delay:-4s;width:6px;height:6px}.snow i:nth-child(7){left:61%;animation-duration:11.5s;animation-delay:-9s}.snow i:nth-child(8){left:70%;animation-duration:18s;animation-delay:-2s;width:4px;height:4px}.snow i:nth-child(9){left:79%;animation-duration:14s;animation-delay:-7s}.snow i:nth-child(10){left:88%;animation-duration:12.5s;animation-delay:-5s;width:5px;height:5px}.snow i:nth-child(11){left:95%;animation-duration:16s;animation-delay:-10s}.snow i:nth-child(12){left:47%;animation-duration:19s;animation-delay:-12s;width:4px;height:4px}
+@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0)}100%{transform:translateY(110vh) translateX(40px) rotate(360deg)}}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:6px;z-index:15;background:rgba(7,5,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff}
+.logo i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:20px}
+.logo small{display:block;font-size:11px;color:var(--a2);font-weight:700}
+.nav .nv{color:var(--muted);text-decoration:none;margin-left:14px;font-size:13.5px}
+.nav .nv:hover{color:#fff}
+.hero{padding:56px 0 22px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}}
+.badges span{display:inline-block;border:1px solid rgba(139,92,246,.45);background:rgba(139,92,246,.16);color:#e2e8f0;font-size:12px;font-weight:700;border-radius:999px;padding:5px 13px;margin:0 8px 8px 0}
+.ny-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,rgba(239,68,68,.25),rgba(245,158,11,.22));border:1px solid rgba(245,158,11,.5);color:#fde68a;font-weight:800;font-size:13px;border-radius:999px;padding:7px 15px;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.03em;margin:12px 0 12px;font-weight:900}
 h1 span{background:linear-gradient(95deg,#c4b5fd,#22d3ee,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:760px;color:var(--muted);font-size:17px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:15px;padding:15px 26px;border-radius:14px;transition:.15s}
-.btn.primary{color:#fff;background:linear-gradient(100deg,var(--a1),var(--a3));box-shadow:0 10px 34px rgba(139,92,246,.35)}
-.btn.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.btn.ghost{color:#e2e8f0;border:1px solid var(--border);background:rgba(255,255,255,.04)}
-.btn.ghost:hover{border-color:rgba(139,92,246,.6)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:30px}
-.stat,.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--border);border-radius:18px;padding:18px}
-.stat b{display:block;font-size:22px}
+.lead{max-width:640px;color:var(--muted);font-size:16.5px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;padding:14px 22px;border-radius:14px;transition:.15s;border:0;cursor:pointer}
+.btn.primary{color:#fff;background:linear-gradient(100deg,#ef4444,#f59e0b,#8b5cf6);background-size:200% 100%;box-shadow:0 10px 34px rgba(239,68,68,.28);animation:shine 6s linear infinite}
+@keyframes shine{0%{background-position:0 0}50%{background-position:100% 0}100%{background-position:0 0}}
+.btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.ghost{color:#e2e8f0;border:1px solid var(--border);background:var(--glass)}
+.btn.ghost:hover{border-color:rgba(139,92,246,.65)}
+.hero-art{border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;background:#0c0a1c}
+.hero-art img{display:block;width:100%;height:auto}
+.hero-art .ribbon{position:absolute;left:14px;bottom:14px;background:rgba(7,5,15,.72);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px;padding:7px 12px;font-size:12.5px;color:#e2e8f0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:26px}
+.stat,.card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--border);border-radius:20px;padding:18px}
+.stat b{display:block;font-size:21px}
 .stat span{color:var(--muted);font-size:13px}
-section{padding:40px 0}
+section{padding:36px 0}
 h2{font-size:clamp(24px,3.2vw,36px);letter-spacing:-.02em;font-weight:900;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:22px}
+.sub{color:var(--muted);margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card h3{font-size:16px;margin-bottom:6px}
+.card h3{font-size:16.5px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.card h3 i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:18px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(34,211,238,.25));border:1px solid var(--border);flex:0 0 36px}
 .card p{color:var(--muted);font-size:14px}
-.shots figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#0b0917}
-.shots img{display:block;width:100%;height:auto}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+th.k,td.k{color:#fff;font-weight:700}
+th.us{color:#fff;background:linear-gradient(180deg,rgba(139,92,246,.28),rgba(34,211,238,.10));position:relative}
+td.us{background:rgba(139,92,246,.09);color:#f8fafc;font-weight:600}
+tr:last-child td{border-bottom:0}
+.yes{color:#4ade80;font-weight:800}.no{color:#f87171;font-weight:800}.mid{color:#fbbf24;font-weight:800}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:800px){.shots{grid-template-columns:1fr}}
-footer{border-top:1px solid var(--border);margin-top:40px;padding:26px 0 40px;color:var(--muted);font-size:13px}
-footer b{color:#cbd5e1;font-size:12px}
-footer .fine{font-size:10.5px;opacity:.55;margin-top:12px;line-height:1.5}
+.shots figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#0b0917}
+.shots img{display:block;width:100%;height:auto}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .step{display:flex;gap:12px}
-.step i{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.step i{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:linear-gradient(135deg,var(--ny1),var(--ny2));color:#fff}
 .step b{display:block;font-size:15px}
 .step p{color:var(--muted);font-size:13.5px}
+.ny-banner{margin-top:8px;border-radius:22px;border:1px solid rgba(245,158,11,.35);background:linear-gradient(100deg,rgba(239,68,68,.16),rgba(139,92,246,.16),rgba(14,165,233,.14));padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ny-banner b{font-size:18px}
+.ny-banner span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--border);margin-top:34px;padding:26px 0 42px;color:var(--muted);font-size:13px}
+footer a{color:#c4b5fd;text-decoration:none}
+footer .fine{font-size:10.5px;opacity:.62;margin-top:12px;line-height:1.55}
 </style>
 </head>
 <body>
+<div class="garland"></div>
+<div class="snow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header>
  <div class="wrap nav">
   <div class="logo"><i>M</i><div>MifeksPRO<small>Visuals</small></div></div>
   <div>
    <a class="nv" href="#features">Возможности</a>
+   <a class="nv" href="#compare">Сравнение</a>
    <a class="nv" href="#shots">Скриншоты</a>
    <a class="nv" href="#how">Как играть</a>
    <a class="nv" href="https://mifeks.github.io/">Основной сайт</a>
    <a class="nv" href="https://vk.ru/club241881775">ВКонтакте</a>
    <a class="nv" href="https://web.max.ru/-81625131217104">MAX</a>
-   <a class="nv" href="https://github.com/mifeks/mifeks.github.io/releases/tag/visuals-1.0.0">Релиз</a>
   </div>
  </div>
 </header>
 <main>
 <section class="hero">
- <div class="wrap">
-  <div class="badges"><span>Minecraft 1.21.11</span><span>Fabric Loader 0.20.1</span><span>Java 21</span><span>Windows 10/11 x64</span></div>
-  <h1>MifeksPRO <span>Visuals</span></h1>
-  <p class="lead">Визуальный лаунчер для Minecraft 1.21.11 Fabric с кучей красивых визуалов, максимальной оптимизацией FPS, удобными настройками и запуском с оптимизированными JVM-аргументами G1GC.</p>
-  <div class="actions">
-   <a class="btn primary" href="https://github.com/mifeks/mifeks.github.io/releases/download/visuals-1.0.0/MifeksPRO-Visuals.exe">⬇ Скачать MifeksPRO Visuals</a>
-   <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/releases/tag/visuals-1.0.0">Релиз на GitHub</a>
-   <a class="btn ghost" href="https://mifeks.github.io/" target="_blank" rel="noopener">Основной сайт</a>
-   <a class="btn ghost" href="https://vk.ru/club241881775" target="_blank" rel="noopener">ВКонтакте</a>
-   <a class="btn ghost" href="https://web.max.ru/-81625131217104" target="_blank" rel="noopener">MAX-канал</a>
+ <div class="wrap hero-grid">
+  <div>
+   <div class="ny-badge">🎄 С Новым годом! Подарок друзьям</div>
+   <div class="badges"><span>Minecraft 1.21.11</span><span>Fabric Loader 0.20.1</span><span>Java 21</span><span>Windows 10/11 x64</span></div>
+   <h1>MifeksPRO <span>Visuals</span></h1>
+   <p class="lead">Визуальный лаунчер для Minecraft 1.21.11 Fabric: аккуратный интерфейс в стиле основного лаунчера, быстрый запуск, оптимизированные JVM-аргументы G1GC и удобные настройки. Бесплатно и без рекламы.</p>
+   <div class="actions">
+    <a class="btn primary" href="https://github.com/mifeks/mifeks.github.io/releases/download/visuals-1.1.0/MifeksPRO-Visuals.exe">🎁 Скачать бесплатно</a>
+    <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/releases/tag/visuals-1.1.0">Релиз на GitHub</a>
+    <a class="btn ghost" href="https://mifeks.github.io/">Основной сайт</a>
+    <a class="btn ghost" href="https://vk.ru/club241881775">ВКонтакте</a>
+    <a class="btn ghost" href="https://web.max.ru/-81625131217104">MAX-канал</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>2 вкладки</b><span>Главная и Настройки — ничего лишнего</span></div>
+    <div class="stat"><b>1 клик</b><span>кнопка «Играть» запускает Fabric 1.21.11</span></div>
+    <div class="stat"><b>G1GC</b><span>JVM-аргументы для стабильного FPS</span></div>
+    <div class="stat"><b>0 ₽</b><span>полностью бесплатно</span></div>
+   </div>
   </div>
-  <div class="stats">
-   <div class="stat"><b>22 мода</b><span>12 визуальных + 10 оптимизации</span></div>
-   <div class="stat"><b>FPS-пресет</b><span>render 6 · без теней и облаков</span></div>
-   <div class="stat"><b>G1GC</b><span>JVM-аргументы для стабильного FPS</span></div>
-   <div class="stat"><b>1 клик</b><span>установка модов с Modrinth</span></div>
+  <div class="hero-art">
+   <img src="assets/hero.jpg" alt="Новогодний баннер MifeksPRO Visuals">
+   <div class="ribbon">🎅 Новогодняя тема · визуальный лаунчер</div>
   </div>
  </div>
 </section>
@@ -96,14 +129,36 @@ footer .fine{font-size:10.5px;opacity:.55;margin-top:12px;line-height:1.5}
 <section id="features">
  <div class="wrap">
   <h2>Что внутри</h2>
-  <p class="sub">Тёмный стеклянный интерфейс, настройки и всё для визуала и производительности.</p>
+  <p class="sub">Минимум лишнего — максимум пользы.</p>
   <div class="grid">
-   <div class="card"><h3>👁 Визуалы</h3><p>Particle Rain (частицы летают вокруг тебя), Visuality, Falling Leaves, LambDynamicLights, 3D Skin Layers, Not Enough Animations, First Person Model, Wavey Capes, Continuity, Capes, Iris Shaders, Mod Menu.</p></div>
-   <div class="card"><h3>⚡ Оптимизация</h3><p>Sodium 0.8.15, Sodium Extra, Lithium, FerriteCore, ImmediatelyFast, Entity Culling, Krypton, Dynamic FPS, More Culling — всё под 1.21.11 Fabric.</p></div>
-   <div class="card"><h3>🎛 Пресеты</h3><p>«Максимум FPS» (render distance 6, симуляция 5, частицы минимум, без теней, облаков и сглаживания) и «Качество» — одна кнопка меняет options.txt.</p></div>
-   <div class="card"><h3>🚀 JVM-аргументы</h3><p>Запуск с G1GC: -XX:+UseG1GC, -XX:MaxGCPauseMillis=200, -XX:G1NewSizePercent=30, -XX:+ParallelRefProcEnabled и др.</p></div>
-   <div class="card"><h3>⚙ Настройки</h3><p>Ник, память 512–4096 МБ, разрешение окна, полный экран, дополнительные JVM-аргументы, папка игры и модов.</p></div>
-   <div class="card"><h3>📦 Modrinth</h3><p>Лаунчер сам скачивает и ставит моды с Modrinth в папку mods инстанса Fabric 1.21.11 — кнопкой «Скачать» или «Установить все».</p></div>
+   <div class="card"><h3><i>🎮</i>Запуск в один клик</h3><p>Кнопка «Играть» запускает ваш инстанс Fabric 1.21.11 из KLauncher на Java 21. Никаких выборов версии и лишних экранов.</p></div>
+   <div class="card"><h3><i>⚙️</i>Настройки</h3><p>Ник, память 512–4096 МБ, разрешение окна, полный экран, дополнительные JVM-аргументы, открытие папок игры и модов.</p></div>
+   <div class="card"><h3><i>🚀</i>Оптимизация запуска</h3><p>G1GC-флаги: -XX:+UseG1GC, MaxGCPauseMillis=200, G1NewSizePercent=30, ParallelRefProcEnabled и другие — меньше фризов и быстрее загрузка.</p></div>
+   <div class="card"><h3><i>🪟</i>Аккуратный интерфейс</h3><p>Тёмное стекло, скруглённые углы и плавные градиенты в стиле основного лаунчера. Без рекламы и без лишних кнопок.</p></div>
+   <div class="card"><h3><i>❄️</i>Новогоднее настроение</h3><p>Снег, гирлянды и праздничная атмосфера на сайте и в новогоднем обновлении.</p></div>
+   <div class="card"><h3><i>🔗</i>Наши ссылки</h3><p>Основной сайт, ВКонтакте и MAX-канал — всегда под рукой в шапке сайта и в лаунчере.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="compare">
+ <div class="wrap">
+  <h2>Сравнение</h2>
+  <p class="sub">Почему MifeksPRO Visuals удобнее обычного запуска.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th class="k">Критерий</th><th class="us">MifeksPRO Visuals</th><th>Обычный лаунчер</th><th>Платные визуалы</th></tr></thead>
+    <tbody>
+     <tr><td class="k">Цена</td><td class="us">Бесплатно</td><td><span class="yes">Бесплатно</span></td><td><span class="no">Платно</span></td></tr>
+     <tr><td class="k">Современный интерфейс</td><td class="us">Стекло, скругления, градиенты</td><td><span class="no">Стандартный</span></td><td><span class="mid">Частично</span></td></tr>
+     <tr><td class="k">Запуск Fabric 1.21.11 в один клик</td><td class="us">Да</td><td><span class="mid">Настраивать вручную</span></td><td><span class="mid">Не всегда</span></td></tr>
+     <tr><td class="k">G1GC-аргументы для FPS</td><td class="us">Включены по умолчанию</td><td><span class="no">Нет</span></td><td><span class="mid">Частично</span></td></tr>
+     <tr><td class="k">Реклама</td><td class="us">Нет</td><td><span class="mid">Бывает</span></td><td><span class="mid">Бывает</span></td></tr>
+     <tr><td class="k">Настройки ника, памяти, разрешения</td><td class="us">Удобная панель</td><td><span class="mid">Разрозненно</span></td><td><span class="mid">Зависит</span></td></tr>
+     <tr><td class="k">Ссылки на сайт, ВК и MAX</td><td class="us">Встроены</td><td><span class="no">Нет</span></td><td><span class="no">Нет</span></td></tr>
+     <tr><td class="k">Открытый код лаунчера</td><td class="us">Исходники в проекте</td><td><span class="no">Нет</span></td><td><span class="no">Нет</span></td></tr>
+    </tbody>
+   </table>
   </div>
  </div>
 </section>
@@ -111,12 +166,10 @@ footer .fine{font-size:10.5px;opacity:.55;margin-top:12px;line-height:1.5}
 <section id="shots">
  <div class="wrap">
   <h2>Скриншоты</h2>
-  <p class="sub">Как выглядит MifeksPRO Visuals.</p>
+  <p class="sub">Как выглядит обновлённый MifeksPRO Visuals 1.1.</p>
   <div class="shots">
    <figure><img src="assets/home.png" alt="Главная MifeksPRO Visuals" loading="lazy"></figure>
-   <figure><img src="assets/visuals.png" alt="Вкладка Визуалы" loading="lazy"></figure>
-   <figure><img src="assets/opt.png" alt="Вкладка Оптимизация" loading="lazy"></figure>
-   <figure><img src="assets/settings.png" alt="Настройки" loading="lazy"></figure>
+   <figure><img src="assets/settings.png" alt="Настройки MifeksPRO Visuals" loading="lazy"></figure>
   </div>
  </div>
 </section>
@@ -127,17 +180,27 @@ footer .fine{font-size:10.5px;opacity:.55;margin-top:12px;line-height:1.5}
   <p class="sub">Нужен инстанс Fabric 1.21.11 (например, из KLauncher) и Java 21.</p>
   <div class="steps">
    <div class="step"><i>1</i><div><b>Скачайте лаунчер</b><p>Запустите MifeksPRO-Visuals.exe — установка не требуется.</p></div></div>
-   <div class="step"><i>2</i><div><b>Включите визуалы и оптимизацию</b><p>Кнопка «Установить все» скачает моды с Modrinth в папку mods вашего инстанса Fabric 1.21.11.</p></div></div>
-   <div class="step"><i>3</i><div><b>Нажмите «Играть»</b><p>Запуск 1.21.11 Fabric с ником из настроек, выбранным разрешением и FPS-пресетом.</p></div></div>
+   <div class="step"><i>2</i><div><b>Проверьте настройки</b><p>Ник, память и разрешение сохраняются автоматически.</p></div></div>
+   <div class="step"><i>3</i><div><b>Нажмите «Играть»</b><p>Запуск 1.21.11 Fabric с оптимизированными JVM-аргументами.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="ny-banner">
+   <div style="font-size:34px">🎄</div>
+   <div><b>С Новым годом!</b><br><span>Спасибо, что играете с нами. Скачивайте бесплатно, делитесь с друзьями и ждите новых обновлений.</span></div>
+   <a class="btn primary" href="https://github.com/mifeks/mifeks.github.io/releases/download/visuals-1.1.0/MifeksPRO-Visuals.exe">⬇ Скачать MifeksPRO Visuals</a>
   </div>
  </div>
 </section>
 </main>
 <footer>
  <div class="wrap">
-  <p><b>MifeksPRO Visuals 1.0</b> — лаунчер для Minecraft 1.21.11 Fabric. Моды загружаются с Modrinth и распространяются под лицензиями их авторов.</p>
-  <p style="margin-top:6px">Наши ссылки: <a href="https://mifeks.github.io/" target="_blank" rel="noopener" style="color:#c4b5fd">основной сайт</a> · <a href="https://vk.ru/club241881775" target="_blank" rel="noopener" style="color:#c4b5fd">ВКонтакте</a> · <a href="https://web.max.ru/-81625131217104" target="_blank" rel="noopener" style="color:#c4b5fd">MAX-канал</a>.</p>
-  <p class="fine">Политика конфиденциальности: лаунчер не собирает и не передаёт персональные данные. Загружаются только файлы модов с api.modrinth.com и метаданные игры. Всё работает локально на вашем компьютере.</p>
+  <p><b>MifeksPRO Visuals 1.1</b> — визуальный лаунчер для Minecraft 1.21.11 Fabric. Все моды, установленные в инстанс, распространяются под лицензиями их авторов.</p>
+  <p style="margin-top:6px">Наши ссылки: <a href="https://mifeks.github.io/" target="_blank" rel="noopener">основной сайт</a> · <a href="https://vk.ru/club241881775" target="_blank" rel="noopener">ВКонтакте</a> · <a href="https://web.max.ru/-81625131217104" target="_blank" rel="noopener">MAX-канал</a>.</p>
+  <p class="fine">Политика конфиденциальности: лаунчер не собирает и не передаёт персональные данные, всё работает локально на вашем компьютере. Загружаются только метаданные игры и файлы с Modrinth.</p>
  </div>
 </footer>
 </body>
