@@ -284,18 +284,19 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 </div></section>
 
 <section id="reg"><div class="wrap">
-  <div class="head"><h2>Регистрация</h2><p>Создай профиль MifeGRIF — он запомнится в этом браузере.</p></div>
+  <div class="head"><h2>Регистрация</h2><p>Создай профиль MifeGRIF — аккаунт Firebase, один вход для сайта и лаунчера.</p></div>
   <form class="reg" id="regForm" autocomplete="off">
     <input id="nick" placeholder="Ник в игре (3–16: латиница, цифры, _)" maxlength="16">
     <input id="email" placeholder="E-mail" type="email">
     <input id="pass" placeholder="Пароль (от 6 символов)" type="password">
-    <button class="btn3d green" type="submit">Создать аккаунт</button>
+    <button class="btn3d green" id="regBtn" type="submit">Создать аккаунт</button>
     <div id="msg" class="err"></div>
   </form>
+  <div style="text-align:center;margin:10px 0"><a href="#" id="modeToggle" style="color:var(--accent)">Уже есть аккаунт? Войти</a></div>
   <div id="profile" class="hidden profile">
     <h3 id="pnick" style="margin:0 0 4px"></h3>
     <div class="balance"><span>₽ <b id="rub">0</b> рубликов</span><span>R <b id="ril">0</b> риликов</span><span>M <b id="mif">0</b> мификсов</span></div>
-    <p style="color:var(--muted);font-size:.9rem;margin:10px 0">Профиль сохранён в этом браузере. Связь с сервером через Firebase — следующий шаг.</p>
+    <p style="color:var(--muted);font-size:.9rem;margin:10px 0">Аккаунт Firebase — баланс хранится в облаке и один вход для сайта и лаунчера MifeGRIF.</p>
     <button class="btn3d sec" id="logout" type="button">Выйти</button>
   </div>
 </div></section>
@@ -304,12 +305,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <div class="toast" id="toast"></div>
 <script>
 (()=>{
-const KEY='mifegrif_account_v2',$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const DISCOUNT_KEY='mifegrif_promo';
-function get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-function set(a){localStorage.setItem(KEY,JSON.stringify(a))}
-function show(a){if(!a)return;$('#profile').classList.remove('hidden');$('#regForm').classList.add('hidden');$('#pnick').textContent='Привет, '+a.nick+'!';$('#rub').textContent=a.rub;$('#ril').textContent=a.ril;$('#mif').textContent=a.mif;}
-show(get());
+const FBK='AIzaSyCZGaFg_Q_psTdhNipyQt-rP8eCTTrZrIw',FBDB='https://mfeksprolpbchat-default-rtdb.firebaseio.com',SK='mifegrif_fb_v1';
+let fbS=null,regMode='signup';
+function show(a){if(!a)return;$('#profile').classList.remove('hidden');$('#regForm').classList.add('hidden');$('#modeToggle').style.display='none';$('#pnick').textContent='Привет, '+a.nick+'!';$('#rub').textContent=a.rub;$('#ril').textContent=a.ril;$('#mif').textContent=a.mif;}
+function hideProfile(){$('#profile').classList.add('hidden');$('#regForm').classList.remove('hidden');$('#modeToggle').style.display='';}
+function jsonFetch(url,opt){return fetch(url,opt).then(r=>r.text().then(t=>{let d={};try{d=t?JSON.parse(t):{}}catch(e){}return {ok:r.ok,status:r.status,d};}));}
+function fbAuth(action,body){return jsonFetch('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(x=>{if(!x.ok)throw new Error((x.d.error&&x.d.error.message)||('HTTP '+x.status));return x.d;});}
+function fbErr(e){const m=String(e&&e.message||e).toUpperCase();if(m.includes('EMAIL_EXISTS'))return 'Этот e-mail уже зарегистрирован — войди в аккаунт';if(m.includes('EMAIL_NOT_FOUND'))return 'Аккаунт не найден — создай новый';if(m.includes('INVALID_PASSWORD')||m.includes('INVALID_LOGIN_CREDENTIALS'))return 'Неверный e-mail или пароль';if(m.includes('INVALID_EMAIL'))return 'Некорректный e-mail';if(m.includes('WEAK_PASSWORD'))return 'Пароль от 6 символов';if(m.includes('TOO_MANY_ATTEMPTS'))return 'Слишком много попыток — подожди минуту';return 'Не удалось войти: '+m;}
+function fbSave(){try{localStorage.setItem(SK,JSON.stringify(fbS))}catch(e){}}
+function fbDrop(){fbS=null;try{localStorage.removeItem(SK)}catch(e){}}
+function fbDb(){return FBDB+'/mifegrif/users/'+fbS.uid+'.json?auth='+encodeURIComponent(fbS.idToken);}
+function fbRefresh(){return jsonFetch('https://securetoken.googleapis.com/v1/token?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grant_type:'refresh_token',refresh_token:fbS.refreshToken})}).then(x=>{if(!x.ok||!x.d.id_token)throw new Error('REFRESH');fbS.idToken=x.d.id_token;fbS.refreshToken=x.d.refresh_token||fbS.refreshToken;fbS.exp=Date.now()+50*60*1000;fbSave();});}
+function fbProfile(){return jsonFetch(fbDb()).then(x=>{if(!x.ok)throw new Error('PROFILE '+x.status);return x.d;});}
+function fbShow(){fbProfile().then(p=>{if(!p){p={nick:fbS.nick||'Игрок',rub:0,ril:0,mif:0};}show({nick:p.nick,rub:p.rub,ril:p.ril,mif:p.mif});}).catch(()=>{fbDrop();hideProfile();});}
+(function(){try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.idToken&&s.uid){fbS=s;if(s.exp&&Date.now()<s.exp-5*60*1000){fbShow()}else{(async()=>{try{await fbRefresh();fbShow()}catch(e){fbDrop();hideProfile();}})();}}}catch(e){}})();
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),2600);}
 $('#burger').addEventListener('click',()=>$('#mmenu').classList.toggle('open'));
 $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>$('#mmenu').classList.remove('open')));
@@ -317,12 +328,31 @@ $('#applyPromo').addEventListener('click',()=>{const v=$('#promo').value.trim().
 const disc=()=>localStorage.getItem(DISCOUNT_KEY)==='1';
 function priceOf(card){let p=+card.dataset.price;return disc()?Math.max(1,Math.round(p*0.9)):p;}
 $$('.pcard').forEach(c=>{c.querySelector('.prow .price').innerHTML=priceOf(c)+'&nbsp;₽';});
-$('#regForm').addEventListener('submit',e=>{e.preventDefault();const nick=$('#nick').value.trim(),email=$('#email').value.trim(),pass=$('#pass').value,m=$('#msg');
- if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){m.textContent='Ник: 3–16 символов (латиница, цифры, _)';return;}
- if(!/^\S+@\S+\.\S+$/.test(email)){m.textContent='Укажите корректный e-mail';return;}
- if(pass.length<6){m.textContent='Пароль от 6 символов';return;}
- const a={nick,email,rub:100,ril:0,mif:0,created:Date.now()};set(a);m.className='ok';m.textContent='Аккаунт создан!';show(a);});
-$('#logout').addEventListener('click',()=>{localStorage.removeItem(KEY);$('#profile').classList.add('hidden');$('#regForm').classList.remove('hidden');$('#msg').textContent='';});
+$('#modeToggle').addEventListener('click',e=>{e.preventDefault();regMode=regMode==='signup'?'login':'signup';const login=regMode==='login';$('#nick').style.display=login?'none':'';$('#regBtn').textContent=login?'Войти':'Создать аккаунт';$('#modeToggle').textContent=login?'Нет аккаунта? Зарегистрироваться':'Уже есть аккаунт? Войти';$('#msg').textContent='';});
+$('#regForm').addEventListener('submit',async e=>{e.preventDefault();const nick=$('#nick').value.trim(),email=$('#email').value.trim(),pass=$('#pass').value,m=$('#msg');
+ if(regMode==='signup'&&!/^[A-Za-z0-9_]{3,16}$/.test(nick)){m.className='err';m.textContent='Ник: 3–16 символов (латиница, цифры, _)';return;}
+ if(!/^\S+@\S+\.\S+$/.test(email)){m.className='err';m.textContent='Укажите корректный e-mail';return;}
+ if(pass.length<6){m.className='err';m.textContent='Пароль от 6 символов';return;}
+ m.className='err';m.textContent='Соединение с Firebase…';
+ try{
+   if(regMode==='signup'){
+     const d=await fbAuth('signUp',{email,password:pass,returnSecureToken:true});
+     fbS={uid:d.localId,nick,email,idToken:d.idToken,refreshToken:d.refreshToken,exp:Date.now()+50*60*1000};fbSave();
+     const prof={nick,email,rub:100,ril:0,mif:0,created:Date.now()};
+     const w=await jsonFetch(fbDb(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(prof)});
+     m.className='ok';m.textContent=w.ok?'Аккаунт создан!':'Аккаунт создан, но профиль не сохранился';
+     show(prof);
+   }else{
+     const d=await fbAuth('signInWithPassword',{email,password:pass,returnSecureToken:true});
+     fbS={uid:d.localId,nick:'',email,idToken:d.idToken,refreshToken:d.refreshToken,exp:Date.now()+50*60*1000};
+     const p=await fbProfile();
+     fbS.nick=(p&&p.nick)||email.split('@')[0];fbSave();
+     m.className='ok';m.textContent='Вход выполнен!';
+     show({nick:fbS.nick,rub:(p&&p.rub)||0,ril:(p&&p.ril)||0,mif:(p&&p.mif)||0});
+   }
+ }catch(err){m.className='err';m.textContent=fbErr(err);}
+});
+$('#logout').addEventListener('click',()=>{fbDrop();hideProfile();$('#msg').textContent='';});
 $$('.buy').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='Выбрано ✓';toast('«'+b.dataset.name+'» — напиши в поддержку ВК для оплаты и выдачи');addRecent(b.dataset.name);}));
 const NAMES=['Steve_2012','MIfeRAST','mifeYT','xX_Danya_Xx','КотВасилий','ProGamer228','Luna_Play','Sanya_YT','Никита_К','Dima_MC','Aleksey777','Zombie_Kid','Кира_Лава','Vlad_Build','Roman_HD','Tanya_Pro','Ivan_Grief','Milena_PvP'];
 const RANKS=['Искрин','Пепелица','Сумрачник','Лунолист','Терновник','Громовик','Студенец','Зарник','Ветреник','Кремневик','Медяница','Сребреник','Облачник','Небосвод','Полуночник','Хладень','Яреник','Огневик','Змеевик','Ковыльник'];
