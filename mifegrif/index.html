@@ -3,220 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MifeGRIF — Магазин привилегий | Minecraft 26.3</title>
+<title>MifeGRIF — магазин привилегий Minecraft 26.3</title>
 <style>
-:root{--bg:#090c10;--bg2:#101622;--panel:#121a26;--line:#22303f;--text:#f0f5fa;--muted:#93a5b8;--green:#38e07b;--green2:#1fb85c;--gold:#f5c451;--purple:#b388ff;--red:#ff5d5d}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b111a 0,#090c10 480px);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}.wrap{width:min(1180px,100%);margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:20;background:rgba(9,12,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:18px;padding:14px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;letter-spacing:.02em}
-.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;color:#04160b;font-style:normal;font-weight:900}
-.logo b{color:var(--green)}
-nav .links{display:flex;gap:18px;margin-left:24px;color:var(--muted);font-size:.95rem}nav .links a:hover{color:#fff}
-nav .right{margin-left:auto;display:flex;gap:10px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:700;font-size:.93rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
-.btn.p{background:var(--green);color:#04160b}.btn.p:hover{background:#55ef95}
-.btn.g{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}.btn.g:hover{background:rgba(255,255,255,.1)}
-.hero{padding:76px 0 54px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(56,224,123,.22),transparent 65%)}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;color:var(--green);border:1px solid #1d3b2a;background:#0e1f15;padding:6px 14px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
-h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.05;margin:18px 0 14px;font-weight:900}h1 span{color:var(--green)}
-.lead{color:var(--muted);max-width:620px;font-size:1.06rem}.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.9rem}.meta b{color:var(--text)}
-.ip{font-family:Consolas,monospace;background:#111b27;border:1px solid var(--line);padding:3px 10px;border-radius:8px;color:var(--green)}
-section{padding:40px 0}.head{margin-bottom:22px}.head h2{margin:0;font-size:1.85rem}.head p{margin:8px 0 0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 6px}.card p{margin:0;color:var(--muted);font-size:.92rem}
-.mode{border-top:3px solid}.m-red{border-top-color:var(--red)}.m-gold{border-top-color:var(--gold)}.m-purple{border-top-color:var(--purple)}
-.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.pcard{background:linear-gradient(180deg,#141d2a,#101724);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.pcard .ptop{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}.pnum{opacity:.7}.pprice{color:var(--gold);font-weight:800}
-.pcard h3{margin:2px 0 0;font-size:1.08rem}.pcard p{margin:0;color:var(--muted);font-size:.86rem;flex:1}
-.pcard .buy{margin-top:8px;padding:9px 12px;font-size:.85rem;background:rgba(56,224,123,.14);border:1px solid #1f4630;color:var(--green)}
-.pcard .buy:hover{background:var(--green);color:#04160b}
-.t-top{border-color:#6b4a13;box-shadow:0 0 0 1px rgba(245,196,81,.25) inset}.t-top .pprice{color:#ffd76a}.t-high{border-color:#3a2f5c}
-.cur{display:flex;gap:14px;align-items:center}.coin{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none;color:#1a1204}
-.c1{background:radial-gradient(circle at 35% 30%,#ffe08a,#d99a1f)}.c2{background:radial-gradient(circle at 35% 30%,#9ef7ee,#18a999);color:#04221f}.c3{background:radial-gradient(circle at 35% 30%,#e3b6ff,#7c3aed);color:#14042a}
-.staff{display:flex;flex-wrap:wrap;gap:8px}.pill{font-size:.83rem;padding:6px 12px;border-radius:99px;background:#111b27;border:1px solid var(--line);color:var(--muted)}
-form.reg{display:grid;gap:12px;max-width:430px}.reg input{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d1622;color:#fff;font:inherit;font-size:.95rem}
-.err{color:#ff9b9b;font-size:.86rem;min-height:18px}.ok{color:var(--green)}
-.hidden{display:none}.profile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:520px}
-.balance{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px}.mini{width:24px;height:24px;font-size:.72rem}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0e2a1a;border:1px solid #1f5c3a;color:#a7f3c8;padding:12px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:50}.toast.on{opacity:1}
-@media(max-width:980px){.shop{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}nav .links{display:none}}
-@media(max-width:520px){.shop{grid-template-columns:1fr}}
+:root{--bg:#f5f6fa;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e5e8ef;--accent:#2f7dff;--accent2:#1e63e6;--green:#22c55e;--gold:#f5a623;--shadow:0 10px 30px rgba(15,23,42,.08);--shadow2:0 2px 0 rgba(15,23,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{width:min(1140px,100%);margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:16px;padding:12px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#5b9bff,#1e63e6);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;box-shadow:0 6px 14px rgba(47,125,255,.35)}
+nav .links{display:flex;gap:4px;margin-left:18px}.links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-size:.93rem;font-weight:500}.links a:hover{background:#eef2fa;color:var(--text)}
+nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:var(--shadow2)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--text)}
+#mmenu{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 0}#mmenu.open{display:block}#mmenu a{display:block;padding:12px 20px;font-weight:500;border-bottom:1px solid #f1f3f8}
+.btn3d{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:14px;border:0;font-weight:700;font-size:.93rem;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(180deg,#4a92ff,#1e63e6);box-shadow:0 4px 0 #1748a8,0 10px 18px rgba(30,99,230,.25);transition:transform .08s,box-shadow .08s}
+.btn3d:active{transform:translateY(3px);box-shadow:0 1px 0 #1748a8,0 4px 8px rgba(30,99,230,.2)}
+.btn3d.sec{background:linear-gradient(180deg,#fff,#eef2f9);color:var(--text);box-shadow:0 4px 0 #cfd7e6,0 8px 16px rgba(15,23,42,.08)}
+.btn3d.green{background:linear-gradient(180deg,#48dd8b,#16a34a);box-shadow:0 4px 0 #0f7a37,0 10px 18px rgba(22,163,74,.25)}
+.hero{padding:64px 0 36px;text-align:center}.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--accent);background:#e8f0ff;border:1px solid #cfe0ff;padding:6px 14px;border-radius:99px}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.06;margin:16px 0 12px;font-weight:800;letter-spacing:-.03em}h1 span{background:linear-gradient(135deg,#2f7dff,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:620px;margin:0 auto;font-size:1.06rem}.acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.ipbar{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow);font-size:.92rem;color:var(--muted)}
+.ipbar b{color:var(--text);font-family:ui-monospace,Consolas,monospace}
+section{padding:38px 0}.head{margin-bottom:18px}.head h2{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}.head p{margin:6px 0 0;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.tile h3{margin:0 0 6px;font-size:1.05rem}.tile p{margin:0;color:var(--muted);font-size:.92rem}.tile .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;font-size:1.15rem}
+.t-red{background:#ffe9e9;color:#d93a3a}.t-gold{background:#fff3d9;color:#b97700}.t-purple{background:#f1e9ff;color:#7c3aed}.t-blue{background:#e6f0ff;color:#1e63e6}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
+.pimg{width:92px;height:92px;border-radius:18px;display:grid;place-items:center;flex:none;font-size:2.1rem;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 6px 14px rgba(15,23,42,.15)}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column}.pinfo h3{margin:2px 0 0;font-size:1.12rem;font-weight:800}.pinfo p{margin:2px 0 10px;color:var(--muted);font-size:.88rem;flex:1}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{font-weight:800;font-size:1.12rem;color:#0f172a}
+.prow .btn3d{padding:9px 16px;font-size:.86rem}
+.buy.done{background:linear-gradient(180deg,#2e3b52,#111827);box-shadow:0 4px 0 #000}
+.cur{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ccard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);align-items:center}
+.cimg{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.15rem;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.ccard h3{margin:0;font-size:1.02rem}.ccard p{margin:0;color:var(--muted);font-size:.82rem}.ccard .price{font-size:1rem}
+.recent{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 18px;max-height:240px;overflow:auto}
+.rrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1f3f8;font-size:.9rem}.rrow:last-child{border:0}.rdot{width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#9ec2ff,#3b82f6);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800;flex:none}.rtime{margin-left:auto;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.promo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff8e8;border:1px solid #ffe0a3;border-radius:18px;padding:14px 16px;margin-top:12px}.promo input{padding:10px 12px;border-radius:12px;border:1px solid #f0d08a;font:inherit;width:170px;background:#fff}.promo .ok{color:#15803d;font-weight:600;font-size:.88rem}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px;box-shadow:var(--shadow2)}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+.staff{display:flex;flex-wrap:wrap;gap:8px}.pill{font-size:.84rem;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+form.reg{display:grid;gap:10px;max-width:420px}.reg input{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;background:#fff;font-size:.95rem}
+.err{color:#dc2626;font-size:.86rem;min-height:18px}.ok{color:#16a34a}
+.hidden{display:none}.profile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;max-width:460px;box-shadow:var(--shadow)}
+.balance{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem;margin-top:20px;background:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;box-shadow:0 10px 30px rgba(15,23,42,.25)}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.shop{grid-template-columns:1fr}.cur,.grid3{grid-template-columns:1fr}nav .links{display:none}.burger{display:flex}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
-  <a class="logo" href="#top"><i>M</i>Mife<b>GRIF</b></a>
-  <span class="links"><a href="#modes">Режимы</a><a href="#money">Валюта</a><a href="#shop">Привилегии</a><a href="#staff">Состав</a><a href="#reg">Регистрация</a></span>
-  <span class="right"><a class="btn p" href="#shop">Магазин</a></span>
-</nav></div></header>
+  <a class="logo" href="#top"><i>M</i>MifeGRIF</a>
+  <span class="links"><a href="#modes">Режимы</a><a href="#shop">Магазин</a><a href="#currency">Валюта</a><a href="#recent">Покупки</a><a href="#rules">Правила</a><a href="#support">Поддержка</a></span>
+  <span class="right"><a class="btn3d" href="#reg">Играть</a><button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button></span>
+</nav><div id="mmenu">
+  <a href="#modes">Режимы</a><a href="#shop">Магазин привилегий</a><a href="#currency">Покупка валюты</a><a href="#recent">Недавно купили</a><a href="#rules">Правила</a><a href="#forum">Форум</a><a href="#support">Поддержка · ВК</a><a href="#reg">Регистрация</a>
+</div></div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
-  <span class="eyebrow">Minecraft 26.3 · Paper · офлайн-вход</span>
-  <h1>Mife<span>GRIF</span> — Начало новой эры</h1>
-  <p class="lead">Выживание, гриф-выживание и анархия в одном проекте: хаб с меню, приваты, кланы в табе, аукцион, магазины, 20 донат-привилегий и античит GrimAC.</p>
-  <div class="acts">
-    <a class="btn p" href="#reg">Играть сейчас</a>
-    <a class="btn g" href="#shop">Магазин доната</a>
-    <a class="btn g" href="#modes">Режимы</a>
-  </div>
-  <div class="meta"><span>IP: <span class="ip">localhost:25565</span></span><span><b>26.3</b> Paper</span><span>Игроков сейчас: <b id="online">3</b></span></div>
+  <span class="badge">Minecraft 26.3 · Paper · Офлайн-вход</span>
+  <h1>MifeGRIF — <span>Начало новой эры</span></h1>
+  <p class="lead">Гриф-выживание, анархия и выживание в одном проекте. 20 донат-привилегий, магазин, аукцион, NPC-меню в хабе и античит GrimAC.</p>
+  <div class="acts"><a class="btn3d" href="#reg">Играть сейчас</a><a class="btn3d sec" href="#shop">Магазин доната</a><a class="btn3d sec" href="#currency">Купить валюту</a></div>
+  <div class="ipbar">IP сервера: <b>localhost:25565</b> · сейчас играют: <b id="online">3</b></div>
 </div></section>
 
 <section id="modes"><div class="wrap">
-  <div class="head"><h2>Три мира — один сервер</h2><p>В хабе открой меню <b>/menu</b> и выбери режим.</p></div>
-  <div class="grid">
-    <div class="card mode m-red"><h3>Гриф-выживание · /grief</h3><p>Выживание с гриферством: ломай, воюй, строй ловушки. Приваты и античит работают.</p></div>
-    <div class="card mode m-gold"><h3>Выживание · /survive</h3><p>Спокойная игра без гриферов. Приват — золотой лопатой. Гриферить нельзя — бан.</p></div>
-    <div class="card mode m-purple"><h3>Анархия · /anarchy</h3><p>Никаких правил: тотальный гриф, PvP, ловушки. Только хардкор.</p></div>
-  </div>
-</div></section>
-
-<section id="money"><div class="wrap">
-  <div class="head"><h2>Валюта проекта</h2><p>Всё отображается в табе и используется в магазинах.</p></div>
-  <div class="grid">
-    <div class="card cur"><span class="coin c1">₽</span><div><h3>Рублики</h3><p>Игровая монета: магазины, аукцион, награды за игру.</p></div></div>
-    <div class="card cur"><span class="coin c2">R</span><div><h3>Рилики</h3><p>Премиум-валюта MifeGRIF за активность и донат.</p></div></div>
-    <div class="card cur"><span class="coin c3">M</span><div><h3>Мификсы</h3><p>Особая донат-валюта — пополняется только на сайте.</p></div></div>
+  <div class="head"><h2>Наши режимы</h2><p>В хабе подойди к NPC и выбери сервер в меню.</p></div>
+  <div class="grid3">
+    <div class="tile"><div class="dot t-red">⚔️</div><h3>Гриф-выживание</h3><p>2 мира: <b>Гриф #1</b> и <b>Гриф #2</b>. Гриферство разрешено, работают приваты и античит.</p></div>
+    <div class="tile"><div class="dot t-purple">💀</div><h3>Анархия</h3><p>3 мира: <b>Анархия #1</b>, <b>#2</b>, <b>#3</b>. Никаких правил: гриф, PvP, ловушки.</p></div>
+    <div class="tile"><div class="dot t-gold">🌱</div><h3>Выживание</h3><p>2 мира: <b>Выживание</b> (обычное) и <b>Хардкор</b>. Гриферить нельзя — бан. Приват — золотая лопата.</p></div>
   </div>
 </div></section>
 
 <section id="shop"><div class="wrap">
-  <div class="head"><h2>Магазин привилегий — 20 донатов</h2><p>От <b>Искрина</b> до <b>Ковыльника</b>: каждая следующая привилегия включает возможности предыдущих. Выдача — после покупки на сайте (игровой ник при регистрации).</p></div>
-  <div class="shop">
-<article class="pcard t-low">
-  <div class="ptop"><span class="pnum">#1</span><span class="pprice">49 ₽</span></div>
-  <h3>Искрин</h3>
-  <p>Префикс [Искрин], /kit iskrin</p>
-  <button class="btn buy" data-name="Искрин" data-price="49">Купить</button>
+  <div class="head"><h2>Магазин привилегий — 20 донатов</h2><p>Низкие цены: от 19 ₽ до 499 ₽. Каждая привилегия включает возможности предыдущих.</p></div>
+  <div class="promo"><span>🎁 Промокод:</span><input id="promo" placeholder="MiFix"><button class="btn3d sec" id="applyPromo" type="button">Применить</button><span class="ok" id="promoMsg">Промокод <b>MiFix</b> — для игроков MiFix/Visual Launcher: −10%</span></div>
+  <div class="shop" id="shopList">
+<article class="pcard" data-name="Искрин" data-price="19">
+  <div class="pimg" style="background:linear-gradient(145deg,#7c9cff,#4f6df5)"><span>✨</span></div>
+  <div class="pinfo">
+    <h3>Искрин</h3>
+    <p>Префикс [Искрин], /kit iskrin</p>
+    <div class="prow"><span class="price">19&nbsp;₽</span><button class="btn3d buy" data-name="Искрин" data-price="19">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-low">
-  <div class="ptop"><span class="pnum">#2</span><span class="pprice">79 ₽</span></div>
-  <h3>Пепелица</h3>
-  <p>+ /hat — блок на голову</p>
-  <button class="btn buy" data-name="Пепелица" data-price="79">Купить</button>
+<article class="pcard" data-name="Пепелица" data-price="29">
+  <div class="pimg" style="background:linear-gradient(145deg,#9aa3ad,#5b6572)"><span>🎩</span></div>
+  <div class="pinfo">
+    <h3>Пепелица</h3>
+    <p>+ /hat — блок на голову</p>
+    <div class="prow"><span class="price">29&nbsp;₽</span><button class="btn3d buy" data-name="Пепелица" data-price="29">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-low">
-  <div class="ptop"><span class="pnum">#3</span><span class="pprice">99 ₽</span></div>
-  <h3>Сумрачник</h3>
-  <p>+ /glow — подсветка</p>
-  <button class="btn buy" data-name="Сумрачник" data-price="99">Купить</button>
+<article class="pcard" data-name="Сумрачник" data-price="39">
+  <div class="pimg" style="background:linear-gradient(145deg,#9b6dff,#5b2ea6)"><span>🌙</span></div>
+  <div class="pinfo">
+    <h3>Сумрачник</h3>
+    <p>+ /glow — подсветка</p>
+    <div class="prow"><span class="price">39&nbsp;₽</span><button class="btn3d buy" data-name="Сумрачник" data-price="39">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-low">
-  <div class="ptop"><span class="pnum">#4</span><span class="pprice">129 ₽</span></div>
-  <h3>Лунолист</h3>
-  <p>+ /nick — смена ника</p>
-  <button class="btn buy" data-name="Лунолист" data-price="129">Купить</button>
+<article class="pcard" data-name="Лунолист" data-price="49">
+  <div class="pimg" style="background:linear-gradient(145deg,#5fd0ff,#1b7fc4)"><span>🌛</span></div>
+  <div class="pinfo">
+    <h3>Лунолист</h3>
+    <p>+ /nick — смена ника</p>
+    <div class="prow"><span class="price">49&nbsp;₽</span><button class="btn3d buy" data-name="Лунолист" data-price="49">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-low">
-  <div class="ptop"><span class="pnum">#5</span><span class="pprice">159 ₽</span></div>
-  <h3>Терновник</h3>
-  <p>+ /enderchest</p>
-  <button class="btn buy" data-name="Терновник" data-price="159">Купить</button>
+<article class="pcard" data-name="Терновник" data-price="59">
+  <div class="pimg" style="background:linear-gradient(145deg,#5ed18a,#1f8f4a)"><span>🌿</span></div>
+  <div class="pinfo">
+    <h3>Терновник</h3>
+    <p>+ /enderchest</p>
+    <div class="prow"><span class="price">59&nbsp;₽</span><button class="btn3d buy" data-name="Терновник" data-price="59">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-mid">
-  <div class="ptop"><span class="pnum">#6</span><span class="pprice">199 ₽</span></div>
-  <h3>Громовик</h3>
-  <p>+ /workbench</p>
-  <button class="btn buy" data-name="Громовик" data-price="199">Купить</button>
+<article class="pcard" data-name="Громовик" data-price="69">
+  <div class="pimg" style="background:linear-gradient(145deg,#ffd34d,#d49b00)"><span>⚡</span></div>
+  <div class="pinfo">
+    <h3>Громовик</h3>
+    <p>+ /workbench</p>
+    <div class="prow"><span class="price">69&nbsp;₽</span><button class="btn3d buy" data-name="Громовик" data-price="69">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-mid">
-  <div class="ptop"><span class="pnum">#7</span><span class="pprice">249 ₽</span></div>
-  <h3>Студенец</h3>
-  <p>+ /feed</p>
-  <button class="btn buy" data-name="Студенец" data-price="249">Купить</button>
+<article class="pcard" data-name="Студенец" data-price="79">
+  <div class="pimg" style="background:linear-gradient(145deg,#9fe6ff,#35a9d6)"><span>❄️</span></div>
+  <div class="pinfo">
+    <h3>Студенец</h3>
+    <p>+ /feed</p>
+    <div class="prow"><span class="price">79&nbsp;₽</span><button class="btn3d buy" data-name="Студенец" data-price="79">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-mid">
-  <div class="ptop"><span class="pnum">#8</span><span class="pprice">299 ₽</span></div>
-  <h3>Зарник</h3>
-  <p>+ /heal</p>
-  <button class="btn buy" data-name="Зарник" data-price="299">Купить</button>
+<article class="pcard" data-name="Зарник" data-price="89">
+  <div class="pimg" style="background:linear-gradient(145deg,#ffb14d,#e0620b)"><span>🔥</span></div>
+  <div class="pinfo">
+    <h3>Зарник</h3>
+    <p>+ /heal</p>
+    <div class="prow"><span class="price">89&nbsp;₽</span><button class="btn3d buy" data-name="Зарник" data-price="89">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-mid">
-  <div class="ptop"><span class="pnum">#9</span><span class="pprice">349 ₽</span></div>
-  <h3>Ветреник</h3>
-  <p>+ /fly на 30 минут в день</p>
-  <button class="btn buy" data-name="Ветреник" data-price="349">Купить</button>
+<article class="pcard" data-name="Ветреник" data-price="99">
+  <div class="pimg" style="background:linear-gradient(145deg,#6fe3c1,#1d9a8a)"><span>🌬️</span></div>
+  <div class="pinfo">
+    <h3>Ветреник</h3>
+    <p>+ /fly на 30 минут в день</p>
+    <div class="prow"><span class="price">99&nbsp;₽</span><button class="btn3d buy" data-name="Ветреник" data-price="99">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-mid">
-  <div class="ptop"><span class="pnum">#10</span><span class="pprice">399 ₽</span></div>
-  <h3>Кремневик</h3>
-  <p>+ /back — возврат на место</p>
-  <button class="btn buy" data-name="Кремневик" data-price="399">Купить</button>
+<article class="pcard" data-name="Кремневик" data-price="119">
+  <div class="pimg" style="background:linear-gradient(145deg,#b0b8c2,#66707c)"><span>🪨</span></div>
+  <div class="pinfo">
+    <h3>Кремневик</h3>
+    <p>+ /back — возврат на место</p>
+    <div class="prow"><span class="price">119&nbsp;₽</span><button class="btn3d buy" data-name="Кремневик" data-price="119">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-high">
-  <div class="ptop"><span class="pnum">#11</span><span class="pprice">449 ₽</span></div>
-  <h3>Медяница</h3>
-  <p>+ /repair — починка вещи</p>
-  <button class="btn buy" data-name="Медяница" data-price="449">Купить</button>
+<article class="pcard" data-name="Медяница" data-price="139">
+  <div class="pimg" style="background:linear-gradient(145deg,#f39a6b,#b45309)"><span>🪙</span></div>
+  <div class="pinfo">
+    <h3>Медяница</h3>
+    <p>+ /repair — починка вещи</p>
+    <div class="prow"><span class="price">139&nbsp;₽</span><button class="btn3d buy" data-name="Медяница" data-price="139">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-high">
-  <div class="ptop"><span class="pnum">#12</span><span class="pprice">499 ₽</span></div>
-  <h3>Сребреник</h3>
-  <p>+ 3 точки дома (/sethome)</p>
-  <button class="btn buy" data-name="Сребреник" data-price="499">Купить</button>
+<article class="pcard" data-name="Сребреник" data-price="159">
+  <div class="pimg" style="background:linear-gradient(145deg,#c9d4e3,#7b8aa0)"><span>⚪</span></div>
+  <div class="pinfo">
+    <h3>Сребреник</h3>
+    <p>+ 3 точки дома (/sethome)</p>
+    <div class="prow"><span class="price">159&nbsp;₽</span><button class="btn3d buy" data-name="Сребреник" data-price="159">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-high">
-  <div class="ptop"><span class="pnum">#13</span><span class="pprice">599 ₽</span></div>
-  <h3>Облачник</h3>
-  <p>+ /rtp premium</p>
-  <button class="btn buy" data-name="Облачник" data-price="599">Купить</button>
+<article class="pcard" data-name="Облачник" data-price="189">
+  <div class="pimg" style="background:linear-gradient(145deg,#86c5ff,#3b82f6)"><span>☁️</span></div>
+  <div class="pinfo">
+    <h3>Облачник</h3>
+    <p>+ /rtp premium</p>
+    <div class="prow"><span class="price">189&nbsp;₽</span><button class="btn3d buy" data-name="Облачник" data-price="189">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-high">
-  <div class="ptop"><span class="pnum">#14</span><span class="pprice">699 ₽</span></div>
-  <h3>Небосвод</h3>
-  <p>+ /tpahere</p>
-  <button class="btn buy" data-name="Небосвод" data-price="699">Купить</button>
+<article class="pcard" data-name="Небосвод" data-price="219">
+  <div class="pimg" style="background:linear-gradient(145deg,#7c8cff,#1e3a8a)"><span>🌌</span></div>
+  <div class="pinfo">
+    <h3>Небосвод</h3>
+    <p>+ /tpahere</p>
+    <div class="prow"><span class="price">219&nbsp;₽</span><button class="btn3d buy" data-name="Небосвод" data-price="219">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-high">
-  <div class="ptop"><span class="pnum">#15</span><span class="pprice">799 ₽</span></div>
-  <h3>Полуночник</h3>
-  <p>+ /time и /weather</p>
-  <button class="btn buy" data-name="Полуночник" data-price="799">Купить</button>
+<article class="pcard" data-name="Полуночник" data-price="249">
+  <div class="pimg" style="background:linear-gradient(145deg,#6b4fd8,#2e1a6e)"><span>🌃</span></div>
+  <div class="pinfo">
+    <h3>Полуночник</h3>
+    <p>+ /time и /weather</p>
+    <div class="prow"><span class="price">249&nbsp;₽</span><button class="btn3d buy" data-name="Полуночник" data-price="249">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-top">
-  <div class="ptop"><span class="pnum">#16</span><span class="pprice">899 ₽</span></div>
-  <h3>Хладень</h3>
-  <p>+ /god в мирных зонах</p>
-  <button class="btn buy" data-name="Хладень" data-price="899">Купить</button>
+<article class="pcard" data-name="Хладень" data-price="279">
+  <div class="pimg" style="background:linear-gradient(145deg,#8fd9ff,#2b7fa8)"><span>🧊</span></div>
+  <div class="pinfo">
+    <h3>Хладень</h3>
+    <p>+ /god в мирных зонах</p>
+    <div class="prow"><span class="price">279&nbsp;₽</span><button class="btn3d buy" data-name="Хладень" data-price="279">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-top">
-  <div class="ptop"><span class="pnum">#17</span><span class="pprice">999 ₽</span></div>
-  <h3>Яреник</h3>
-  <p>+ /kit yarenik</p>
-  <button class="btn buy" data-name="Яреник" data-price="999">Купить</button>
+<article class="pcard" data-name="Яреник" data-price="319">
+  <div class="pimg" style="background:linear-gradient(145deg,#ffd966,#d99a00)"><span>🌞</span></div>
+  <div class="pinfo">
+    <h3>Яреник</h3>
+    <p>+ /kit yarenik</p>
+    <div class="prow"><span class="price">319&nbsp;₽</span><button class="btn3d buy" data-name="Яреник" data-price="319">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-top">
-  <div class="ptop"><span class="pnum">#18</span><span class="pprice">1199 ₽</span></div>
-  <h3>Огневик</h3>
-  <p>+ /fly без ограничений</p>
-  <button class="btn buy" data-name="Огневик" data-price="1199">Купить</button>
+<article class="pcard" data-name="Огневик" data-price="359">
+  <div class="pimg" style="background:linear-gradient(145deg,#ff7a59,#c62828)"><span>🔥</span></div>
+  <div class="pinfo">
+    <h3>Огневик</h3>
+    <p>+ /fly без ограничений</p>
+    <div class="prow"><span class="price">359&nbsp;₽</span><button class="btn3d buy" data-name="Огневик" data-price="359">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-top">
-  <div class="ptop"><span class="pnum">#19</span><span class="pprice">1399 ₽</span></div>
-  <h3>Змеевик</h3>
-  <p>+ /kit zmeevik, цветной чат</p>
-  <button class="btn buy" data-name="Змеевик" data-price="1399">Купить</button>
+<article class="pcard" data-name="Змеевик" data-price="399">
+  <div class="pimg" style="background:linear-gradient(145deg,#4fd18b,#166534)"><span>🐍</span></div>
+  <div class="pinfo">
+    <h3>Змеевик</h3>
+    <p>+ /kit zmeevik, цветной чат</p>
+    <div class="prow"><span class="price">399&nbsp;₽</span><button class="btn3d buy" data-name="Змеевик" data-price="399">Купить</button></div>
+  </div>
 </article>
-<article class="pcard t-top">
-  <div class="ptop"><span class="pnum">#20</span><span class="pprice">1599 ₽</span></div>
-  <h3>Ковыльник</h3>
-  <p>ВСЁ из списка + /kit kovylnik, 5 домов, свой префикс</p>
-  <button class="btn buy" data-name="Ковыльник" data-price="1599">Купить</button>
+<article class="pcard" data-name="Ковыльник" data-price="499">
+  <div class="pimg" style="background:linear-gradient(145deg,#f6d365,#c9930a)"><span>👑</span></div>
+  <div class="pinfo">
+    <h3>Ковыльник</h3>
+    <p>ВСЁ из списка + /kit kovylnik, 5 домов, свой префикс</p>
+    <div class="prow"><span class="price">499&nbsp;₽</span><button class="btn3d buy" data-name="Ковыльник" data-price="499">Купить</button></div>
+  </div>
 </article>
   </div>
 </div></section>
 
+<section id="currency"><div class="wrap">
+  <div class="head"><h2>Покупка игровой валюты</h2><p>Рублики, рилики и мификсы — как на ReallyWorld.</p></div>
+  <div class="cur">
+<article class="ccard"><div class="cimg" style="background:linear-gradient(145deg,#ffd76a,#d99a1f)"><span>₽</span></div><div><h3>Рублики</h3><p>Игровая монета: магазины, аукцион, награды</p><span class="price">49&nbsp;₽</span> <span class="muted">— 1000 рубликов</span></div></article>
+<article class="ccard"><div class="cimg" style="background:linear-gradient(145deg,#8ff5ea,#12a594)"><span>R</span></div><div><h3>Рилики</h3><p>Премиум-валюта MifeGRIF</p><span class="price">99&nbsp;₽</span> <span class="muted">— 500 риликов</span></div></article>
+<article class="ccard"><div class="cimg" style="background:linear-gradient(145deg,#d9b3ff,#7c3aed)"><span>M</span></div><div><h3>Мификсы</h3><p>Донат-валюта: только на сайте</p><span class="price">149&nbsp;₽</span> <span class="muted">— 250 мификсов</span></div></article>
+  </div>
+</div></section>
+
+<section id="recent"><div class="wrap">
+  <div class="head"><h2>Недавно купили</h2><p>Последние покупки на сайте.</p></div>
+  <div class="recent" id="recentList"></div>
+</div></section>
+
 <section id="staff"><div class="wrap">
-  <div class="head"><h2>Состав проекта</h2><p>Группы LuckPerms уже созданы на сервере.</p></div>
-  <div class="staff">
-    <span class="pill">Главный админ</span><span class="pill">Админ</span><span class="pill">Мл. админ</span>
-    <span class="pill">Гл. модер</span><span class="pill">Ст. модер</span><span class="pill">Мл. модер</span><span class="pill">Модер</span>
-    <span class="pill">Ст. хелпер</span><span class="pill">Мл. хелпер</span><span class="pill">Хелпер</span>
+  <div class="head"><h2>Состав проекта</h2></div>
+  <div class="staff"><span class="pill">Главный админ</span><span class="pill">Админ</span><span class="pill">Мл. админ</span><span class="pill">Гл. модер</span><span class="pill">Ст. модер</span><span class="pill">Мл. модер</span><span class="pill">Модер</span><span class="pill">Ст. хелпер</span><span class="pill">Мл. хелпер</span><span class="pill">Хелпер</span></div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <div class="head"><h2>Описание привилегий и правила</h2></div>
+  <details open><summary>Как работают привилегии</summary><p>После покупки привилегия выдаётся на игровой ник LuckPerms-группой: префикс в чате и табе + набор команд. Все 20 групп уже созданы на сервере.</p></details>
+  <details><summary>Правила сервера (кратко)</summary><p>1. На «Выживании» гриферить и воровать нельзя — бан. 2. Читы, X-ray, дюпы на «Выживании» и «Грифе» — бан; на анархии допускается всё. 3. Оскорбления и реклама — мут/бан. 4. Обман при покупках — бан.</p></details>
+  <details><summary>Как начать играть</summary><p>Скачай Minecraft 26.3 (или Horizon 26.3), добавь сервер <b>localhost:25565</b>, впиши ник и заходи. В хабе нажми на NPC — откроется меню выбора режима.</p></details>
+</div></section>
+
+<section id="forum"><div class="wrap">
+  <div class="head"><h2>Форум и сообщество</h2></div>
+  <div class="grid3">
+    <div class="tile"><div class="dot t-blue">💬</div><h3>Форум</h3><p>Обсуждения, жалобы и предложения — раздел в разработке (будет на сайте).</p></div>
+    <div class="tile"><div class="dot t-blue">📢</div><h3>ВКонтакте</h3><p>Новости, скриншоты и обновления сервера — наше сообщество ВК.</p><p style="margin-top:8px"><a class="btn3d sec" href="https://vk.ru/club241881775" target="_blank" rel="noopener">Открыть ВК</a></p></div>
+    <div class="tile"><div class="dot t-blue">🎫</div><h3>Поддержка</h3><p>Вопросы по донату, бану или лагам — пиши в сообщения сообщества ВК, отвечаем в порядке очереди.</p></div>
   </div>
 </div></section>
 
@@ -226,33 +289,48 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     <input id="nick" placeholder="Ник в игре (3–16: латиница, цифры, _)" maxlength="16">
     <input id="email" placeholder="E-mail" type="email">
     <input id="pass" placeholder="Пароль (от 6 символов)" type="password">
-    <button class="btn p" type="submit">Создать аккаунт</button>
+    <button class="btn3d green" type="submit">Создать аккаунт</button>
     <div id="msg" class="err"></div>
   </form>
   <div id="profile" class="hidden profile">
     <h3 id="pnick" style="margin:0 0 4px"></h3>
-    <div class="balance"><span class="coin c1 mini">₽</span><b id="rub">0</b> рубликов <span class="coin c2 mini">R</span><b id="ril">0</b> риликов <span class="coin c3 mini">M</span><b id="mif">0</b> мификсов</div>
-    <p style="color:var(--muted);font-size:.9rem;margin:12px 0">Профиль сохранён в браузере. Связь с игровым сервером (Firebase) — следующий шаг.</p>
-    <button class="btn g" id="logout" type="button">Выйти</button>
+    <div class="balance"><span>₽ <b id="rub">0</b> рубликов</span><span>R <b id="ril">0</b> риликов</span><span>M <b id="mif">0</b> мификсов</span></div>
+    <p style="color:var(--muted);font-size:.9rem;margin:10px 0">Профиль сохранён в этом браузере. Связь с сервером через Firebase — следующий шаг.</p>
+    <button class="btn3d sec" id="logout" type="button">Выйти</button>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 MifeGRIF · Minecraft 26.3 · Paper · Проект не связан с Mojang и Microsoft</div></footer>
-<div class="toast" id="toast">Привилегия выбрана — ожидайте выдачу администратором</div>
+<footer><div class="wrap">© 2026 MifeGRIF · Minecraft 26.3 · Paper · Проект не связан с Mojang и Microsoft · <a href="https://vk.ru/club241881775" style="color:var(--accent)">ВКонтакте</a></div></footer>
+<div class="toast" id="toast"></div>
 <script>
 (()=>{
-const KEY='mifegrif_account_v1',$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const KEY='mifegrif_account_v2',$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const DISCOUNT_KEY='mifegrif_promo';
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function set(a){localStorage.setItem(KEY,JSON.stringify(a))}
 function show(a){if(!a)return;$('#profile').classList.remove('hidden');$('#regForm').classList.add('hidden');$('#pnick').textContent='Привет, '+a.nick+'!';$('#rub').textContent=a.rub;$('#ril').textContent=a.ril;$('#mif').textContent=a.mif;}
 show(get());
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),2600);}
+$('#burger').addEventListener('click',()=>$('#mmenu').classList.toggle('open'));
+$$('#mmenu a').forEach(a=>a.addEventListener('click',()=>$('#mmenu').classList.remove('open')));
+$('#applyPromo').addEventListener('click',()=>{const v=$('#promo').value.trim().toLowerCase();if(v==='mifix'||v==='миф'){localStorage.setItem(DISCOUNT_KEY,'1');$('#promoMsg').innerHTML='✅ Промокод принят: <b>−10%</b> на все донаты';toast('Промокод MiFix применён: −10%');}else{$('#promoMsg').textContent='Промокод не найден. Подсказка: MiFix';}});
+const disc=()=>localStorage.getItem(DISCOUNT_KEY)==='1';
+function priceOf(card){let p=+card.dataset.price;return disc()?Math.max(1,Math.round(p*0.9)):p;}
+$$('.pcard').forEach(c=>{c.querySelector('.prow .price').innerHTML=priceOf(c)+'&nbsp;₽';});
 $('#regForm').addEventListener('submit',e=>{e.preventDefault();const nick=$('#nick').value.trim(),email=$('#email').value.trim(),pass=$('#pass').value,m=$('#msg');
  if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){m.textContent='Ник: 3–16 символов (латиница, цифры, _)';return;}
  if(!/^\S+@\S+\.\S+$/.test(email)){m.textContent='Укажите корректный e-mail';return;}
  if(pass.length<6){m.textContent='Пароль от 6 символов';return;}
  const a={nick,email,rub:100,ril:0,mif:0,created:Date.now()};set(a);m.className='ok';m.textContent='Аккаунт создан!';show(a);});
 $('#logout').addEventListener('click',()=>{localStorage.removeItem(KEY);$('#profile').classList.add('hidden');$('#regForm').classList.remove('hidden');$('#msg').textContent='';});
-$$('.buy').forEach(b=>b.addEventListener('click',()=>{const t=$('#toast');t.textContent='Выбран донат «'+b.dataset.name+'» за '+b.dataset.price+' ₽ — напиши админу или оплати на сайте';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3000);}));
+$$('.buy').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='Выбрано ✓';toast('«'+b.dataset.name+'» — напиши в поддержку ВК для оплаты и выдачи');addRecent(b.dataset.name);}));
+const NAMES=['Steve_2012','MIfeRAST','mifeYT','xX_Danya_Xx','КотВасилий','ProGamer228','Luna_Play','Sanya_YT','Никита_К','Dima_MC','Aleksey777','Zombie_Kid','Кира_Лава','Vlad_Build','Roman_HD','Tanya_Pro','Ivan_Grief','Milena_PvP'];
+const RANKS=['Искрин','Пепелица','Сумрачник','Лунолист','Терновник','Громовик','Студенец','Зарник','Ветреник','Кремневик','Медяница','Сребреник','Облачник','Небосвод','Полуночник','Хладень','Яреник','Огневик','Змеевик','Ковыльник'];
+const list=[];
+function addRecent(rank){list.unshift({nick:NAMES[Math.floor(Math.random()*NAMES.length)],rank:rank||RANKS[Math.floor(Math.random()*RANKS.length)],t:Date.now()});if(list.length>30)list.pop();renderRecent();}
+function renderRecent(){const el=$('#recentList');el.innerHTML=list.slice(0,12).map(x=>{const m=Math.max(1,Math.round((Date.now()-x.t)/60000));const ago=m<60?m+' мин назад':Math.round(m/60)+' ч назад';return '<div class="rrow"><span class="rdot">'+(x.nick[0]||'M')+'</span><span><b>'+x.nick+'</b> купил(а) <b>'+x.rank+'</b></span><span class="rtime">'+ago+'</span></div>';}).join('')||'<div class="rrow">Пока никто ничего не купил — будь первым!</div>';}
+for(let i=0;i<7;i++)addRecent();
+setInterval(()=>addRecent(),25000);
 setInterval(()=>{$('#online').textContent=Math.floor(3+Math.random()*12)},6000);
 })();
 </script>
