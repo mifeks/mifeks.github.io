@@ -76,7 +76,16 @@ section{padding:44px 0}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.84rem;margin-top:30px}
 .frow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .note{font-size:.84rem;color:var(--muted);margin-top:14px}
-@media (max-width:800px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.nav .links{display:none}}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;transition:border-color .2s,transform .2s,background .2s}
+.project:hover{border-color:rgba(201,160,92,.55);background:var(--panel-2);transform:translateY(-2px)}
+.project .tag{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.project h3{font-family:var(--font);font-size:1.04rem}
+.project p{color:var(--muted);font-size:.88rem;flex:1}
+.project .go{font-weight:600;font-size:.88rem;color:var(--accent-2)}
+.project .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.project .btn{padding:9px 14px;font-size:.84rem}
+@media (max-width:800px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.nav .links{display:none}}
 </style>
 </head>
 <body>
@@ -87,6 +96,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <span class="links">
       <a href="#how">Как играть</a>
       <a href="#shots">Скриншоты</a>
+      <a href="#projects">Наши проекты</a>
       <a href="#faq">Вопросы</a>
       <a href="https://mifeks.github.io/">Главная</a>
     </span>
@@ -105,6 +115,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/releases/tag/rust-1.2">Релиз на GitHub</a>
       <a class="btn ghost" href="https://github.com/mifeks/mifeks.github.io/releases/download/rust-1.2/minimap_worldmap_waypoints_reworked-0.8.2.hmod">Скачать мини-карту (.hmod)</a>
       <a class="btn ghost" href="https://vk.ru/club241881775">ВКонтакте</a>
+      <a class="btn ghost" href="#projects">Наши проекты</a>
     </div>
     <div class="meta">
       <span>Windows 10/11 x64</span><span>·</span>
@@ -161,6 +172,57 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   </div>
 </section>
 
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Наши проекты</div>
+      <h2>Что ещё мы сделали</h2>
+      <p>Проекты команды mifeksPRO и сайты, откуда всё можно скачать.</p>
+    </div>
+    <div class="projects">
+      <a class="project" href="https://mifeks.github.io/dozor.html" target="_blank" rel="noopener">
+        <span class="tag">Безопасность</span>
+        <h3>Дозор</h3>
+        <p>Мини-курс с заданиями: как не попадаться на фишинг, не сливать пароли и не давать мошенникам себя обмануть.</p>
+        <span class="go">Открыть Дозор →</span>
+      </a>
+      <div class="project">
+        <span class="tag">Браузер</span>
+        <h3>Mix Browser</h3>
+        <p>Стартовая страница с калькулятором, конвертером, заметками, паролями, таймером и списком дел — работает в браузере.</p>
+        <div class="row">
+          <a class="btn ghost" href="https://mifeks.github.io/browser/" target="_blank" rel="noopener">Открыть</a>
+          <a class="btn ghost" href="https://mifeks.github.io/browser/download.html" target="_blank" rel="noopener">Скачать для Windows</a>
+        </div>
+      </div>
+      <a class="project" href="https://mifeks.github.io/" target="_blank" rel="noopener">
+        <span class="tag">Лаунчер</span>
+        <h3>mifeksPROlauncher 2.0</h3>
+        <p>Наш основной лаунчер Minecraft: версии, Forge, Fabric, NeoForge, моды с Modrinth и сборки. Здесь же — страница скачивания.</p>
+        <span class="go">Открыть сайт и скачать →</span>
+      </a>
+      <a class="project" href="https://mifeks.github.io/visuals/" target="_blank" rel="noopener">
+        <span class="tag">Лаунчер</span>
+        <h3>mifeksPRO Visuals</h3>
+        <p>Визуальный лаунчер для Fabric 1.21.11: лёгкий интерфейс, быстрый запуск и один мод в комплекте.</p>
+        <span class="go">Открыть сайт →</span>
+      </a>
+      <a class="project" href="https://mifeksgame.github.io/" target="_blank" rel="noopener">
+        <span class="tag">Игры и ИИ</span>
+        <h3>mifeKSgame</h3>
+        <p>Второй сайт команды: 3D-гонки «Хребет», аркада «Турбо Дрифт» и офлайн-помощник Мифа для Android.</p>
+        <span class="go">Открыть mifeKSgame →</span>
+      </a>
+      <a class="project" href="https://github.com/mifeks/mifeks.github.io/releases" target="_blank" rel="noopener">
+        <span class="tag">Загрузки</span>
+        <h3>Релизы на GitHub</h3>
+        <p>Сайт со всеми версиями для скачивания: лаунчеры, установщики, моды и прошлые релизы.</p>
+        <span class="go">Открыть релизы →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
@@ -180,7 +242,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <footer>
   <div class="wrap frow">
     <span>© 2026 mifeksPRO Rust · С Новым годом! · Minecraft — товарный знак Mojang AB, проект не связан с Mojang и Microsoft</span>
-    <span><a href="https://mifeks.github.io/" style="color:var(--accent)">mifeks.github.io</a></span>
+    <span><a href="#projects" style="color:var(--accent)">Наши проекты</a> · <a href="https://mifeks.github.io/" style="color:var(--accent)">mifeks.github.io</a></span>
   </div>
 </footer>
 
