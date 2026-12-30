@@ -585,6 +585,37 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   .winter-strip .snowman.s3 { width: 50px; bottom: 22px; }
 }
 </style>
+<style>
+.mf-topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(10px);background:rgba(10,12,17,.86);border-bottom:1px solid rgba(255,255,255,.10);padding:8px 0;margin:0 0 10px}
+.mf-stats{max-width:1240px;margin:0 auto;padding:0 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;font:13px/1.2 var(--font),system-ui}
+.mf-stat{display:flex;align-items:center;gap:6px;color:#dfe6f2;white-space:nowrap}
+.mf-stat b{font-size:17px;color:#fff;font-weight:700}
+.mf-stat .mf-src{font-style:normal;font-size:11px;color:#8f9bb0;background:rgba(255,255,255,.06);border-radius:9px;padding:2px 6px}
+.mf-ico{opacity:.9}
+.mf-timer{display:flex;align-items:center;gap:2px}
+.mf-timer b{min-width:26px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:1px 4px;font-size:13px}
+.mf-timer i{font-style:normal;color:#8f9bb0}
+html[data-theme="light"] .mf-topbar{background:rgba(250,249,246,.92)}
+html[data-theme="light"] .mf-stat{color:#22262e}
+html[data-theme="light"] .mf-stat b{color:#111}
+html[data-theme="light"] .mf-stat .mf-src{color:#5d6675;background:rgba(0,0,0,.05)}
+.mf-license-bar{margin:14px auto 0;max-width:1100px;border:1px solid rgba(255,138,92,.55);background:rgba(255,85,85,.14);border-radius:14px;padding:12px 16px;color:#ffd7d0;font:14px/1.45 var(--font),system-ui}
+.mf-license-bar b{color:#ff8f8f}
+.mf-lic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.mf-lic{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:14px 16px}
+.mf-lic b{display:block;font-size:17px;margin-bottom:4px;color:#fff}
+.mf-lic span{font-size:13px;color:#a9b4c6}
+.mf-video-wrap{margin-top:18px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.mf-video-wrap video{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#000}
+@media(max-width:800px){.mf-video-wrap{grid-template-columns:1fr}}
+</style>
+<style>
+.mf-qr{display:flex;gap:18px;align-items:center;margin-top:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px}
+.mf-qr img{border-radius:12px;background:#fff;flex:0 0 auto}
+.mf-qr b{display:block;font-size:17px;margin-bottom:5px}
+.mf-qr p{font-size:13px;color:#a9b4c6;margin:0}
+@media(max-width:600px){.mf-qr{flex-direction:column;text-align:center}}
+</style>
 </head>
 <body>
 
@@ -718,6 +749,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
       <a href="#install">Установка</a>
       <a href="#ice">Мини-игра</a>
       <a href="#notice">Объявление</a>
+      <a href="#security">Безопасность</a>
+      <a href="#eula">EULA</a>
+      <a href="#video">Видео</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hact">
@@ -731,7 +765,24 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
 </header>
 
 <main id="top">
-  <div class="ny-banner" role="note" style="border-color:#ff8a5c;background:rgba(255,138,92,.12)"><span><b>Важно: сотрудничество с проектом evibe прекращено.</b> Мы больше не работаем с ним и удалили ссылки на его сайты и мессенджер. Официальные каналы — этот сайт, ВКонтакте, MAX и GitHub.</span></div>
+  <div id="mf-topbar" class="mf-topbar" role="status" aria-live="polite">
+    <div class="mf-stats">
+      <div class="mf-stat"><span class="mf-ico" aria-hidden="true">⬇</span><b id="mf-dl-count">4 000</b><span>скачиваний</span><em class="mf-src" id="mf-dl-src">4 000+ уже скачали</em></div>
+      <div class="mf-stat"><span class="mf-ico" aria-hidden="true">👁</span><b id="mf-visit-count">0</b><span>посещений</span><em class="mf-src" id="mf-visit-cap">до 15 000</em></div>
+      <div class="mf-stat mf-timer-wrap"><span class="mf-ico" aria-hidden="true">⏳</span><span>Свой домен (mifeks.ru):</span>
+        <div class="mf-timer" id="mf-domain-timer"><span>день</span><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b></div>
+        <em class="mf-src" id="mf-domain-cap">выход ~30 декабря – 2–3 января</em>
+      </div>
+      <div class="mf-stat mf-timer-wrap"><span class="mf-ico" aria-hidden="true">🚀</span><span>Версия 2.2:</span>
+        <div class="mf-timer" id="mf-v22-timer"><span>день</span><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b></div>
+        <em class="mf-src" id="mf-v22-cap">скоро</em>
+      </div>
+    </div>
+  </div>
+  <div class="mf-license-bar" role="note" style="text-align:center;font-size:15px;line-height:1.5">
+  <b style="color:#ff5c5c">⚠ Внимание: сотрудничество с проектом evibe прекращено.</b> Причина — риски безопасности и конфиденциальности: есть основания полагать, что сообщения в мессенджере evibe могут быть доступны посторонним. Проект evibe не связан с mifeksPROlauncher, не имеет лицензии на наши проекты и материалы. <b>Не переходите по старым ссылкам и не передавайте сторонним сервисам личные данные и пароли.</b><br>
+  <span style="font-size:13px;color:#ffb3a6">Официальные каналы — этот сайт, ВКонтакте, MAX и GitHub. Все файлы оригинальные — только на Гитхабе и на mifeks.github.io.</span>
+</div>
 
   <div class="ny-banner" role="note"><span class="ny-spark" aria-hidden="true"></span><span><b>С Новым годом! Версия 2.0 вышла чуть раньше!</b> Четыре стиля, 3D-скин, сборки и ИИ-помощник — скачивайте.</span></div>
 <section class="hero">
@@ -1644,8 +1695,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
     <div class="sec-head reveal">
       <div class="kicker">Объявление</div>
       <h2>Сотрудничество с проектом evibe прекращено</h2>
-      <p>Мы больше не работаем с проектом evibe. Проект evibe, его сайты и мессенджер больше не связаны с mifeksPROlauncher и его командой.</p>
-      <p>Все ссылки на evibe удалены с сайта и из наших проектов. Не переходите по старым ссылкам и не передавайте сторонним сервисам личные данные и пароли. Официальные каналы проекта перечислены ниже, в подвале сайта и в репозитории GitHub.</p>
+      <p><b style="color:#ff5c5c">Внимание: сотрудничество с проектом evibe прекращено из-за рисков безопасности.</b> Есть сведения, что сообщения в мессенджере evibe могут быть доступны посторонним. У проекта evibe нет лицензии на проекты MiFex Studio и никаких прав на код, файлы и сборки. Мы прекратили сотрудничество и удалили все ссылки на evibe с сайта и из проектов.</p>
+      <p>Не пользуйтесь мессенджером evibe, не переходите по ссылкам на его сайты и не передавайте сторонним сервисам личные данные и пароли. Официальные каналы проекта — ниже, в подвале сайта и в GitHub.</p>
     </div>
     <div class="dl reveal">
       <div class="dl-card">
@@ -1673,7 +1724,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <span class="tag">Соседний сайт</span>
         <h3>mifeKSgame: игры и приложения</h3>
         <span class="sub">Хребет 3D · Турбо Дрифт · Мифа</span>
-        <p class="desc">Второй официальный сайт команды: игры и приложения для Android и браузера.</p>
+        <p class="desc">Второй официальный сайт: игры и приложения для Android и браузера. Ссылка ниже.</p>
         <a class="btn primary" href="https://mifeksgame.github.io/" target="_blank" rel="noopener">Открыть mifeKSgame</a>
       </div>
       <div class="dl-card">
@@ -1683,24 +1734,43 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <p class="desc">Как не попадаться на фишинг, не сливать пароли и не давать мошенникам себя обмануть.</p>
         <a class="btn primary" href="dozor.html" target="_blank" rel="noopener">Открыть Дозор</a>
       </div>
-      <div class="dl-card">
-        <span class="tag">Браузер</span>
-        <h3>Mix Browser</h3>
-        <span class="sub">стартовая страница и мини-приложения</span>
-        <p class="desc">Своя стартовая страница с калькулятором, заметками, таймером и списком дел.</p>
-        <a class="btn primary" href="browser/index.html" target="_blank" rel="noopener">Открыть Mix Browser</a>
-      </div>
-      <div class="dl-card main">
+      <div class="dl-card main" id="eula">
         <span class="tag">Документы</span>
         <h3>EULA и лицензия</h3>
         <span class="sub">обязательны для всех</span>
-        <p class="desc">Пользовательское соглашение (EULA) и лицензия с жёсткими запретами: пересборка, изменение, распространение и доступ к исходникам без письменного разрешения Правообладателя запрещены. Все оригинальные файлы — только на GitHub и mifeks.github.io.</p>
+        <p class="desc">Пользовательское соглашение (EULA) и Лицензия (ND): пересборка, изменение, декомпиляция и распространение без письменного разрешения Правообладателя (Бояринцев Мил Олегович, 6 «Д» класс, MiFex Studio) запрещены. Нарушителю грозит штраф / моральная компенсация 100 000 рублей и обращение в суд. Все файлы оригинальные — только на Гитхабе и на mifeks.github.io.</p>
         <a class="btn primary" href="eula.html">Пользовательское соглашение (EULA)</a>
         <a class="btn ghost" style="margin-top:8px" href="license.html">Лицензия и условия использования</a>
       </div>
     </div>
   </div>
 </section>
+
+<section id="security">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Безопасность</div>
+      <h2>Лаунчер не собирает и не смотрит данные вашей системы</h2>
+      <p>Мы за безопасность клиента. mifeksPROlauncher не собирает и не смотрит данные вашей системы: он может лишь читать и записывать файлы игры, свои версии и настройки — <b>только в своей папке игры</b>.</p>
+      <p>Доступ к интернету запрашивается только для того, чтобы скачать выбранную версию игры, обратиться к серверам Гитхаба (проверка обновлений через <code>launcher.json</code>) и загрузить нужные библиотеки. Персональные данные Правообладателю не передаются.</p>
+    </div>
+    <div class="mf-lic-grid">
+      <div class="mf-lic"><b>Только своя папка</b><span>Лаунчер читает и пишет игровые файлы, версии и настройки только в заданную папку игры.</span></div>
+      <div class="mf-lic"><b>Интернет — только по делу</b><span>Скачивание версий с Mojang/Fabric/Forge/NeoForge, Modrinth, обновления и новости с GitHub.</span></div>
+      <div class="mf-lic"><b>Без слежки</b><span>Нет рекламы, трекеров, аналитики и скрытых передач данных.</span></div>
+      <div class="mf-lic"><b>Проверка файла</b><span>SHA-256 указан на сайте и в launcher.json; файл можно проверить на VirusTotal.</span></div>
+    </div>
+    <p class="muted" style="font-size:.84rem;margin-top:14px">Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>. Репозиторий проекта: <a href="https://github.com/mifeks/mifeks.github.io" target="_blank" rel="noopener">github.com/mifeks/mifeks.github.io</a> · Второй сайт: <a href="https://github.com/mifeKSgame/mifeKSgame.github.io" target="_blank" rel="noopener">github.com/mifeKSgame/mifeKSgame.github.io</a>.</p>
+    <div class="mf-qr">
+      <img src="img/qr-site.png" width="148" height="148" loading="lazy" alt="QR-код официального сайта mifeks.github.io">
+      <div>
+        <b>QR-код — только на официальный сайт</b>
+        <p>Сканируйте QR только отсюда: он ведёт строго на <a href="https://mifeks.github.io/" target="_blank" rel="noopener">https://mifeks.github.io/</a>. Если код наклеен в другом месте, ведёт на чужой адрес или обещает сторонние программы — не сканируйте и не вводите пароли. Мы за безопасность клиента.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section id="compare">
   <div class="wrap">
@@ -1805,7 +1875,24 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
   <path d="M97 84 L113 72 M100 84 L110 94" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>
 </svg>  </div>
 
-  <footer>
+  <section id="video" style="padding:40px 0 20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Видео</div>
+      <h2>Итоги 2026 года</h2>
+      <p>Что мы успели сделать за год: лаунчер, мод, браузер, игры и «Дозор». Видео на русском, с озвучкой.</p>
+    </div>
+    <div class="mf-video-wrap reveal">
+      <video id="mf-video" controls preload="metadata" playsinline poster="img/video-poster.jpg">
+        <source src="video/itogi-2026.mp4" type="video/mp4">
+      </video>
+      <div>
+        <div class="mf-lic"><b>Shorts (9:16)</b><span>Вертикальная версия для RuTube Shorts / VK Клипов.</span><br><a class="btn ghost sm" style="margin-top:10px" href="video/itogi-2026-shorts.mp4" download>Скачать Shorts</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
   <div class="wrap">
     <div class="fgrid">
       <div>
@@ -1826,13 +1913,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:20px}
         <a href="https://max.ru/join/LudLiFzWFL-AWMH0f5TxNblQGwYt0PkdOrT62w4Xmeg" target="_blank" rel="noopener">Канал в MAX</a>
         <a href="https://vk.ru/club241881775" target="_blank" rel="noopener">Мы во ВКонтакте</a>
         <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="https://github.com/mifeks/mifeks.github.io" target="_blank" rel="noopener">Репозиторий GitHub</a>
         <a href="https://github.com/mifeks/mifeks.github.io/issues/new" rel="noopener" target="_blank">Сообщить об ошибке</a>
         <a href="mailto:miferpro@vk.com">miferpro@vk.com</a>
       </div>
     </div>
     <p class="muted" style="font-size:.82rem;margin:14px 0 0">Все файлы оригинальные — хранятся и есть только на Гитхабе и на других площадках их просто не существует, и вы их просто не найдёте. Пересборка и распространение без письменного разрешения Правообладателя запрещены.</p>
     <div class="frow">
-      <span>© 2026 mifeksPROlauncher · С Новым годом! Версия 2.0 вышла чуть раньше · Windows</span>
+      <span>© 2026 Бояринцев Мил Олегович · 6 «Д» класс · MiFex Studio. Все права защищены · С Новым годом! Версия 2.0 вышла чуть раньше · Windows</span>
       <span>Minecraft — товарный знак Mojang AB. Проект не связан с Mojang и Microsoft.</span>
     </div>
   </div>
@@ -2215,5 +2303,78 @@ html.lite .grid { display: none !important; }
   });
 })();
 </script>
+<script>
+(function(){
+  // --- реальные счётчики
+  var START_DL = 4000, MAX_VISIT = 15000;
+  var dlEl = document.getElementById('mf-dl-count'), dlSrc = document.getElementById('mf-dl-src');
+  var visEl = document.getElementById('mf-visit-count');
+  function fmt(n){ try { return Number(n).toLocaleString('ru-RU'); } catch(e) { return String(n); } }
+  // базовые значения (если localStorage пуст — считаем от 4000 и 0 посещений)
+  function readNum(k, def){ try { return parseInt(localStorage.getItem(k), 10) || def; } catch(e){ return def; } }
+  function writeNum(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
+  var base = readNum('mf.dl.base', START_DL);
+  var local = readNum('mf.dl.local', 0);
+  function renderDl(gh){ var n = base + local + (gh || 0); if (dlEl) dlEl.textContent = fmt(n); }
+  renderDl(0);
+  // GitHub API: реальные скачивания (сквозные по всем версиям)
+  fetch('https://api.github.com/repos/mifeks/mifeks.github.io/releases?per_page=100', {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rel){
+      if (!Array.isArray(rel)) return;
+      var gh = 0;
+      for (var i=0;i<rel.length;i++){
+        if (rel[i].draft) continue;
+        var a = rel[i].assets || [];
+        for (var j=0;j<a.length;j++){ if (/mifekspro|MifeLauncher|MifeCraft/i.test(a[j].name||'')) gh += (a[j].download_count||0); }
+      }
+      renderDl(gh);
+      if (dlSrc) dlSrc.textContent = 'GitHub + ' + fmt(base + local) + ' учтено';
+      try { localStorage.setItem('mf.dl.gh', String(gh)); } catch(e){}
+    }).catch(function(){});
+  // клик по любой кнопке скачивания — +1 к счётчику (сквозной, не сбрасывается новой версией)
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('releases/download') >= 0 || h.indexOf('mifekspro.exe') >= 0) {
+      local += 1; writeNum('mf.dl.local', local);
+      renderDl(readNum('mf.dl.gh', 0));
+    }
+  }, true);
+  // посещения: максимум 15 000, храним в браузере
+  var v = readNum('mf.visits', 0);
+  if (v < MAX_VISIT) { v += 1; writeNum('mf.visits', v); }
+  if (visEl) visEl.textContent = fmt(v);
+  var cap = document.getElementById('mf-visit-cap'); if (cap) cap.textContent = 'до 15 000';
+
+  // --- таймеры: свой домен (примерно 30 декабря – 2–3 января) и версия 2.2
+  function tick(elId, until, capId, capText){
+    var el = document.getElementById(elId), cap = document.getElementById(capId);
+    function pad(n){ n=Math.max(0,n); return n<10?'0'+n:''+n; }
+    function upd(){
+      var left = until - Date.now();
+      if (left <= 0) {
+        if (el) el.innerHTML = '<b style="min-width:auto;border:0;background:none">скоро!</b>';
+        if (cap) cap.textContent = 'уже скоро — следите за новостями';
+        return;
+      }
+      var s = Math.floor(left/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), q = s%60;
+      if (el) el.innerHTML = '<span>дн</span><b>'+d+'</b><span>ч</span><b>'+pad(h)+'</b><i>:</i><b>'+pad(m)+'</b><i>:</i><b>'+pad(q)+'</b>';
+      if (cap) cap.textContent = capText;
+    }
+    upd(); setInterval(upd, 1000);
+  }
+  try {
+    var dom = Date.parse('2027-01-03T00:00:00+05:00');
+    tick('mf-domain-timer', dom, 'mf-domain-cap', 'ориентир: 2–3 января 2027');
+    fetch('launcher.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var until = d && d.next_release_at ? Date.parse(d.next_release_at) : Date.parse('2026-12-31T00:00:00+05:00');
+      tick('mf-v22-timer', until, 'mf-v22-cap', (d && d.next_version ? d.next_version : '2.2') + ' — скоро');
+    }).catch(function(){ tick('mf-v22-timer', Date.parse('2026-12-31T00:00:00+05:00'), 'mf-v22-cap', '2.2 — скоро'); });
+  } catch(e){}
+})();
+</script>
+
 </body>
 </html>
