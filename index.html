@@ -767,15 +767,14 @@ html[data-theme="light"] .mf-stat .mf-src{color:#5d6675;background:rgba(0,0,0,.0
 <main id="top">
   <div id="mf-topbar" class="mf-topbar" role="status" aria-live="polite">
     <div class="mf-stats">
-      <div class="mf-stat"><span class="mf-ico" aria-hidden="true">⬇</span><b id="mf-dl-count">4 000</b><span>скачиваний</span><em class="mf-src" id="mf-dl-src">4 000+ уже скачали</em></div>
-      <div class="mf-stat"><span class="mf-ico" aria-hidden="true">👁</span><b id="mf-visit-count">0</b><span>посещений</span><em class="mf-src" id="mf-visit-cap">до 15 000</em></div>
+      <div class="mf-stat"><span class="mf-ico" aria-hidden="true">⬇</span><b id="mf-dl-count">4 000</b><span>скачиваний</span><em class="mf-src" id="mf-dl-src">синхронизация с GitHub…</em></div>
       <div class="mf-stat mf-timer-wrap"><span class="mf-ico" aria-hidden="true">⏳</span><span>Свой домен (mifeks.ru):</span>
         <div class="mf-timer" id="mf-domain-timer"><span>день</span><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b></div>
         <em class="mf-src" id="mf-domain-cap">выход ~30 декабря – 2–3 января</em>
       </div>
-      <div class="mf-stat mf-timer-wrap"><span class="mf-ico" aria-hidden="true">🚀</span><span>Версия 2.2:</span>
-        <div class="mf-timer" id="mf-v22-timer"><span>день</span><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b></div>
-        <em class="mf-src" id="mf-v22-cap">скоро</em>
+      <div class="mf-stat mf-timer-wrap"><span class="mf-ico" aria-hidden="true">🚀</span><span>Версия 2.1:</span>
+        <div class="mf-timer" id="mf-v21-timer"><span>день</span><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b><i>:</i><b>--</b></div>
+        <em class="mf-src" id="mf-v21-cap">скоро</em>
       </div>
     </div>
   </div>
@@ -905,15 +904,15 @@ html[data-theme="light"] .mf-stat .mf-src{color:#5d6675;background:rgba(0,0,0,.0
 </section>
 <section id="v9band">
   <div class="wrap">
-    <div class="v9 done" id="v9">
+    <div class="v9" id="v9">
       <div class="v9-left">
-        <span class="v9-tag">Обновление 2.0</span>
-        <b>С Новым годом! Версия 2.0 вышла чуть раньше!</b>
-        <span class="v9-sub">Четыре стиля главного экрана, восемь фонов, 3D-скин с вращением мышью, ИИ-помощник в отдельном окне и сворачивание вместо закрытия при запуске игры</span>
+        <span class="v9-tag">Скоро</span>
+        <b>До версии 2.1 осталось</b>
+        <span class="v9-sub">Новое обновление mifeksPROlauncher уже на подходе. Следите за таймером и новостями — версия 2.1 совсем скоро.</span>
       </div>
       <div class="v9-right">
-        <div class="v9-clock" id="v9clock"><span>2.0</span></div>
-        <div class="v9-cap" id="v9cap">вышла чуть раньше</div>
+        <div class="v9-clock" id="v9clock"><span>--</span></div>
+        <div class="v9-cap" id="v9cap">загрузка…</div>
       </div>
     </div>
   </div>
@@ -2305,20 +2304,13 @@ html.lite .grid { display: none !important; }
 </script>
 <script>
 (function(){
-  // --- реальные счётчики
-  var START_DL = 4000, MAX_VISIT = 15000;
+  // --- единый счётчик скачиваний: 4 000 база + реальные скачивания GitHub
+  var START_DL = 4000;
   var dlEl = document.getElementById('mf-dl-count'), dlSrc = document.getElementById('mf-dl-src');
-  var visEl = document.getElementById('mf-visit-count');
   function fmt(n){ try { return Number(n).toLocaleString('ru-RU'); } catch(e) { return String(n); } }
-  // базовые значения (если localStorage пуст — считаем от 4000 и 0 посещений)
-  function readNum(k, def){ try { return parseInt(localStorage.getItem(k), 10) || def; } catch(e){ return def; } }
-  function writeNum(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
-  var base = readNum('mf.dl.base', START_DL);
-  var local = readNum('mf.dl.local', 0);
-  function renderDl(gh){ var n = base + local + (gh || 0); if (dlEl) dlEl.textContent = fmt(n); }
+  function renderDl(gh){ if (dlEl) dlEl.textContent = fmt(START_DL + (gh || 0)); }
   renderDl(0);
-  // GitHub API: реальные скачивания (сквозные по всем версиям)
-  fetch('https://api.github.com/repos/mifeks/mifeks.github.io/releases?per_page=100', {cache:'no-store'})
+  fetch('https://api.github.com/repos/mifeks/mifeks.github.io/releases?per_page=100&ts=' + Date.now(), {cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(rel){
       if (!Array.isArray(rel)) return;
@@ -2329,29 +2321,14 @@ html.lite .grid { display: none !important; }
         for (var j=0;j<a.length;j++){ if (/mifekspro|MifeLauncher|MifeCraft/i.test(a[j].name||'')) gh += (a[j].download_count||0); }
       }
       renderDl(gh);
-      if (dlSrc) dlSrc.textContent = 'GitHub + ' + fmt(base + local) + ' учтено';
-      try { localStorage.setItem('mf.dl.gh', String(gh)); } catch(e){}
-    }).catch(function(){});
-  // клик по любой кнопке скачивания — +1 к счётчику (сквозной, не сбрасывается новой версией)
-  document.addEventListener('click', function(ev){
-    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
-    if (!a) return;
-    var h = a.getAttribute('href') || '';
-    if (h.indexOf('releases/download') >= 0 || h.indexOf('mifekspro.exe') >= 0) {
-      local += 1; writeNum('mf.dl.local', local);
-      renderDl(readNum('mf.dl.gh', 0));
-    }
-  }, true);
-  // посещения: максимум 15 000, храним в браузере
-  var v = readNum('mf.visits', 0);
-  if (v < MAX_VISIT) { v += 1; writeNum('mf.visits', v); }
-  if (visEl) visEl.textContent = fmt(v);
-  var cap = document.getElementById('mf-visit-cap'); if (cap) cap.textContent = 'до 15 000';
+      if (dlSrc) dlSrc.textContent = 'синхронизировано с GitHub';
+    }).catch(function(){ if (dlSrc) dlSrc.textContent = '4 000+ уже скачали'; });
 
-  // --- таймеры: свой домен (примерно 30 декабря – 2–3 января) и версия 2.2
+  function pad(n){ n=Math.max(0,n); return n<10?'0'+n:''+n; }
+
+  // --- таймеры в верхней панели
   function tick(elId, until, capId, capText){
     var el = document.getElementById(elId), cap = document.getElementById(capId);
-    function pad(n){ n=Math.max(0,n); return n<10?'0'+n:''+n; }
     function upd(){
       var left = until - Date.now();
       if (left <= 0) {
@@ -2365,13 +2342,37 @@ html.lite .grid { display: none !important; }
     }
     upd(); setInterval(upd, 1000);
   }
+
+  // --- большой таймер в блоке «До версии 2.1 осталось»
+  function tickV9(until, version, capText){
+    var el = document.getElementById('v9clock'), cap = document.getElementById('v9cap');
+    function upd(){
+      var left = until - Date.now();
+      if (left <= 0) {
+        if (el) el.innerHTML = '<span>2.1</span>';
+        if (cap) cap.textContent = 'вышла — проверяйте новости';
+        return;
+      }
+      var s = Math.floor(left/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), q = s%60;
+      if (el) el.innerHTML = '<span>'+d+'</span><i>д</i> '+pad(h)+'<i>:</i>'+pad(m)+'<i>:</i>'+pad(q);
+      if (cap) cap.textContent = capText;
+    }
+    upd(); setInterval(upd, 1000);
+  }
+
   try {
     var dom = Date.parse('2027-01-03T00:00:00+05:00');
     tick('mf-domain-timer', dom, 'mf-domain-cap', 'ориентир: 2–3 января 2027');
     fetch('launcher.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      var until = d && d.next_release_at ? Date.parse(d.next_release_at) : Date.parse('2026-12-31T00:00:00+05:00');
-      tick('mf-v22-timer', until, 'mf-v22-cap', (d && d.next_version ? d.next_version : '2.2') + ' — скоро');
-    }).catch(function(){ tick('mf-v22-timer', Date.parse('2026-12-31T00:00:00+05:00'), 'mf-v22-cap', '2.2 — скоро'); });
+      var until = d && d.next_release_at ? Date.parse(d.next_release_at) : Date.parse('2027-01-03T00:00:00+05:00');
+      var ver = d && d.next_version ? d.next_version : '2.1';
+      var note = d && d.next_release_note ? d.next_release_note : 'ориентир: 2–3 января 2027';
+      tick('mf-v21-timer', until, 'mf-v21-cap', ver + ' — совсем скоро');
+      tickV9(until, ver, note);
+    }).catch(function(){
+      tick('mf-v21-timer', Date.parse('2027-01-03T00:00:00+05:00'), 'mf-v21-cap', '2.1 — совсем скоро');
+      tickV9(Date.parse('2027-01-03T00:00:00+05:00'), '2.1', 'ориентир: 2–3 января 2027');
+    });
   } catch(e){}
 })();
 </script>
