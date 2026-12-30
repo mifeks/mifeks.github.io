@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MifeksPRO Visuals — Fabric 1.21.11</title>
+<style>
+  :root { --bg:#0d1321; --bg2:#131b2e; --card:#1a2440cc; --border:#ffffff22; --text:#e8ecf6; --muted:#a7b0c8; --accent:#7de8c3; --accent2:#a78bfa; }
+  body.light { --bg:#f4f7fb; --bg2:#ffffff; --card:#ffffffe0; --border:#00000014; --text:#182233; --muted:#4a5568; --accent:#0f9d7d; --accent2:#6d4bd8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Inter","Segoe UI",system-ui,sans-serif; background:linear-gradient(160deg,var(--bg),var(--bg2)); color:var(--text); min-height:100vh; transition:background .3s,color .3s; }
+  .wrap { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+  .badge { display:inline-flex; gap:8px; align-items:center; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--card); }
+  h1 { font-size:40px; line-height:1.15; margin:22px 0 10px; font-weight:800; }
+  h1 span { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--muted); font-size:17px; max-width:640px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); margin:32px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px; backdrop-filter:blur(8px); }
+  .card b { display:block; margin-bottom:6px; font-size:15px; }
+  .card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.45; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:18px; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th,td { text-align:left; padding:12px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:.1em; }
+  td.ours { color:var(--accent); font-weight:700; }
+  .credit { margin:32px 0 22px; padding:16px 18px; border-left:4px solid var(--accent); background:var(--card); border-radius:0 16px 16px 0; color:var(--muted); font-size:14px; }
+  .credit b { color:var(--text); }
+  .dl { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  a.btn { display:inline-block; padding:13px 22px; border-radius:14px; font-weight:700; text-decoration:none; color:#0d1321; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:transform .15s, box-shadow .15s; }
+  a.btn:hover { transform:translateY(-2px); box-shadow:0 12px 28px #0007; }
+  a.btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--border); }
+  .note { color:var(--muted); font-size:13px; margin-top:18px; }
+  #themeToggle { position:fixed; bottom:16px; right:16px; border:1px solid var(--border); border-radius:999px; padding:10px 16px; background:var(--card); color:var(--text); cursor:pointer; backdrop-filter:blur(8px); }
+  footer { margin-top:38px; color:var(--muted); font-size:12px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Fabric · 1.21.11</span>
+  <span class="badge" style="margin-left:8px">Личное использование</span>
+  <h1>MifeksPRO <span>Visuals</span></h1>
+  <p class="sub">Один самодостаточный мод для Fabric 1.21.11: оптимизация, темы, небо, частицы, инфо-HUD, ники, русский язык и свои картинки — всё в одном файле, без лишних зависимостей.</p>
+
+  <div class="grid">
+    <div class="card"><b>Оптимизация</b><p>FPS-режим и пресет «Макс. оптимизация»: дальность 2, симуляция 4, тени выкл, частицы минимальны.</p></div>
+    <div class="card"><b>Темы меню</b><p>Minecraft, «Небо свет», Тёмная, «Тема мода».</p></div>
+    <div class="card"><b>Небо</b><p>Обычное, светлое, закат, ночь.</p></div>
+    <div class="card"><b>Инфо-HUD</b><p>FPS, пинг, броня, бафы и ник в левом верхнем углу.</p></div>
+    <div class="card"><b>Ники</b><p>Список из сохранённых ников и выбор активного.</p></div>
+    <div class="card"><b>Язык RU / EN</b><p>Все надписи на русском и английском, переключение в меню.</p></div>
+    <div class="card"><b>Свои картинки</b><p>PNG в config/mifeksvisuals/picture.png — мод покажет её в меню.</p></div>
+    <div class="card"><b>Разное</b><p>Зум, яркость, автоспринт, скрыть HUD, частицы выкл.</p></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2 style="margin:4px 0 12px;font-size:17px">Сравнение</h2>
+      <table>
+        <thead><tr><th>Функция</th><th>Mifeks Edition</th></tr></thead>
+        <tbody>
+          <tr><td>Один самодостаточный файл</td><td class="ours">да</td></tr>
+          <tr><td>Макс. оптимизация</td><td class="ours">да</td></tr>
+          <tr><td>Темы и небо</td><td class="ours">да</td></tr>
+          <tr><td>Инфо-HUD, ники, RU/EN, свои PNG</td><td class="ours">да</td></tr>
+          <tr><td>Бесплатно для личного использования</td><td class="ours">да</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2 style="margin:4px 0 12px;font-size:17px">Скачать</h2>
+      <div class="dl">
+        <a class="btn" href="mifeksvisuals-1.2.0.jar" download>mifeksvisuals-1.2.0.jar (≈19 KB)</a>
+        <a class="btn ghost" href="https://web.max.ru/-81625131217104" target="_blank" rel="noopener">Канал</a>
+      </div>
+      <p class="note">Новый мод под MIT — можем передавать. Оригинальная BingoVisuals и её архив на сайте не публикуются.</p>
+    </div>
+  </div>
+
+  <div class="credit">
+    <b>Авторство и благодарность.</b> Mifeks Visuals — изменённая версия <b>BingoVisuals</b>, автор — <b>Bingo Team</b>. Оригинал не продаётся и не выкладывается без разрешения правообладателя. Спасибо Bingo Team за отправку исходного кода идей.
+  </div>
+
+  <footer>С уважением, MifEv connect Team</footer>
+</div>
+<button id="themeToggle">🌙 Тёмная тема</button>
+<script>
+  var btn=document.getElementById('themeToggle');
+  var saved=localStorage.getItem('mifeks-theme');
+  if(saved==='light') document.body.classList.add('light');
+  function setLabel(){ btn.textContent = document.body.classList.contains('light') ? '☀️ Светлая тема' : '🌙 Тёмная тема'; }
+  setLabel();
+  btn.addEventListener('click',function(){ document.body.classList.toggle('light'); localStorage.setItem('mifeks-theme', document.body.classList.contains('light')?'light':'dark'); setLabel(); });
+</script>
+</body>
+</html>
