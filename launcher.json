@@ -1,14 +1,20 @@
 {
-  "version": "2.0",
-  "released": "27 декабря 2026",
-  "release_at": "2026-12-27T09:00:00+05:00",
-  "release_note": "",
-  "size": 66228224,
-  "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/mifekspro.exe",
-  "installer": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.0/MifeLauncher-Setup-2.0.exe",
+  "version": "2.1",
+  "released": "31 декабря 2026",
+  "release_at": "2026-12-31T13:00:00+05:00",
+  "release_note": "Вышла 31 декабря в 13:00",
+  "size": 66245632,
+  "download": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.1/mifekspro.exe",
+  "installer": "https://github.com/mifeks/mifeks.github.io/releases/download/v2.1/MifeLauncher-Setup-2.1.exe",
   "page": "https://mifeks.github.io/",
-  "sha256": "c2414ce2754822c96d114fd5e900b466bf5fc3f963b73713178a16121bc105cd",
+  "sha256": "988e04c3819b7d65321fb9d50b535e672b44504ef0a0d81ddf0a157629446b87",
   "news": [
+    {
+      "date": "31 декабря 2026",
+      "title": "Версия 2.1 вышла — доступна для скачивания",
+      "text": "Новогоднее обновление mifeksPROlauncher 2.1 вышло 31 декабря в 13:00 по Екатеринбургу. Скачать можно на сайте или на GitHub.",
+      "url": "https://mifeks.github.io/#download"
+    },
     {
       "date": "30 декабря 2026",
       "title": "Сотрудничество с evibe прекращено",
@@ -46,7 +52,7 @@
       "url": ""
     }
   ],
-  "next_version": "2.1",
+  "next_version": "2.2",
   "next_release_at": "2027-01-03T00:00:00+05:00",
   "next_release_note": "Ориентировочно 2–3 января 2027"
 }
