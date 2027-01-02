@@ -4636,6 +4636,14 @@ body.dark .temp-pill.hot,body.custom-theme .temp-pill.hot{background:rgba(220,38
 (function(){
   'use strict';
   function bootV13(){
+    // Обычный запуск MifexOS всегда начинается с установщика и первоначальной настройки.
+    // Для отладочного прямого входа в рабочий стол можно открыть страницу с ?desktop=1.
+    const directDesktop = new URLSearchParams(location.search).get('desktop') === '1';
+    if(!directDesktop && typeof state !== 'undefined'){
+      state.installed = false;
+      state.setupDone = false;
+      try{ saveState(); }catch(e){}
+    }
     if(window.__v13 && typeof window.__v13.init === 'function'){
       window.__v13.init();
     }
