@@ -3741,10 +3741,12 @@ body.dark .temp-pill.hot,body.custom-theme .temp-pill.hot{background:rgba(220,38
   APP_META.files.sub = 'SD · USB · папки и файлы';
   APP_META.files.render = filesMarkupV13;
 
-  Object.assign(window, {
-    setCpuTemp, setCpuTempPreset, setTempAuto, openOverheatScreen, overheatContinue, overheatShutdown,
-    checkUpdates, copySystemInfo, getUptimeStr
-  });
+  // Быстрый доступ к первоначальной настройке из раздела «Система».
+  const origSettingsSystem = window.settingsSystem;
+  window.settingsSystem = function(){
+    let html = origSettingsSystem();
+    return html.replace('>Открыть мастер установки</button>', '>Открыть мастер установки</button><button class="btn btn-soft" onclick="closeWindow(\'settings\');startOobe();">Первоначальная настройка</button>');
+  };
 
   /* ===== запуск ядра ===== */
   window.__v13 = {
@@ -3842,7 +3844,7 @@ body.dark .temp-pill.hot,body.custom-theme .temp-pill.hot{background:rgba(220,38
         <div class="setup-specs"><div class="spec"><b>2,4 ГБ</b>размер установки</div><div class="spec"><b>microSD 16 ГБ</b>рекомендуемая карта</div><div class="spec"><b>32-bit</b>Raspberry Pi OS Legacy</div><div class="spec"><b>1 ГБ ОЗУ</b>Raspberry Pi 3B</div></div>
         <div class="setup-specs"><div class="spec"><b>🌡 75 °C</b>порог предупреждения</div><div class="spec"><b>🎮 15 игр</b>в папке «Игры»</div><div class="spec"><b>✉️ Мессенджер</b>папки и файлы</div><div class="spec"><b>🧸 Детский режим</b>PIN‑защита</div></div>
         <div class="hint">Перед установкой сохраните важные файлы с карты. В демо-версии установка проходит внутри этой страницы, ничего не стирает и идёт медленнее — чтобы рассмотреть анимацию.</div>
-        <div class="setup-actions"><button class="setup-link" onclick="skipInstallerDemo()">Демо: открыть рабочий стол</button><button class="btn btn-primary" onclick="installerGo(1)">Установить</button></div>`;
+        <div class="setup-actions"><button class="setup-link" onclick="skipInstallerDemo()">Демо: запустить с первоначальной настройкой</button><button class="btn btn-primary" onclick="installerGo(1)">Установить</button></div>`;
     } else if(installStep === 1){
       licenseScrolled = false;
       el.innerHTML = `<div class="license-top"><div><h2>Политика и лицензия автора</h2><p>Прочитайте большой текст политики до самого конца — только после этого станет доступна кнопка продолжения.</p></div><span class="license-scroll-hint" id="license-scroll-hint">Прокрутите политику до конца ↓</span></div>
@@ -4011,7 +4013,12 @@ body.dark .temp-pill.hot,body.custom-theme .temp-pill.hot{background:rgba(220,38
         setTimeout(() => {
           db.classList.add('hidden');
           window.applyState();
-          toast('Демо-режим: рабочий стол открыт');
+          if(typeof startOobe === 'function'){
+            startOobe();
+            toast('Демо-режим: первоначальная настройка');
+          } else {
+            toast('Демо-режим: рабочий стол открыт');
+          }
         }, 300);
       }
     }, 100);
@@ -4034,7 +4041,7 @@ body.dark .temp-pill.hot,body.custom-theme .temp-pill.hot{background:rgba(220,38
     installerGo(2);
   }
   function skipInstallerDemoV13(){
-    state.installed = true; state.setupDone = true; saveState();
+    state.installed = true; state.setupDone = false; saveState();
     const installer = $('#installer'); if(installer) installer.classList.add('hidden');
     const oobe = $('#oobe'); if(oobe) oobe.classList.add('hidden');
     if(!state.demoIntroSeen){
@@ -4042,7 +4049,8 @@ body.dark .temp-pill.hot,body.custom-theme .temp-pill.hot{background:rgba(220,38
       runDemoBoot();
     } else {
       window.applyState();
-      toast('Демо-режим: рабочий стол открыт');
+      if(typeof startOobe === 'function'){ startOobe(); toast('Демо-режим: первоначальная настройка'); }
+      else toast('Демо-режим: рабочий стол открыт');
     }
   }
 
