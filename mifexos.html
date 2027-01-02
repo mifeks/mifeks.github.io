@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MifexOS 1.3 — Bluetooth &amp; Wi‑Fi Edition</title>
+<meta name="description" content="MifexOS 1.3 — лёгкая оболочка для Raspberry Pi 3: Bluetooth и Wi‑Fi, контроль температуры, детский режим, файловый менеджер и 15 простых игр. Автор — Миша (MiFex).">
+<meta name="theme-color" content="#0b1220">
+<style>
+:root{--bg:#08101f;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#eef4ff;--muted:#a9b8d0;--accent:#4f8cff;--accent2:#8b5cf6;--ok:#34d399;--warn:#fb923c;--red:#ef4444;--radius:24px;--maxw:1100px}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 8%,rgba(79,140,255,.28),transparent 38%),radial-gradient(circle at 85% 15%,rgba(139,92,246,.24),transparent 35%),linear-gradient(160deg,#08101f,#0c162b 55%,#140f25);min-height:100vh;line-height:1.55}
+a{color:inherit}
+.wrap{width:min(var(--maxw),calc(100% - 28px));margin:0 auto;padding:24px 0 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.brand i{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),var(--accent2));font-style:normal;font-size:19px;box-shadow:0 10px 24px rgba(79,140,255,.35)}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.nav a:hover{border-color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:stretch;margin-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,34px);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#a7c4ff;margin-bottom:12px}
+.kicker b{background:rgba(52,211,153,.16);color:#86efac;border:1px solid rgba(52,211,153,.3);border-radius:999px;padding:3px 8px;letter-spacing:.4px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-2px;margin:0 0 12px}
+h1 span{background:linear-gradient(100deg,#8ab4ff,#c084fc 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(14px,1.5vw,17px);color:var(--muted);margin:0 0 20px;max-width:60ch}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:16px;padding:13px 18px;font-weight:800;font-size:14px;border:1px solid transparent}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 14px 30px rgba(79,140,255,.32)}
+.btn.ghost{border-color:var(--line);background:var(--panel);color:var(--text)}
+.btn:hover{transform:translateY(-1px)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:11px;font-weight:700;color:#cfe0ff;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 10px}
+.hero-side{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(155deg,rgba(79,140,255,.22),rgba(139,92,246,.18));}
+.screen{border-radius:18px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,#0e1b33,#182a4a 60%,#2a1e45);padding:14px;min-height:250px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.screen-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;color:#b9c8e0}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28)}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-widget{border-radius:14px;padding:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:10px;color:#c8d8f2}
+.mini-widget b{display:block;font-size:16px;color:#fff;margin-top:3px}
+.mini-widget.hot{background:linear-gradient(135deg,#5c0b0b,#c81e1e 60%,#f97316);color:#fff;border-color:transparent}
+.mini-widget.cool{background:linear-gradient(135deg,#0b3b66,#2563eb 60%,#7c3aed);color:#fff;border-color:transparent}
+.overheat-bar{margin-top:auto;border-radius:12px;padding:8px 10px;background:rgba(239,68,68,.2);border:1px solid rgba(248,113,113,.35);font-size:10.5px;color:#fecaca}
+.author{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;border:1px solid rgba(167,196,255,.26);background:rgba(79,140,255,.1);margin-top:16px}
+.author .ava{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),var(--accent2));font-weight:900;font-size:18px;flex:0 0 auto}
+.author b{display:block;font-size:14px}.author small{color:var(--muted);font-size:11.5px}
+.section{margin-top:28px}
+.section h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.8px;margin:0 0 6px}
+.section .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:7px}
+.feature .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(79,140,255,.16);border:1px solid rgba(79,140,255,.25)}
+.feature b{font-size:14px}
+.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.feature.warn .ic{background:rgba(251,146,60,.16);border-color:rgba(251,146,60,.3)}
+.feature.red .ic{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.3)}
+.changelog{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.log{display:flex;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.log b{color:var(--text);display:block;font-size:12.5px;margin-bottom:2px}
+.log .n{width:24px;height:24px;border-radius:8px;background:rgba(52,211,153,.15);color:#86efac;display:grid;place-items:center;font-size:10px;font-weight:800;flex:0 0 auto}
+.footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11.5px}
+.footer a{color:#b8d0ff;text-decoration:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.changelog{grid-template-columns:1fr}}
+@media(max-width:560px){.features{grid-template-columns:1fr}.widgets{grid-template-columns:1fr}.wrap{padding-top:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><i>✦</i><div>MifexOS<small>Bluetooth &amp; Wi‑Fi Edition · 1.3</small></div></div>
+    <nav class="nav">
+      <a href="./mifexos/">Открыть систему</a>
+      <a href="#whats-new">Что нового</a>
+      <a href="#temperature">Температура</a>
+      <a href="#games">15 игр</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="card">
+      <div class="kicker"><b>Обновление 1.3</b> · 2 января 2027</div>
+      <h1>MifexOS <span>1.3</span></h1>
+      <p class="lead">Лёгкая оболочка для Raspberry Pi 3B: Bluetooth и Wi‑Fi, контроль температуры с красным экраном перегрева, файловый менеджер с папками и переносом, детский режим и 15 простых игр без интернета.</p>
+      <div class="actions">
+        <a class="btn primary" href="./mifexos/">Открыть MifexOS в браузере →</a>
+        <a class="btn ghost" href="#whats-new">Что нового в 1.3</a>
+      </div>
+      <div class="meta">
+        <span class="chip">Raspberry Pi 3B · 1 ГБ ОЗУ</span>
+        <span class="chip">microSD 16 ГБ</span>
+        <span class="chip">Работает офлайн</span>
+        <span class="chip">Автор: Миша (MiFex)</span>
+      </div>
+      <div class="author">
+        <div class="ava">М</div>
+        <div><b>Автор системы — Миша (MiFex)</b><small>Идея, дизайн, интерфейс и собственные приложения MifexOS созданы автором. Открытые компоненты Raspberry Pi OS, Linux и Chromium используются по их лицензиям.</small></div>
+      </div>
+    </div>
+
+    <div class="card hero-side">
+      <div class="screen">
+        <div class="screen-top"><span>✦ MifexOS 1.3</span><div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="widgets">
+          <div class="mini-widget cool">Процессор · градусник<b>76 °C</b></div>
+          <div class="mini-widget">Bluetooth и Wi‑Fi<b>Подключено</b></div>
+          <div class="mini-widget">Файловый менеджер<b>Папки и файлы</b></div>
+          <div class="mini-widget">Детский режим<b>PIN 1234</b></div>
+        </div>
+        <div class="overheat-bar">⚠ ПЕРЕГРЕВ · 75–78 °C<br>Красный экран и подтверждение «Я уверен, что я делаю» через 10 секунд</div>
+      </div>
+      <p style="margin:0;color:#d8e6ff;font-size:12px">Установщик с анимацией, большой политикой автора и крестиками‑ноликами против бота, пока идёт установка.</p>
+    </div>
+  </section>
+
+  <section class="section" id="whats-new">
+    <h2>Что нового в обновлении 1.3</h2>
+    <p class="sub">Всё перечисленное уже работает в веб‑версии MifexOS.</p>
+    <div class="features">
+      <div class="feature"><div class="ic">📶</div><b>Bluetooth и Wi‑Fi</b><p>Сканирование сетей, подключение, поиск и подключение Bluetooth‑устройств, заряд устройств и температура в панелях.</p></div>
+      <div class="feature red"><div class="ic">🌡️</div><b>Контроль температуры</b><p>Градусник на рабочем столе, предупреждение сверху и красный экран «ПЕРЕГРЕВ» при 75–78 °C. Кнопка «Я уверен, что я делаю» активируется через 10 секунд.</p></div>
+      <div class="feature"><div class="ic">📁</div><b>Файловый менеджер</b><p>Создание папок и файлов, загрузка с компьютера, переименование, удаление, просмотр и редактирование текста. ЛКМ выбирает и открывает, ПКМ открывает меню, перетаскивание переносит объекты в папки.</p></div>
+      <div class="feature"><div class="ic">🎮</div><b>Папка «Игры»: 15 игр</b><p>Крестики‑нолики, угадай число, камень‑ножницы‑бумага, реакция, кликер, память, виселица, быстрый счёт, змейка, поймай крота, 2048, сапёр, лабиринт, Саймон и слова из букв. Все работают офлайн.</p></div>
+      <div class="feature"><div class="ic">🧸</div><b>Детский режим</b><p>Скрывает браузер, терминал, магазин, настройки и кино. Выход по PIN‑коду родителя (по умолчанию 1234).</p></div>
+      <div class="feature warn"><div class="ic">🛠️</div><b>Анимированный установщик</b><p>Большая политика автора с прокруткой до конца: кнопка «Принять и продолжить» не активна, пока текст не дочитан. В демо‑режиме загрузка медленнее, а элементы трясутся.</p></div>
+      <div class="feature"><div class="ic">ℹ️</div><b>Больше «О системе»</b><p>Оборудование Raspberry Pi 3B, версии системы и ядра, память, время работы, автор, проверка обновлений и копирование сведений.</p></div>
+      <div class="feature"><div class="ic">🎲</div><b>Крестики‑нолики при установке</b><p>Встроенная офлайн‑игра с ботом трёх уровней сложности прямо на экране установки, пока записывается система.</p></div>
+      <div class="feature"><div class="ic">✉️</div><b>Mifex Chat остаётся</b><p>Локальный мессенджер‑заметка никуда не делся — он по‑прежнему открывается из меню приложений.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="temperature">
+    <h2>Температура и безопасность</h2>
+    <p class="sub">Проверь поведение системы в разделе «О системе»: там есть ползунок демо‑температуры и кнопки 75 °C / 78 °C.</p>
+    <div class="changelog">
+      <div class="log"><div class="n">1</div><div><b>75–78 °C — красный экран</b>Появляется сообщение сверху и экран «ПЕРЕГРЕВ» с текущей температурой.</div></div>
+      <div class="log"><div class="n">2</div><div><b>Подтверждение 10 секунд</b>Кнопка «Продолжить» заблокирована; через 10 секунд появляется активная кнопка «Я уверен, что я делаю — продолжить».</div></div>
+      <div class="log"><div class="n">3</div><div><b>Градусник на рабочем столе</b>Виджет показывает температуру процессора и меняет цвет при нагреве.</div></div>
+      <div class="log"><div class="n">4</div><div><b>Кнопка «Выключить»</b>Всегда доступна на экране перегрева и безопасно завершает работу.</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <h2>Папка «Игры» на рабочем столе</h2>
+    <p class="sub">15 простых игр без интернета — открываются по клику на папку «Игры».</p>
+    <div class="features">
+      <div class="feature"><div class="ic">❌</div><b>Крестики‑нолики</b><p>Простой бот, который блокирует и старается выиграть.</p></div>
+      <div class="feature"><div class="ic">🐍</div><b>Змейка</b><p>Классика на поле 10×10 с кнопками направления.</p></div>
+      <div class="feature"><div class="ic">🧩</div><b>Память, Саймон, 2048</b><p>Тренировка памяти, внимания и логики.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2027 Миша (MiFex) · MifexOS 1.3 · Bluetooth &amp; Wi‑Fi Edition</span>
+    <span><a href="./mifexos/">Открыть MifexOS</a> · <a href="./">mifeks.github.io</a></span>
+  </footer>
+</div>
+</body>
+</html>
